@@ -1,3 +1,4 @@
+import { ScreenCanDirective } from '../../Utils/services/screen-can.directive';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { TitleAction, Title2 } from '../../Utils/component/title2/title2';
 import { Authentication } from '../../Utils/services/authentication';
@@ -25,7 +26,7 @@ import { StaffCardDialog } from '../staff-card-dialog/staff-card-dialog';
 @Component({
   selector: 'app-saloon-staff',
   standalone: true,
-  imports: [
+  imports: [ScreenCanDirective, 
     EmptyStateComponent,
     Title2,
     MatIconModule,
@@ -48,7 +49,9 @@ export class SaloonStaff implements OnInit{
     private translate: TranslateService,
   ) {}
   ngOnInit(): void {
-    this.selectedStaff = 'STAFF.MANAGE';
+    // Manage first, unless Settings > Muonekano hides it for this role.
+    const visible = this.getTitled(this.titleActions).map(a => a.title);
+    this.selectedStaff = visible.includes('STAFF.MANAGE') ? 'STAFF.MANAGE' : (visible[0] ?? '');
     this.loadStaffPage();
   }
 
@@ -59,11 +62,13 @@ export class SaloonStaff implements OnInit{
     {
       icon: 'add',
       title: 'STAFF.ADD',
+      screen: 'tab.staff.add',
       roles: ['ROOT', 'STAFF', 'DIRECTOR', 'CEO', 'MANAGER', 'CASHIER'],
     },
     {
       icon: 'more',
       title: 'STAFF.MANAGE',
+      screen: 'tab.staff.manage',
       roles: ['ROOT', 'STAFF', 'DIRECTOR', 'CEO', 'MANAGER', 'CASHIER'],
     },
   ];

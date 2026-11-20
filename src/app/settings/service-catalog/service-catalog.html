@@ -5,7 +5,7 @@
       <p>{{ 'SERVICE_CATALOG.SUBTITLE' | translate }}</p>
     </div>
     @if (canEdit && !form()) {
-      <button type="button" class="primary-btn" (click)="add()">
+      <button *appCan="'btn.catalog.add'" type="button" class="primary-btn" (click)="add()">
         <mat-icon>add</mat-icon> {{ 'SERVICE_CATALOG.ADD' | translate }}
       </button>
     }
@@ -67,8 +67,8 @@
             <td>{{ c.duration ? ('PAGE_T.MINUTES_COUNT' | translate: { n: c.duration }) : '-' }}</td>
             @if (canEdit) {
               <td class="row-actions">
-                <button type="button" class="ghost-btn" (click)="edit(c)">{{ 'COMMON.EDIT' | translate }}</button>
-                <button type="button" class="ghost-btn danger" (click)="remove(c)">{{ 'COMMON.DELETE' | translate }}</button>
+                <button *appCan="'btn.catalog.edit'" type="button" class="ghost-btn" (click)="edit(c)">{{ 'COMMON.EDIT' | translate }}</button>
+                <button *appCan="'btn.catalog.delete'" type="button" class="ghost-btn danger" (click)="remove(c)">{{ 'COMMON.DELETE' | translate }}</button>
               </td>
             }
           </tr>

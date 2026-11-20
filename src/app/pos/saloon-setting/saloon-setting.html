@@ -32,7 +32,7 @@
             <span class="count-label"> {{ 'SETTING_PAGE.USERS_LABEL' | translate }} </span>
           </div>
 
-          <button
+          <button *appCan="'btn.posSetting.addUser'"
             type="button"
             class="add-user-btn"
             [matTooltip]="'SETTING_PAGE.TOOLTIP_ADD_USER' | translate"
@@ -112,7 +112,7 @@
                   <td class="actions-column sx-card-actions">
                     <div class="user-actions">
 
-                      <button
+                      <button *appCan="'btn.posSetting.assignRole'"
                         type="button"
                         class="user-action"
                         [matTooltip]="'SETTING_PAGE.TOOLTIP_ASSIGN_ROLE' | translate"
@@ -125,7 +125,7 @@
                       <!-- Revoked, not removed: their uid is what the
                            commission report and every payment record point
                            at, so the row stays and the login stops. -->
-                      <button
+                      <button *appCan="'btn.posSetting.toggleAccess'"
                         type="button"
                         class="user-action"
                         [class.danger]="!user.isBlocked"
@@ -281,7 +281,7 @@
           </div>
 
           <div class="button-section">
-            <button class="btn btn-primary" (click)="onAddService()">{{ 'SERVICE.ADD' | translate }}</button>
+            <button *appCan="'btn.posSetting.addService'" class="btn btn-primary" (click)="onAddService()">{{ 'SERVICE.ADD' | translate }}</button>
 
             <button class="btn btn-primary" (click)="findSaloonServicePage()">
               {{ 'SERVICE.MANAGE' | translate }}
@@ -311,7 +311,7 @@
   </div>
 
  <div class="header-right">
-  <button
+  <button *appCan="'btn.posSetting.addService'"
     mat-flat-button
     class="add-service-btn"
     type="button"
@@ -455,12 +455,12 @@
                     <span>{{ 'COMMON.VIEW' | translate }}</span>
                   </button>
 
-                  <button mat-menu-item type="button" (click)="onEditRecord(service)">
+                  <button *appCan="'btn.posSetting.editService'" mat-menu-item type="button" (click)="onEditRecord(service)">
                     <mat-icon svgIcon="edit"></mat-icon>
                     <span>{{ 'COMMON.EDIT' | translate }}</span>
                   </button>
 
-                  <button mat-menu-item type="button" class="delete-action" (click)="onDeleteRecord(service)">
+                  <button *appCan="'btn.posSetting.deleteService'" mat-menu-item type="button" class="delete-action" (click)="onDeleteRecord(service)">
                     <mat-icon svgIcon="delete"></mat-icon>
                     <span>{{ 'COMMON.DELETE' | translate }}</span>
                   </button>
@@ -570,7 +570,7 @@
           title="SETTING_PAGE.EMPTY_SERVICES_TITLE"
           text="SETTING_PAGE.EMPTY_SERVICES_TEXT"
         >
-          <button
+          <button *appCan="'btn.posSetting.addService'"
             mat-flat-button
             type="button"
             class="add-service-btn"
@@ -867,7 +867,7 @@
 
 
                       <td class="commission-actions-cell sx-card-actions">
-                        <button
+                        <button *appCan="'btn.posSetting.editCommission'"
                           mat-icon-button
                           type="button"
                           [matTooltip]="'SETTING_PAGE.TOOLTIP_EDIT_COMMISSION' | translate"
@@ -875,7 +875,7 @@
                         >
                           <mat-icon svgIcon="edit"></mat-icon>
                         </button>
-                        <button
+                        <button *appCan="'btn.posSetting.deleteCommission'"
                           mat-icon-button
                           type="button"
                           [matTooltip]="'SETTING_PAGE.TOOLTIP_DELETE_COMMISSION' | translate"

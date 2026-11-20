@@ -41,6 +41,7 @@ cards = [
     // Open POS on its own home - the branch dashboard - rather than dropping
     // straight into one section of it.
     route: '/pos',
+    screen: 'menu.pos',
     roles: ['ROOT', 'STAFF', 'DIRECTOR', 'REG OFFICER']
   },
   {
@@ -49,6 +50,7 @@ cards = [
     img: 'assets/icons/personnel.svg',
     description: 'DASHBOARD.CARD_SETTING_DESC',
     route: '/settings',
+    screen: 'menu.settings',
     roles: ['ROOT', 'STAFF', 'DIRECTOR', 'REG OFFICER']
   },
   {
@@ -59,6 +61,7 @@ cards = [
     img: 'assets/icons/announce.svg',
     description: 'DASHBOARD.CARD_ADMIN_DESC',
     route: '/admin',
+    screen: 'menu.admin',
     roles: ['ROOT', 'DIRECTOR']
   },
 
@@ -70,7 +73,7 @@ goTo(route: string) {
 
 get filteredCards() {
   return this.cards.filter(card =>
-    card.roles.some(role => this.visibility.hasRole(role))
+    card.roles.some(role => this.visibility.hasRole(role)) && this.visibility.screen.see(card.screen)
   );
 }
 

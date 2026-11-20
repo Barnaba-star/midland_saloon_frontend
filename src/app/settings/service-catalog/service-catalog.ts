@@ -1,3 +1,4 @@
+import { ScreenCanDirective } from '../../Utils/services/screen-can.directive';
 import { ChangeDetectionStrategy, Component, OnInit, computed, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -16,7 +17,7 @@ import { CatalogService, ServiceCatalogApi } from './service-catalog-api';
  */
 @Component({
   selector: 'app-service-catalog',
-  imports: [CommonModule, FormsModule, MatIconModule, TranslatePipe],
+  imports: [ScreenCanDirective, CommonModule, FormsModule, MatIconModule, TranslatePipe],
   templateUrl: './service-catalog.html',
   styleUrl: './service-catalog.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

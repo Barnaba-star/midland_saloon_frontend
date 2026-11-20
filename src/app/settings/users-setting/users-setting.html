@@ -149,7 +149,7 @@
     {{ totalElements }} {{ 'USERS_SETTING_PAGE.USERS_SUFFIX' | translate }}
   </span>
 
-  <button
+  <button *appCan="'btn.users.add'"
     type="button"
     class="add-user-button"
     [matTooltip]="'USERS_SETTING_PAGE.ADD_USER_BTN' | translate"
@@ -371,7 +371,7 @@
 
               <!-- BRANCHES THEY WORK IN -->
               @if (!user?.isRoot) {
-                <button
+                <button *appCan="'btn.users.branches'"
                   type="button"
                   class="action-button role-button"
                   [matTooltip]="'USER_BRANCHES.TOOLTIP' | translate"
@@ -383,6 +383,7 @@
               }
 
               <!-- RESEND ACTIVATION CODE -->
+              <ng-container *appCan="'btn.users.resendCode'">
               <button
                 *ngIf="user?.mustChangePassword"
                 type="button"
@@ -394,6 +395,7 @@
                 <mat-icon>sms</mat-icon>
                 <span>{{ 'USERS_SETTING_PAGE.BTN_RESEND_CODE' | translate }}</span>
               </button>
+              </ng-container>
 
 
               <!-- VIEW -->
@@ -409,7 +411,7 @@
 
 
               <!-- DELETE -->
-              <button
+              <button *appCan="'btn.users.delete'"
                 type="button"
                 class="action-button delete-button"
                 [matTooltip]="'USERS_SETTING_PAGE.TOOLTIP_DELETE_USER' | translate"

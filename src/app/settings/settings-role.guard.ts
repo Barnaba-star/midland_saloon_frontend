@@ -36,3 +36,39 @@ export const settingsGuard: CanActivateFn = () => {
 
 export const settingsManageGuard = requireAnyRole(SETTINGS_MANAGE_ROLES);
 export const settingsRootOnlyGuard = requireAnyRole(SETTINGS_ROOT_ONLY_ROLES);
+
+/** Who may open Settings > Muonekano: ROOT, or the MANAGE_SCREEN_ACCESS permission (DIRECTOR). */
+export const canManageScreens = (auth: Authentication): boolean => {
+  if (auth.hasRole('ROOT')) return true;
+  try {
+    return auth.getPermissions().split(',').includes('MANAGE_SCREEN_ACCESS');
+  } catch {
+    return false;
+  }
+};
+
+export const settingsScreenGuard: CanActivateFn = () => {
+  const auth = inject(Authentication);
+  const router = inject(Router);
+  return canManageScreens(auth) ? true : router.createUrlTree([settingsLandingRoute(auth)]);
+};
+
+/**
+ * Settings' first section this user may open, minding Settings > Muonekano
+ * (same order as the Settings menu).
+ */
+export const settingsScreenLanding = (auth: Authentication, access: { see(key: string): boolean }): string => {
+  const sections: [string, string, boolean][] = [
+    ['/settings/role', 'tab.settings.role', hasAnyRole(auth, SETTINGS_MANAGE_ROLES)],
+    ['/settings/node', 'tab.settings.branch', hasAnyRole(auth, SETTINGS_ROLES)],
+    ['/settings/users', 'tab.settings.users', hasAnyRole(auth, SETTINGS_MANAGE_ROLES)],
+    ['/settings/serviceCatalog', 'tab.settings.serviceCatalog', hasAnyRole(auth, SETTINGS_ROLES)],
+    ['/settings/commission', 'tab.settings.commission', hasAnyRole(auth, SETTINGS_ROLES)],
+    ['/settings/permissions', 'tab.settings.permissions', hasAnyRole(auth, SETTINGS_ROOT_ONLY_ROLES)],
+    ['/settings/configuration', 'tab.settings.config', hasAnyRole(auth, SETTINGS_ROOT_ONLY_ROLES)],
+    ['/settings/storage', 'tab.settings.storage', hasAnyRole(auth, SETTINGS_ROOT_ONLY_ROLES)],
+    ['/settings/screen', 'tab.settings.screen', canManageScreens(auth)],
+  ];
+  const first = sections.find(([, key, allowed]) => allowed && access.see(key));
+  return first ? first[0] : '/dashboard';
+};

@@ -5,7 +5,7 @@ import { filter } from 'rxjs/operators';
 import { SidenavItem } from '../Utils/component/main-sidenav-component/model';
 import { MainSidenav2 } from '../Utils/component/main-sidenav2/main-sidenav2';
 import { Authentication } from '../Utils/services/authentication';
-import { ADMIN_MANAGE_ROLES, ADMIN_ROLES, ADMIN_ROOT_ONLY_ROLES, adminLandingRoute } from './admin-role.guard';
+import { ADMIN_MANAGE_ROLES, ADMIN_ROLES, ADMIN_ROOT_ONLY_ROLES, adminScreenLanding } from './admin-role.guard';
 
 /**
  * The third area, beside POS and Settings.
@@ -39,7 +39,7 @@ export class Admin implements OnInit {
   }
 
   ngOnInit(): void {
-    this.router.navigate([adminLandingRoute]);
+    this.router.navigate([adminScreenLanding(this.visibility, this.visibility.screen)]);
   }
 
   isHome = true;
@@ -53,48 +53,56 @@ export class Admin implements OnInit {
       label: 'ADMIN_MENU.MESSAGES',
       icon: 'announce',
       route: '/admin/messages',
+      screen: 'tab.admin.messages',
       roles: this.adminRoles
     },
     {
       label: 'ADMIN_MENU.GUIDANCE',
       icon: 'guidelines',
       route: '/admin/guidance',
+      screen: 'tab.admin.guidance',
       roles: this.adminRoles
     },
     {
       label: 'SETTINGS_MENU.ERRORS',
       icon: 'warning',
       route: '/admin/errors',
+      screen: 'tab.admin.errors',
       roles: this.adminRoles
     },
     {
       label: 'SETTINGS_MENU.AUDIT',
       icon: 'history',
       route: '/admin/audit',
+      screen: 'tab.admin.audit',
       roles: this.adminRoles
     },
     {
       label: 'SETTINGS_MENU.EXPIRING',
       icon: 'calender',
       route: '/admin/expiring',
+      screen: 'tab.admin.expiring',
       roles: this.adminRoles
     },
     {
       label: 'SETTINGS_MENU.PAYMENTS',
       icon: 'payment',
       route: '/admin/payments',
+      screen: 'tab.admin.payments',
       roles: this.manageRoles
     },
     {
       label: 'PAGE_T.PAYROLL',
       icon: 'pay',
       route: '/admin/payroll',
+      screen: 'tab.admin.payroll',
       roles: this.manageRoles
     },
     {
       label: 'SETTINGS_MENU.REGIONS',
       icon: 'office',
       route: '/admin/regions',
+      screen: 'tab.admin.regions',
       roles: this.rootOnlyRoles
     }
   ];

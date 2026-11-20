@@ -34,7 +34,7 @@
     ></app-search-box>
 
     <!-- ADD BRANCH -->
-    <button
+    <button *appCan="'btn.branch.add'"
       type="button"
       class="add-branch-btn"
       [title]="'NODE_SETTING_PAGE.TOOLTIP_ADD_BRANCH' | translate"
@@ -202,7 +202,7 @@
          deleted - same guard the row buttons used to carry. -->
     <mat-menu #branchMenu="matMenu" class="branch-action-menu">
 
-      <button
+      <button *appCan="'btn.branch.edit'"
         mat-menu-item
         type="button"
         [disabled]="item.branchCode?.toUpperCase() === 'ROOT'"
@@ -211,12 +211,12 @@
         <span>{{ 'NODE_SETTING_PAGE.TOOLTIP_EDIT' | translate }}</span>
       </button>
 
-      <button mat-menu-item type="button" (click)="openSubscriptionDialog(item)">
+      <button *appCan="'btn.branch.subscription'" mat-menu-item type="button" (click)="openSubscriptionDialog(item)">
         <mat-icon>payments</mat-icon>
         <span>{{ 'NODE_SETTING_PAGE.TOOLTIP_SUBSCRIPTION' | translate }}</span>
       </button>
 
-      <button mat-menu-item type="button" (click)="addUserToBranch(item)">
+      <button *appCan="'btn.branch.addUser'" mat-menu-item type="button" (click)="addUserToBranch(item)">
         <mat-icon>person_add</mat-icon>
         <span>{{ 'NODE_SETTING_PAGE.TOOLTIP_ADD_USER' | translate }}</span>
       </button>
@@ -233,12 +233,12 @@
 
       <!-- Destructive, so it sits apart from the rest. -->
       @if (isRoot && item.branchCode?.toUpperCase() !== 'ROOT') {
-        <button mat-menu-item type="button" class="menu-item-danger" (click)="purgeBranchData(item)">
+        <button *appCan="'btn.branch.purge'" mat-menu-item type="button" class="menu-item-danger" (click)="purgeBranchData(item)">
           <mat-icon>delete_sweep</mat-icon>
           <span>{{ 'PURGE_BRANCH.MENU' | translate }}</span>
         </button>
       }
-      <button
+      <button *appCan="'btn.branch.delete'"
         mat-menu-item
         type="button"
         class="menu-item-danger"

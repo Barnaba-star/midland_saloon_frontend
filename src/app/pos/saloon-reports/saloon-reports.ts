@@ -95,44 +95,52 @@ export class SaloonReports implements OnInit{
          {
       icon: 'stock',
       title: 'REPORTS.STOCK',
+      screen: 'tab.reports.stock',
       roles: [...this.fullAccessRoles, 'MANAGER']
     },
        {
       icon: 'payment2',
       title: 'REPORTS.INCOME',
+      screen: 'tab.reports.income',
       roles: this.fullAccessRoles
     },
     {
       // What the Other commission collected for each of the CEO's items, and paying out of them.
       icon: 'pay',
       title: 'REPORTS.OTHER',
+      screen: 'tab.reports.other',
       roles: this.fullAccessRoles
     },
       {
       icon: 'store',
       title: 'REPORTS.STORE',
+      screen: 'tab.reports.store',
       roles: [...this.fullAccessRoles, 'MANAGER', 'CASHIER']
     },
     {
       icon: 'person2',
       title: 'REPORTS.STAFF',
+      screen: 'tab.reports.staff',
       roles: [...this.fullAccessRoles, 'MANAGER', 'CASHIER']
     },
     {
       icon: 'service',
       title: 'REPORTS.SERVICE',
+      screen: 'tab.reports.service',
       roles: this.fullAccessRoles
     },
     {
       // Closing a shift: what the cashier took against what they counted.
       icon: 'pay',
       title: 'REPORTS.CASHUP',
+      screen: 'tab.reports.cashup',
       roles: [...this.fullAccessRoles, 'MANAGER', 'CASHIER']
     },
     {
       // Counting the store's unopened items at one go, and what went missing.
       icon: 'stock',
       title: 'REPORTS.VARIANCE',
+      screen: 'tab.reports.variance',
       // A cashier counts the store at their shift's handover.
       roles: [...this.fullAccessRoles, 'MANAGER', 'CASHIER']
     },
@@ -140,6 +148,7 @@ export class SaloonReports implements OnInit{
       // What each service brings in, what sells most, and when.
       icon: 'report',
       title: 'REPORTS.PROFIT',
+      screen: 'tab.reports.profit',
       roles: [...this.fullAccessRoles, 'MANAGER']
     },
     {
@@ -147,12 +156,14 @@ export class SaloonReports implements OnInit{
       // Never the cashier - it checks the till's own bills.
       icon: 'report',
       title: 'REPORTS.DOOR',
+      screen: 'tab.reports.door',
       roles: [...this.fullAccessRoles, 'MANAGER']
     },
     {
       // Every pot's balance since the start.
       icon: 'payment2',
       title: 'REPORTS.LEDGER',
+      screen: 'tab.reports.ledger',
       roles: this.fullAccessRoles
     },
 

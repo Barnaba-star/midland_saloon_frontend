@@ -1,3 +1,4 @@
+import { ScreenCanDirective } from '../../Utils/services/screen-can.directive';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { TitleAction } from "../../Utils/component/title/title.component";
 import { DialogComponent } from '../../Utils/component/dialog/dialog';
@@ -24,7 +25,7 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-role-setting',
-  imports: [MatIconModule, Title2, DatePipe,UpperCasePipe, MatPaginatorModule, TranslatePipe],
+  imports: [ScreenCanDirective, MatIconModule, Title2, DatePipe,UpperCasePipe, MatPaginatorModule, TranslatePipe],
   templateUrl: './role-setting.html',
   styleUrl: './role-setting.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

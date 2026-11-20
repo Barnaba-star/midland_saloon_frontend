@@ -1,3 +1,4 @@
+import { ScreenCanDirective } from '../../Utils/services/screen-can.directive';
 import { LangDatePipe } from '../../Utils/pipes/lang-date.pipe';
 import { StatusKeyPipe } from '../status-key.pipe';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@angular/core';
@@ -38,7 +39,7 @@ interface PaymentSummaryDisplay {
 }
 @Component({
   selector: 'app-saloon-sales',
-  imports: [LangDatePipe, StatusKeyPipe, ShiftBar, 
+  imports: [ScreenCanDirective, LangDatePipe, StatusKeyPipe, ShiftBar, 
     EmptyStateComponent,
     MatIconModule,
     Title2,
@@ -84,7 +85,10 @@ export class SaloonSales implements OnInit{
   ngOnInit(): void {
     // Selling is what this page is opened for: start on New Sales (the open
     // bills), not History. History stays one tap away on its tab.
-    this.onAction('SALES.ADD');
+    // ...unless Settings > Muonekano hides it for this role.
+    const visible = this.getTitled(this.titleActions).map(a => a.title);
+    const first = visible.includes('SALES.ADD') ? 'SALES.ADD' : visible[0];
+    if (first) this.onAction(first);
   }
   selectedSales = '';
   saleOpenedUID: string = '';
@@ -92,11 +96,13 @@ export class SaloonSales implements OnInit{
     {
       icon: 'add',
       title: 'SALES.ADD',
+      screen: 'tab.sales.add',
       roles: ['ROOT', 'STAFF', 'DIRECTOR', 'CEO', 'MANAGER', 'CASHIER'],
     },
     {
       icon: 'history',
       title: 'SALES.MANAGE',
+      screen: 'tab.sales.manage',
       roles: ['ROOT', 'STAFF', 'DIRECTOR', 'CEO', 'MANAGER', 'CASHIER'],
     },
   ];

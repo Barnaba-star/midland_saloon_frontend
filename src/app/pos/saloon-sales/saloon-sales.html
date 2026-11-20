@@ -21,7 +21,7 @@
           </span>
         </p>
 
-        <button class="add-bill-btn" [disabled]="(shiftState === 'NONE' || shiftState === 'CLOSED')" [title]="(shiftState === 'NONE' || shiftState === 'CLOSED') ? ('SHIFT.NEED_OPEN' | translate) : ''" (click)="openNewSales()">
+        <button *appCan="'btn.sales.new'" class="add-bill-btn" [disabled]="(shiftState === 'NONE' || shiftState === 'CLOSED')" [title]="(shiftState === 'NONE' || shiftState === 'CLOSED') ? ('SHIFT.NEED_OPEN' | translate) : ''" (click)="openNewSales()">
           <span>+</span>
           {{ 'SALES_PAGE.OPEN_BILL' | translate }}
         </button>
@@ -43,7 +43,7 @@
 
                   <!-- Only while the bill reads zero; once a service is on it there is nothing to delete. -->
                   @if (!((sale.bill || 0) > 0) && sale.paymentStatus !== 'PAID') {
-                    <button type="button" class="bill-delete-btn" (click)="deleteEmptyBill(sale)" [disabled]="deletingBill === sale.uid">
+                    <button *appCan="'btn.sales.deleteEmpty'" type="button" class="bill-delete-btn" (click)="deleteEmptyBill(sale)" [disabled]="deletingBill === sale.uid">
                       <mat-icon>delete</mat-icon>
                       <span>{{ 'COMMON.DELETE' | translate }}</span>
                     </button>
@@ -145,7 +145,7 @@
 
 
   <!-- FUNGA BILL
-  <button
+  <button *appCan="'btn.sales.closeBill'"
     type="button"
     class="sale-action-btn complete-btn"
     (click)="closeBill(sale)"

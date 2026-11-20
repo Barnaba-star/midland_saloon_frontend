@@ -42,7 +42,7 @@ constructor(private router: Router, private route: ActivatedRoute, private cdr: 
     // opening straight into a sub-section would fetch a dashboard nobody is
     // looking at.
     this.checkIfHome();
-    if (this.isHome) {
+    if (this.isHome && this.visibility.screen.see('pos.home')) {
       this.loadDashboard();
     }
     // The till's lists, fetched quietly now so opening them is instant.
@@ -73,30 +73,35 @@ menuItems: SidenavItem[] = [
     // but did nothing, so there was no way back to it once you had opened a
     // section.
     route: '/pos',
+    screen: 'pos.home',
     roles: this.allRoles
   },
   {
     label: 'MENU.STAFF',
     icon: 'person',
     route: '/pos/saloonStaff',
+    screen: 'pos.staff',
     roles: this.allRoles
   },
   {
     label: 'MENU.SERVICE',
     icon: 'service',
     route:'/pos/saloonService',
+    screen: 'pos.service',
     roles: this.allRoles
   },
   {
     label: 'MENU.STORE',
     icon: 'store',
     route: '/pos/saloonStore',
+    screen: 'pos.store',
     roles: this.allRoles
   },
    {
     label: 'MENU.SALES',
     icon: 'payment2',
      route:'/pos/saloonSales',
+    screen: 'pos.sales',
     roles: this.allRoles,
   },
   // MENU.QUEUE (/pos/saloonQueue, the door-QR queue) is off since 2026-11-14:
@@ -106,18 +111,21 @@ menuItems: SidenavItem[] = [
     label: 'MENU.BOARD',
     icon: 'levels',
     route: '/pos/saloonBoard',
+    screen: 'pos.board',
     roles: this.allRoles
   },
   {
     label: this.reportLabel,
     icon: 'report',
     route: '/pos/saloonReports',
+    screen: 'pos.reports',
     roles: this.allRoles
   },
   {
     label: 'MENU.SETTING',
     icon: 'setting',
     route: '/pos/saloonSetting',
+    screen: 'pos.setting',
     roles: this.fullAccessRoles
   },
   {
@@ -126,12 +134,14 @@ menuItems: SidenavItem[] = [
     label: 'MENU.SUPPORT',
     icon: 'announce',
     route: '/pos/saloonSupport',
+    screen: 'pos.support',
     roles: this.allRoles
   },
   {
     label: 'MENU.HELP',
     icon: 'guidelines',
     route: '/pos/saloonHelp',
+    screen: 'pos.help',
     roles: this.allRoles
   }
 ];
@@ -143,6 +153,16 @@ return this.visibility.filteredMenuItems(menu);
   private checkIfHome() {
     const wasHome = this.isHome;
     this.isHome = this.route.firstChild === null;
+
+    // Settings > Muonekano may hide the POS home for this role: open their
+    // first visible section instead.
+    if (this.isHome && !this.visibility.screen.see('pos.home')) {
+      const next = this.getItems(this.menuItems).find(i => i.route && i.route !== '/pos');
+      if (next?.route) {
+        this.router.navigate([next.route], { replaceUrl: true });
+        return;
+      }
+    }
 
     // This component owns the router-outlet, so it is never destroyed while
     // moving between POS sections - ngOnInit runs once and once only. Without

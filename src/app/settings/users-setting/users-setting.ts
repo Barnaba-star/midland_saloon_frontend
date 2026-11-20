@@ -1,3 +1,4 @@
+import { ScreenCanDirective } from '../../Utils/services/screen-can.directive';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { TitleAction, TitleComponent } from '../../Utils/component/title/title.component';
 import { MatDialog } from '@angular/material/dialog';
@@ -44,7 +45,7 @@ import { SearchBoxComponent } from '../../Utils/component/search-box/search-box.
 @Component({
   selector: 'app-users-setting',
   standalone: true,
-  imports: [
+  imports: [ScreenCanDirective, 
     MatIconModule,
     CommonModule,
     ReactiveFormsModule,

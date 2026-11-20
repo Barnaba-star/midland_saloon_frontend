@@ -19,6 +19,8 @@ export interface TitleAction {
   title: string;
   disabled?: boolean;
   roles?:string[];
+  /** Settings > Muonekano key: hidden when the user's roles hide it. */
+  screen?: string;
 }
 
 @Component({

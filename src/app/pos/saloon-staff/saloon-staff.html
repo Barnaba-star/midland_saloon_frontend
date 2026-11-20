@@ -169,18 +169,18 @@
                         <mat-icon>visibility</mat-icon>
                       </button>
 
-                      <button mat-icon-button type="button" [matTooltip]="'STAFF_CARD.BUTTON' | translate" (click)="onStaffCard(staff)">
+                      <button *appCan="'btn.staff.card'" mat-icon-button type="button" [matTooltip]="'STAFF_CARD.BUTTON' | translate" (click)="onStaffCard(staff)">
                         <mat-icon>qr_code_2</mat-icon>
                       </button>
-                      <button mat-icon-button type="button" [matTooltip]="'STAFF_PHOTOS.BUTTON' | translate" (click)="onStaffPhotos(staff)">
+                      <button *appCan="'btn.staff.photos'" mat-icon-button type="button" [matTooltip]="'STAFF_PHOTOS.BUTTON' | translate" (click)="onStaffPhotos(staff)">
                         <mat-icon>photo_library</mat-icon>
                       </button>
 
-                      <button mat-icon-button type="button" [matTooltip]="'STAFF_PAGE.TOOLTIP_EDIT' | translate" (click)="onEditSaloonStaffPage(staff)">
+                      <button *appCan="'btn.staff.edit'" mat-icon-button type="button" [matTooltip]="'STAFF_PAGE.TOOLTIP_EDIT' | translate" (click)="onEditSaloonStaffPage(staff)">
                         <mat-icon>edit</mat-icon>
                       </button>
 
-                      <button mat-icon-button class="delete-action-icon" type="button" [matTooltip]="'STAFF_PAGE.TOOLTIP_DELETE' | translate" (click)="onDeleteSaloonStaffPage(staff)">
+                      <button *appCan="'btn.staff.delete'" mat-icon-button class="delete-action-icon" type="button" [matTooltip]="'STAFF_PAGE.TOOLTIP_DELETE' | translate" (click)="onDeleteSaloonStaffPage(staff)">
                         <mat-icon>delete_outline</mat-icon>
                       </button>
                     </td>

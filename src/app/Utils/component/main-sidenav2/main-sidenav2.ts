@@ -1,3 +1,4 @@
+import { ScreenCanDirective } from '../../services/screen-can.directive';
 import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
@@ -49,6 +50,7 @@ import { SidenavItem } from '../main-sidenav-component/model';
   standalone: true,
 
   imports: [
+    ScreenCanDirective,
     MatIconModule,
     MatDividerModule,
     MatTooltipModule,

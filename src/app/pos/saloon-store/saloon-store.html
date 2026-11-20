@@ -16,7 +16,7 @@
        <div class="store-management-actions">
 
   <!-- ADD STORE -->
-  <button
+  <button *appCan="'btn.store.add'"
     type="button"
     class="add-store-btn"
     [title]="'STORE_PAGE.TOOLTIP_ADD_STORE' | translate"
@@ -164,7 +164,7 @@
                     <div class="action-buttons">
 
 
-                      <button
+                      <button *appCan="'btn.store.addQty'"
                         type="button"
                         class="action-btn add-btn"
                         [title]="'STORE_PAGE.ADD_QUANTITY_BTN' | translate"
@@ -185,11 +185,11 @@
   <span>{{ 'STORE_PAGE.TOOLTIP_OPEN_STORE' | translate }}</span>
 </button>
                       <!-- Edit and delete a store item (owner 2026-11-14). -->
-                      <button type="button" class="action-btn edit-store-btn" [title]="'COMMON.EDIT' | translate" (click)="editStore(store)">
+                      <button *appCan="'btn.store.edit'" type="button" class="action-btn edit-store-btn" [title]="'COMMON.EDIT' | translate" (click)="editStore(store)">
                         <mat-icon>edit</mat-icon>
                         <span>{{ 'COMMON.EDIT' | translate }}</span>
                       </button>
-                      <button type="button" class="action-btn delete-store-btn" [title]="'COMMON.DELETE' | translate" (click)="askDeleteStore(store)">
+                      <button *appCan="'btn.store.delete'" type="button" class="action-btn delete-store-btn" [title]="'COMMON.DELETE' | translate" (click)="askDeleteStore(store)">
                         <mat-icon>delete_outline</mat-icon>
                         <span>{{ 'COMMON.DELETE' | translate }}</span>
                       </button>
@@ -334,7 +334,7 @@
                  <td class="actions-column sx-card-actions">
   <div class="action-buttons">
     @if (store.status === 'OPEN') {
-      <button
+      <button *appCan="'btn.store.closeOpen'"
         type="button"
         class="action-btn close-btn"
         [title]="'STORE_PAGE.TOOLTIP_CLOSE_STORE' | translate"

@@ -683,7 +683,8 @@
     "EXPIRING": "Expiring branches",
     "REGIONS": "Regions",
     "PAYROLL": "Payroll",
-    "SERVICE_CATALOG": "System services"
+    "SERVICE_CATALOG": "System services",
+    "SCREEN": "Screen access"
   },
   "SETTINGS_PAGE": {
     "TITLE": "System Settings",
@@ -2838,5 +2839,27 @@
     "TIP2": "Good light - no shadow, no window behind them.",
     "TIP3": "One from the front, one from the left, one from the right.",
     "TIP4": "No sunglasses or mask. If they wear a cap at work, take one with it on."
+  },
+  "SCREEN_ACCESS": {
+    "TITLE": "Screen access",
+    "SUBTITLE": "Pick a role, then switch each menu, tab and button on or off. Every change is saved at once. Hiding only changes the screen - the system's permissions remain the real protection.",
+    "LOADING": "Loading…",
+    "LOAD_ERROR": "Could not load screen access.",
+    "RETRY": "Try again",
+    "NO_ROLES": "No roles to show.",
+    "ROLES": "Roles",
+    "HIDDEN_N": "{{n}} hidden",
+    "SEES_ALL": "sees everything",
+    "ROOT_NOTE": "ROOT always sees everything. Someone with more than one role sees what any of their roles sees.",
+    "FOR": "What {{role}} sees",
+    "HINT": "Tap a switch to show or hide. Anything new added to the system is visible to everyone until hidden.",
+    "SAVING": "Saving…",
+    "SAVED": "Saved",
+    "SAVE_ERROR": "Not saved - try again",
+    "SHOW_ALL": "Show all",
+    "HIDE_ALL": "Hide all",
+    "VISIBLE": "Visible",
+    "HIDDEN": "Hidden",
+    "PICK_ROLE": "Pick a role on the left."
   }
 }

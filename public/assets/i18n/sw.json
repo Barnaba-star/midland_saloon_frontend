@@ -683,7 +683,8 @@
     "EXPIRING": "Matawi yanayoisha",
     "REGIONS": "Mikoa",
     "PAYROLL": "Payroll",
-    "SERVICE_CATALOG": "Huduma za mfumo"
+    "SERVICE_CATALOG": "Huduma za mfumo",
+    "SCREEN": "Muonekano"
   },
   "SETTINGS_PAGE": {
     "TITLE": "Mipangilio ya Mfumo",
@@ -2838,5 +2839,27 @@
     "TIP2": "Mwanga mzuri - si kivuli, si dirisha nyuma yake.",
     "TIP3": "Moja ya mbele, moja upande wa kushoto, moja upande wa kulia.",
     "TIP4": "Bila miwani ya jua wala barakoa. Kama huvaa kofia kazini, piga moja akiwa nayo."
+  },
+  "SCREEN_ACCESS": {
+    "TITLE": "Muonekano",
+    "SUBTITLE": "Chagua nafasi (role), kisha washa au zima kila menyu, tabo na kitufe. Kila badiliko linahifadhiwa papo hapo. Kinachofichwa ni muonekano tu - ruhusa (permissions) za mfumo ndizo ulinzi halisi.",
+    "LOADING": "Inapakia…",
+    "LOAD_ERROR": "Imeshindwa kupakia muonekano.",
+    "RETRY": "Jaribu tena",
+    "NO_ROLES": "Hakuna nafasi za kuonyesha.",
+    "ROLES": "Nafasi",
+    "HIDDEN_N": "{{n}} vimefichwa",
+    "SEES_ALL": "anaona vyote",
+    "ROOT_NOTE": "ROOT anaona kila kitu daima. Mtu mwenye nafasi zaidi ya moja anaona kinachoonekana kwa angalau moja yao.",
+    "FOR": "Muonekano wa {{role}}",
+    "HINT": "Bonyeza swichi kuonyesha au kuficha. Kipya kikiongezwa kwenye mfumo kinaonekana kwa wote mpaka kifichwe.",
+    "SAVING": "Inahifadhi…",
+    "SAVED": "Imehifadhiwa",
+    "SAVE_ERROR": "Haikuhifadhiwa - jaribu tena",
+    "SHOW_ALL": "Onyesha vyote",
+    "HIDE_ALL": "Ficha vyote",
+    "VISIBLE": "Kinaonekana",
+    "HIDDEN": "Kimefichwa",
+    "PICK_ROLE": "Chagua nafasi upande wa kushoto."
   }
 }

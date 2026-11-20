@@ -3,6 +3,16 @@ export interface Release { v: string; date: string; sw: string[]; en: string[]; 
 
 export const RELEASES: Release[] = [
   {
+    "v": "1.0.41",
+    "date": "2026-11-20",
+    "sw": [
+      "Mipangilio > Muonekano (ROOT na DIRECTOR): chagua nafasi (CEO, Meneja, Keshia...), kisha washa au zima kila menyu, tabo na kitufe ambacho nafasi hiyo inaona - kwenye website na kwenye app. Kila badiliko linahifadhiwa papo hapo. Mwenye nafasi mbili anaona kinachoonekana kwa angalau moja yao; ROOT anaona vyote daima."
+    ],
+    "en": [
+      "Settings > Screen access (ROOT and DIRECTOR): pick a role (CEO, Manager, Cashier...), then switch on or off each menu, tab and button that role sees - on the website and in the app. Every change is saved at once. Someone with two roles sees what either of them sees; ROOT always sees everything."
+    ]
+  },
+  {
     "v": "1.0.40",
     "date": "2026-11-19",
     "sw": [

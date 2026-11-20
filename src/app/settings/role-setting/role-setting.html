@@ -47,7 +47,7 @@
         {{ 'COMMON.ACTIVE' | translate }}
       </div>
 
-      <button
+      <button *appCan="'btn.role.add'"
         type="button"
         class="add-role-btn"
         (click)="onSaveRole()">
@@ -150,7 +150,7 @@
     <span class="action-label">{{ 'ROLE_SETTING_PAGE.TOOLTIP_VIEW' | translate }}</span>
   </button>
 
-  <button
+  <button *appCan="'btn.role.edit'"
     class="action-btn"
     type="button"
     [title]="'ROLE_SETTING_PAGE.TOOLTIP_EDIT' | translate"
@@ -159,7 +159,7 @@
     <span class="action-label">{{ 'ROLE_SETTING_PAGE.TOOLTIP_EDIT' | translate }}</span>
   </button>
 
-  <button
+  <button *appCan="'btn.role.delete'"
     class="action-btn delete"
     type="button"
     [title]="'ROLE_SETTING_PAGE.TOOLTIP_DELETE' | translate"

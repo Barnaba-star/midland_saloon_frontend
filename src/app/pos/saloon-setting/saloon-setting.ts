@@ -1,3 +1,4 @@
+import { ScreenCanDirective } from '../../Utils/services/screen-can.directive';
 import { StatusKeyPipe } from '../status-key.pipe';
 import { ServiceCatalogPick } from '../service-catalog-pick/service-catalog-pick';
 import { BranchCatalogService, ServiceCatalogApi } from '../../settings/service-catalog/service-catalog-api';
@@ -55,7 +56,7 @@ export interface SaloonServiceEntity {
 
 @Component({
   selector: 'app-saloon-setting',
-  imports: [StatusKeyPipe, 
+  imports: [ScreenCanDirective, StatusKeyPipe, 
     OtherSplit, QueueCardSetting, ServicesQrSetting, EmptyStateComponent,Title2, MatIconModule, RecordtableComponent, DecimalPipe, UpperCasePipe, CommonModule, FormsModule, MatMenuModule, MatPaginator, MatButtonModule, TranslatePipe, MatTooltipModule],
   templateUrl: './saloon-setting.html',
   styleUrl: './saloon-setting.css',
@@ -82,47 +83,51 @@ throw new Error('Method not implemented.');
     private catalogApi: ServiceCatalogApi
   ) { }
   ngOnInit(): void {
-    this.selectedSetting='SALON.SERVICE'
-      this.saloonServiceInfo=false;
-  this.saloonServiceAddForm=false;
-  this.serviceDataSource.data=[];
-  this.findSaloonServicePage();
-  this.addCommission=false;
+    // Services first, unless Settings > Muonekano hides it for this role.
+    const visible = this.getTitled(this.titleActions).map(a => a.title);
+    const first = visible.includes('SALON.SERVICE') ? 'SALON.SERVICE' : visible[0];
+    if (first) this.onAction(first);
   }
   selectedSetting = '';
   titleActions: TitleAction[] = [
     {
       icon: 'person2',
       title: 'SALON.STAFF',
+      screen: 'tab.posSetting.users',
       roles: ['ROOT', 'STAFF', 'DIRECTOR', 'CEO', 'MANAGER', 'CASHIER']
     },
     {
       icon: 'service',
       title: 'SALON.SERVICE',
+      screen: 'tab.posSetting.service',
       roles: ['ROOT', 'STAFF', 'DIRECTOR', 'CEO', 'MANAGER', 'CASHIER']
     },
 
     {
       icon: 'commission',
       title: 'SALON.COMMISSION',
+      screen: 'tab.posSetting.commission',
       roles: ['ROOT', 'STAFF', 'DIRECTOR', 'CEO', 'MANAGER', 'CASHIER']
     },
     {
       // Only the CEO decides what the Other commission pays for.
       icon: 'pay',
       title: 'SALON.OTHER_SPLIT',
+      screen: 'tab.posSetting.otherSplit',
       roles: ['DIRECTOR', 'CEO']
     },
     {
       // The door QR queue and the customer card's reward rule - the CEO's call.
       icon: 'team',
       title: 'SALON.QUEUE_CARD',
+      screen: 'tab.posSetting.queueCard',
       roles: ['ROOT', 'DIRECTOR', 'CEO']
     },
     {
       // The services QR to print: guests scan it and see services + prices.
       icon: 'service',
       title: 'SALON.SERVICES_QR',
+      screen: 'tab.posSetting.servicesQr',
       roles: ['ROOT', 'DIRECTOR', 'CEO']
     }
   ];

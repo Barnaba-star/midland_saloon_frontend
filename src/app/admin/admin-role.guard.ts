@@ -46,3 +46,22 @@ export const adminManageGuard: CanActivateFn = () => {
   const router = inject(Router);
   return hasAnyRole(auth, ADMIN_MANAGE_ROLES) ? true : router.createUrlTree([adminLandingRoute]);
 };
+
+/**
+ * Admin's first section this user may open, minding Settings > Muonekano
+ * (same order as the Admin menu).
+ */
+export const adminScreenLanding = (auth: Authentication, access: { see(key: string): boolean }): string => {
+  const sections: [string, string, string[]][] = [
+    ['/admin/messages', 'tab.admin.messages', ADMIN_ROLES],
+    ['/admin/guidance', 'tab.admin.guidance', ADMIN_ROLES],
+    ['/admin/errors', 'tab.admin.errors', ADMIN_ROLES],
+    ['/admin/audit', 'tab.admin.audit', ADMIN_ROLES],
+    ['/admin/expiring', 'tab.admin.expiring', ADMIN_ROLES],
+    ['/admin/payments', 'tab.admin.payments', ADMIN_MANAGE_ROLES],
+    ['/admin/payroll', 'tab.admin.payroll', ADMIN_MANAGE_ROLES],
+    ['/admin/regions', 'tab.admin.regions', ADMIN_ROOT_ONLY_ROLES],
+  ];
+  const first = sections.find(([, key, roles]) => hasAnyRole(auth, roles) && access.see(key));
+  return first ? first[0] : '/dashboard';
+};

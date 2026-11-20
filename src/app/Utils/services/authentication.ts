@@ -7,6 +7,8 @@ import { SidenavItem } from '../component/main-sidenav-component/model';
 import { TitleAction } from '../component/title/title.component';
 import { environment } from '../enviroments/environment';
 import { Observable } from 'rxjs';
+import { inject } from '@angular/core';
+import { ScreenAccess } from './screen-access';
 import { Response, ResponseList, ResponsePage } from '../models/responces';
 
 
@@ -17,6 +19,8 @@ import { Response, ResponseList, ResponsePage } from '../models/responces';
 export class Authentication {
 constructor(private cookieService:CookieService, private http:HttpClient){}
 private jwtHelper = new JwtHelperService();
+/** Settings > Muonekano: menus and tabs a role does not see. */
+readonly screen = inject(ScreenAccess);
 private baseURL = environment.baseApiUrl
 private profilePicURL = `${this.baseURL}/attachment`
 
@@ -44,11 +48,12 @@ setToken(token: string): void {
 removeToken(): void {
   this.cookieService.delete('jwt_token');
   this.clearRoleCaches();
+  this.screen.clear();
 }
 
 private clearRoleCaches(): void {
-  this.filteredMenuCache = new WeakMap<SidenavItem[], SidenavItem[]>();
-  this.filteredTitleCache = new WeakMap<TitleAction[], TitleAction[]>();
+  this.filteredMenuCache = new WeakMap<SidenavItem[], { hidden: ReadonlySet<string>; items: SidenavItem[] }>();
+  this.filteredTitleCache = new WeakMap<TitleAction[], { hidden: ReadonlySet<string>; items: TitleAction[] }>();
 }
 
 getUsername(): string {
@@ -216,44 +221,49 @@ getPersonnelName():string{
 // app-title2 into an endless ngOnChanges loop (NG0103). The result only
 // depends on the caller's own (fixed) array and the roles in the token, so
 // it is cached against that array.
-private filteredMenuCache = new WeakMap<SidenavItem[], SidenavItem[]>();
-private filteredTitleCache = new WeakMap<TitleAction[], TitleAction[]>();
+// The cache also remembers which hidden-keys set (Settings > Muonekano) it
+// was made against; reading the signal here makes the calling template
+// follow it when it changes.
+private filteredMenuCache = new WeakMap<SidenavItem[], { hidden: ReadonlySet<string>; items: SidenavItem[] }>();
+private filteredTitleCache = new WeakMap<TitleAction[], { hidden: ReadonlySet<string>; items: TitleAction[] }>();
 
 filteredMenuItems(menuItems:SidenavItem[]): SidenavItem[] {
+  const hidden = this.screen.hidden();
   const cached = this.filteredMenuCache.get(menuItems);
-  if (cached) {
-    return cached;
+  if (cached && cached.hidden === hidden) {
+    return cached.items;
   }
 
   const filtered = menuItems
     .filter(item =>
-      !item.roles || item.roles.some(role => this.hasRole(role))
+      (!item.roles || item.roles.some(role => this.hasRole(role))) && !(item.screen && hidden.has(item.screen))
     )
     .map(item => ({
       ...item,
       children: item.children?.filter(child =>
-        !child.roles || child.roles.some(role => this.hasRole(role))
+        (!child.roles || child.roles.some(role => this.hasRole(role))) && !(child.screen && hidden.has(child.screen))
       )
     }))
     .filter(item =>
       !item.children || item.children.length > 0 || item.route
     );
 
-  this.filteredMenuCache.set(menuItems, filtered);
+  this.filteredMenuCache.set(menuItems, { hidden, items: filtered });
   return filtered;
 }
 
 filteredTitleActions(titles: TitleAction[]): TitleAction[] {
+  const hidden = this.screen.hidden();
   const cached = this.filteredTitleCache.get(titles);
-  if (cached) {
-    return cached;
+  if (cached && cached.hidden === hidden) {
+    return cached.items;
   }
 
   const filtered = titles.filter(title =>
-    !title.roles || title.roles.some(role => this.hasRole(role))
+    (!title.roles || title.roles.some(role => this.hasRole(role))) && !(title.screen && hidden.has(title.screen))
   );
 
-  this.filteredTitleCache.set(titles, filtered);
+  this.filteredTitleCache.set(titles, { hidden, items: filtered });
   return filtered;
 }
 

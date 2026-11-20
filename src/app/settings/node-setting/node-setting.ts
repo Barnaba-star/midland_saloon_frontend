@@ -1,3 +1,4 @@
+import { ScreenCanDirective } from '../../Utils/services/screen-can.directive';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { TitleAction } from "../../Utils/component/title/title.component";
 import { FormField } from '../../Utils/models/form-field';
@@ -40,7 +41,7 @@ import { ActivationCodeDialogComponent } from '../../Utils/component/dialogs/act
 
 @Component({
   selector: 'app-node-setting',
-  imports: [MatIconModule,  MatStepperModule,  MatCardModule, Title2, CommonModule, MatPaginator, TranslatePipe, MatTooltipModule, MatMenuModule, SearchBoxComponent],
+  imports: [ScreenCanDirective, MatIconModule,  MatStepperModule,  MatCardModule, Title2, CommonModule, MatPaginator, TranslatePipe, MatTooltipModule, MatMenuModule, SearchBoxComponent],
   templateUrl: './node-setting.html',
   styleUrl: './node-setting.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

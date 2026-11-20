@@ -1,3 +1,4 @@
+import { ScreenCanDirective } from '../../Utils/services/screen-can.directive';
 import { ComfirmDialogComponent } from '../../Utils/component/comfirm-dialog/comfirm-dialog';
 import { StatusKeyPipe } from '../status-key.pipe';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@angular/core';
@@ -22,7 +23,7 @@ import { EmptyStateComponent } from '../../Utils/component/empty-state/empty-sta
 
 @Component({
   selector: 'app-saloon-bookings',
-  imports: [StatusKeyPipe, SearchBoxComponent, 
+  imports: [ScreenCanDirective, StatusKeyPipe, SearchBoxComponent, 
     EmptyStateComponent,Title2, MatIcon, DecimalPipe, UpperCasePipe, TranslatePipe],
   templateUrl: './saloon-store.html',
   styleUrl: './saloon-store.css',
