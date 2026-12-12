@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mwongozo - Setting ya POS · SalonixTZ</title>
+<link rel="icon" href="/salonix-64.png">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Allura&family=Inter:wght@400;600;800;900&display=swap');
+  :root { --ink:#1c1410; --muted:#6f6254; --amber:#e8a020; --amber-d:#b26a00; --line:#e8dcc8; --soft:#fbf6ee; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Inter, system-ui, sans-serif; color:var(--ink); background:#f3ece1; line-height:1.55; }
+  .page { max-width: 820px; margin: 0 auto; background:#fff; padding: 40px 48px 56px; }
+  .bar { position: sticky; top:0; display:flex; gap:10px; justify-content:flex-end; padding:10px 16px; background:var(--ink); z-index:2; }
+  .bar button { font: 800 15px Inter, sans-serif; border:0; border-radius:10px; padding:10px 18px; cursor:pointer; background:var(--amber); color:var(--ink); }
+  .bar a { color:#f3ece1; align-self:center; font-weight:600; text-decoration:none; margin-right:auto; }
+  h1, h2 { font-family: Inter, system-ui, sans-serif; font-weight:900; letter-spacing:-.5px; margin:0; }
+  h1 { font-size: 46px; line-height:1.05; }
+  .cover .script { font-family: Allura, cursive; font-size: 34px; color: var(--amber); display:block; margin-bottom:4px; }
+  h2 { font-size: 28px; margin-top: 34px; padding-top: 8px; border-top: 3px solid var(--amber); }
+  h3 { font-size: 19px; margin: 18px 0 4px; }
+  .cover { background: var(--ink); color:#f3ece1; border-radius: 18px; padding: 30px 32px; margin-bottom: 26px; }
+  .cover h1 { color: var(--amber); }
+  .cover p { margin: 8px 0 0; color:#d9ccb8; }
+  ol, ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  .tip, .warn { border-radius: 12px; padding: 12px 14px; margin: 12px 0; font-size: 15px; }
+  .tip { background: var(--soft); border-left: 5px solid var(--amber); }
+  .warn { background: #fdecea; border-left: 5px solid #b3261e; }
+  .btn { display:inline-block; font-weight:800; background:var(--amber); color:var(--ink); padding:1px 8px; border-radius:6px; font-size: 14px; white-space:nowrap; }
+  table { width:100%; border-collapse: collapse; margin: 10px 0; font-size: 15px; }
+  td, th { border:1px solid var(--line); padding: 8px 10px; text-align:left; vertical-align: top; }
+  th { background: var(--soft); }
+  .toc { columns: 2; font-size: 15px; }
+  .foot { margin-top: 40px; color: var(--muted); font-size: 13px; text-align:center; }
+
+  /* Picha za skrini zenye mishale / namba (2026-12-07) */
+  figure.shot { margin: 14px 0 20px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--soft); break-inside: avoid; }
+  figure.shot img { display: block; width: 100%; height: auto; }
+  figure.shot.phone { max-width: 340px; margin-left: auto; margin-right: auto; }
+  figure.shot figcaption { padding: 10px 14px 12px; font-size: 14px; border-top: 1px solid var(--line); background: #fff; }
+  figure.shot figcaption b { display: block; margin-bottom: 4px; }
+  figure.shot ol.co { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 14px; }
+  figure.shot ol.co li { margin: 0; display: flex; gap: 7px; align-items: baseline; }
+  figure.shot ol.co i { font-style: normal; flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #e0262f; color: #fff; font-size: 12px; font-weight: 800; }
+  @media print { figure.shot { -webkit-print-color-adjust: exact; print-color-adjust: exact; } figure.shot ol.co i { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+  /* Video fupi za hatua kwa hatua (2026-12-08) */
+  figure.clip { margin: 6px auto 22px; max-width: 340px; border: 2px solid #e0262f; border-radius: 14px; overflow: hidden; background: #fff; break-inside: avoid; }
+  figure.clip.wide { max-width: 100%; }
+  figure.clip img { display: block; width: 100%; height: auto; }
+  figure.clip figcaption { padding: 8px 12px; font-size: 14px; font-weight: 700; background: #1c1410; color: #fff; display: flex; gap: 8px; align-items: center; }
+  figure.clip figcaption span { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #e0262f; font-size: 11px; }
+  @media print { figure.clip { display: none; } }
+  @media (max-width: 640px) { .page { padding: 24px 18px 40px; } h1 { font-size: 36px; } .toc { columns: 1; } }
+  @media print {
+    body { background:#fff; }
+    .bar { display:none; }
+    .page { padding: 0; max-width: none; }
+    h2 { break-before: auto; break-after: avoid; }
+    .tip, .warn, table, li { break-inside: avoid; }
+    .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    @page { size: A4; margin: 16mm 14mm; }
+  }
+</style>
+</head>
+<body>
+<div class="bar">
+  <a href="/pos/saloonSetting" onclick="var r=document.referrer;if(r&&r.indexOf(location.origin)===0){if(history.length>1){history.back();}else{location.href=r;}return false;}">&larr; Rudi</a>
+  <button onclick="window.print()">Print / Hifadhi PDF</button>
+</div>
+<div class="page">
+<div class="cover">
+  <span class="script">SalonixTZ</span>
+  <h1>Setting ya POS</h1>
+  <p><b>Mwongozo wa CEO na ofisi kuu</b> - SalonixTZ (app na website)</p>
+  <p>Mipangilio ya tawi lako: watumiaji, huduma na bei, kamisheni ya kila huduma, Matumizi Mengineyo, kadi ya mteja na TV, na QR ya huduma.</p>
+</div>
+<div class="toc">
+  <ol>
+    <li>Kufungua Setting</li>
+    <li>Watumiaji</li>
+    <li>Huduma</li>
+    <li>Kamisheni</li>
+    <li>Matumizi Mengineyo</li>
+    <li>Kadi &amp; TV</li>
+    <li>QR ya Huduma</li>
+    <li>Setting kwenye app</li>
+    <li>Maswali ya kawaida</li>
+  </ol>
+</div>
+
+<h2>1. Kufungua Setting</h2>
+<p>Kwenye website bonyeza menyu <span class="btn">Mipangilio</span> pembeni kushoto, ndani ya POS. Kwenye app, fungua kigae <span class="btn">Setting</span>. Juu ya ukurasa kuna vitufe hivi:</p>
+<figure class="shot"><img src="img/sp-vichupo.jpg" alt="Mipangilio ya tawi: vitufe" loading="lazy"><figcaption><b>Mipangilio ya tawi: vitufe</b><ol class="co"><li><i>1</i>Menyu ya Mipangilio</li><li><i>2</i>Watumiaji</li><li><i>3</i>Kamisheni</li><li><i>4</i>Matumizi Mengineyo</li><li><i>5</i>QR ya Huduma</li></ol></figcaption></figure>
+<figure class="clip"><img src="vid/v-sp-fungua.webp" alt="Video: Kufungua Setting" loading="lazy"><figcaption><span>▶</span>Video fupi: Kufungua Setting</figcaption></figure>
+<table>
+  <tr><th>Kitufe</th><th>Kazi yake</th><th>Nani</th></tr>
+  <tr><td><b>Watumiaji</b></td><td>Akaunti za kuingia kwenye mfumo, majukumu (roles) na ufikiaji.</td><td>CEO, ofisi kuu</td></tr>
+  <tr><td><b>Huduma</b></td><td>Huduma za tawi, bei na muda wake.</td><td>CEO, ofisi kuu</td></tr>
+  <tr><td><b>Kamisheni</b></td><td>Pesa ya kila huduma inavyogawanyika kwenye mafungu.</td><td>CEO, ofisi kuu</td></tr>
+  <tr><td><b>Matumizi Mengineyo</b></td><td>Fungu la Matumizi Mengineyo linalipia vitu gani.</td><td>CEO, director</td></tr>
+  <tr><td><b>Kadi &amp; TV</b></td><td>Zawadi ya wateja wa kudumu, ofa ya TV na zawadi ya mshindi wa wiki.</td><td>CEO, ofisi kuu</td></tr>
+  <tr><td><b>QR ya Huduma</b></td><td>QR ya kubandika saluni: mteja anaona huduma, bei na wasusi.</td><td>CEO, ofisi kuu</td></tr>
+</table>
+<div class="warn">Meneja na cashier hawaoni Setting. Hata wakiandika anwani yake, mfumo unawarudisha.</div>
+
+<h2>2. Watumiaji</h2>
+<p>Bonyeza <span class="btn">Watumiaji</span>. Ukurasa unaitwa <b>Usimamizi wa Watumiaji</b>. Kila mstari unaonyesha Jina la Mtumiaji, Jina Kamili, Jukumu na Tawi.</p>
+<figure class="shot"><img src="img/sp-watumiaji.jpg" alt="Usimamizi wa Watumiaji" loading="lazy"><figcaption><b>Usimamizi wa Watumiaji</b><ol class="co"><li><i>1</i>Sajili mtumiaji</li><li><i>2</i>Badili jukumu</li><li><i>3</i>Mzuie</li><li><i>4</i>Amezuiwa</li></ol></figcaption></figure>
+<figure class="clip"><img src="vid/v-sp-watumiaji.webp" alt="Video: Kuongeza mtumiaji" loading="lazy"><figcaption><span>▶</span>Video fupi: Kuongeza mtumiaji</figcaption></figure>
+<h3>Kusajili mtumiaji mpya</h3>
+<ol>
+  <li>Bonyeza <span class="btn">Ongeza Mtumiaji</span>. Kwanza linafunguka dirisha la <b>Chagua Mfanyakazi</b>: tafuta mfanyakazi aliyesajiliwa tayari kwa jina au simu, au bonyeza <span class="btn">Jaza taarifa mwenyewe</span>.</li>
+  <li>Jaza Jina la Kwanza, Jina la Kati, Jina la Mwisho, Jinsia, Tarehe ya Kuzaliwa, Simu, Barua pepe na Anwani.</li>
+  <li>Chagua <b>Role</b>. CEO anaweza kusajili <b>MANAGER</b> na <b>CASHIER</b> tu. Ofisi kuu inaweza kusajili majukumu ya juu zaidi.</li>
+  <li>Hifadhi. Dirisha <b>Mtumiaji amesajiliwa</b> linaonyesha <b>Jina la kuingia</b> na <b>Namba ya kuingia</b>. Bonyeza <span class="btn">Nakili</span> na umpe mtumiaji.</li>
+</ol>
+<div class="tip">Namba ya kuingia inafanya kazi kwa saa 72, na inatumika mara moja tu. Pia inatumwa kwa SMS kwenye simu yake. Akiingia mara ya kwanza, ataombwa kuweka neno lake la siri.</div>
+<div class="warn">Namba ya kuingia inaonekana mara moja tu. Ikipotea, tuma nyingine kutoka kwenye orodha ya watumiaji.</div>
+<h3>Kubadilisha jukumu</h3>
+<p>Kwenye mstari wa mtumiaji, bonyeza <span class="btn">Weka role</span>. Dirisha <b>Panga Majukumu ya Mtumiaji</b> linaonyesha <b>Majukumu aliyopewa</b>. Ongeza jukumu, au bonyeza <span class="btn">Ondoa jukumu</span>.</p>
+<h3>Kumzuia au kumrudisha mtumiaji</h3>
+<ul>
+  <li><span class="btn">Ondoa ufikiaji</span>: mtumiaji hataweza kuingia tena. Rekodi yake na kila alichofanya vinabaki, na hakuna kinachofutwa. Mstari wake unaonyesha <b>Hana ufikiaji</b>.</li>
+  <li><span class="btn">Rudisha ufikiaji</span>: anaweza kuingia tena kwa neno lake la siri la kawaida.</li>
+</ul>
+<div class="tip">Huwezi kujiondolea ufikiaji wako mwenyewe. Akaunti ya root haiwezi kuondolewa hapa.</div>
+<table>
+  <tr><th>Jukumu</th><th>Anafanya nini kwenye saluni</th></tr>
+  <tr><td><b>CEO</b></td><td>Mmiliki wa tawi: kila kitu, pamoja na Setting na ripoti zote.</td></tr>
+  <tr><td><b>MANAGER</b></td><td>Meneja: mauzo, wahudumu, store, ripoti nyingi (si za pesa zote).</td></tr>
+  <tr><td><b>CASHIER</b></td><td>Anapokea malipo, anafungua na kufunga zamu, anahesabu store.</td></tr>
+</table>
+<p><b>Wahudumu</b> (wasusi) hawasajiliwi hapa. Wanasajiliwa kwenye menyu ya <b>Watumishi</b> (angalia mwongozo wa Wahudumu).</p>
+
+<h2>3. Huduma</h2>
+<p>Bonyeza <span class="btn">Huduma</span>. Unaona orodha ya huduma za tawi: Huduma, Msimbo, Bei, Muda (dakika) na Hali (Hai / Haipo Hai).</p>
+<figure class="shot"><img src="img/sp-huduma.jpg" alt="Huduma za Saluni" loading="lazy"><figcaption><b>Huduma za Saluni</b><ol class="co"><li><i>1</i>Ongeza huduma</li><li><i>2</i>Hali</li><li><i>3</i>Bei</li></ol></figcaption></figure>
+<figure class="clip"><img src="vid/v-sp-huduma.webp" alt="Video: Kuongeza huduma" loading="lazy"><figcaption><span>▶</span>Video fupi: Kuongeza huduma</figcaption></figure>
+<ol>
+  <li>Bonyeza <span class="btn">Ongeza Huduma</span>. Kwenye simu (na app) linafunguka dirisha la <b>Huduma za mfumo</b>; kwenye skrini pana ya website linafunguka fomu ya huduma moja kwa moja.</li>
+  <li>Tiki huduma zinazotolewa kwenye tawi hili (zilizopo tayari zinaonyesha <i>Ipo tayari</i>), kisha bonyeza <span class="btn">Endelea - weka bei</span>.</li>
+  <li>Weka <b>Bei (TSh)</b> kwa kila huduma, kisha <span class="btn">Hifadhi</span>.</li>
+  <li>Huduma isiyo kwenye orodha: bonyeza <span class="btn">Ongeza mwenyewe (huduma isiyo kwenye orodha)</span> na ujaze fomu.</li>
+</ol>
+<p>Kwenye mstari wa huduma, menyu ya vitendo ina <span class="btn">Tazama</span>, <span class="btn">Hariri</span> na <span class="btn">Futa</span>.</p>
+<div class="warn">Huduma mpya haiuziki mpaka uiwekee kamisheni (sehemu ya 4).</div>
+<p>Maelezo zaidi yako kwenye mwongozo wa <a href="/manual/huduma.html">Huduma</a>.</p>
+
+<h2>4. Kamisheni</h2>
+<p>Bonyeza <span class="btn">Kamisheni</span>. Ukurasa unaitwa <b>Mipangilio ya Kamisheni ya Huduma</b>. Kila huduma inagawanya bei yake kwenye mafungu haya:</p>
+<figure class="shot"><img src="img/sp-kamisheni.jpg" alt="Mipangilio ya Kamisheni" loading="lazy"><figcaption><b>Mipangilio ya Kamisheni</b><ol class="co"><li><i>1</i>Vichujio</li><li><i>2</i>Zisizo na kamisheni</li><li><i>3</i>Huduma na mgawanyo wake</li></ol></figcaption></figure>
+<figure class="clip"><img src="vid/v-sp-kamisheni.webp" alt="Video: Kuchuja huduma za kamisheni" loading="lazy"><figcaption><span>▶</span>Video fupi: Kuchuja huduma za kamisheni</figcaption></figure>
+<table>
+  <tr><th>Fungu</th><th>Ni pesa ya nini</th></tr>
+  <tr><td><b>Mhudumu</b></td><td>Kamisheni ya msusi aliyefanya huduma.</td></tr>
+  <tr><td><b>Mmiliki</b></td><td>Faida ya mmiliki.</td></tr>
+  <tr><td><b>TRA</b></td><td>Kodi ya serikali.</td></tr>
+  <tr><td><b>Matengenezo</b>, <b>Dharura</b>, <b>Mkopo</b></td><td>Akiba za matengenezo, dharura na kulipa mkopo.</td></tr>
+  <tr><td><b>Kodi</b>, <b>Luku</b>, <b>Maji</b></td><td>Kodi ya pango, umeme na maji.</td></tr>
+  <tr><td><b>Manunuzi</b></td><td>Kununua vifaa vya store (dawa, rangi, mafuta).</td></tr>
+  <tr><td><b>Mengineyo</b></td><td>Matumizi Mengineyo (sehemu ya 5).</td></tr>
+</table>
+<h3>Kuweka kamisheni ya huduma</h3>
+<ol>
+  <li>Tumia vichujio <span class="btn">Zote</span>, <span class="btn">Zina kamisheni</span> na <span class="btn">Hazina kamisheni</span> kupata huduma.</li>
+  <li>Kwenye huduma inayoonyesha <b>Haina kamisheni bado</b>, bonyeza <span class="btn">Weka kamisheni</span>. Kwa huduma yenye kamisheni, tumia <span class="btn">Hariri Kamisheni</span>.</li>
+  <li>Kwa kila fungu, andika <b>Kiasi</b> kwa shilingi. Mfumo unaonyesha <b>Asilimia</b> yake.</li>
+  <li>Angalia <b>Kiasi Kilichobaki</b>. Lazima kifike 0, yaani mafungu yote yajumlishe bei nzima ya huduma.</li>
+  <li>Bonyeza <span class="btn">Hifadhi Kamisheni</span>.</li>
+</ol>
+<div class="tip">Mfano: huduma ya Tshs 10,000 inaweza kugawanywa hivi: Mhudumu 4,000, Mmiliki 3,000, Manunuzi 1,000, TRA 500, Kodi 500, Luku 300, Maji 200 na Mengineyo 500.</div>
+<div class="warn">Ukifuta kamisheni ya huduma, huduma hiyo haitauzika mpaka uweke mgawanyo mpya.</div>
+
+<h2>5. Matumizi Mengineyo</h2>
+<p>Bonyeza <span class="btn">Matumizi Mengineyo</span> (CEO). Pesa ya fungu la Matumizi Mengineyo kwenye kila mauzo inagawanywa kwenye vitu unavyoweka hapa. Kila kitu kinapata akiba yake.</p>
+<figure class="shot"><img src="img/sp-mengineyo.jpg" alt="Matumizi Mengineyo" loading="lazy"><figcaption><b>Matumizi Mengineyo</b><ol class="co"><li><i>1</i>Ongeza haraka</li><li><i>2</i>Kitu chako</li><li><i>3</i>Hifadhi</li></ol></figcaption></figure>
+<figure class="clip"><img src="vid/v-sp-mengineyo.webp" alt="Video: Kugawanya Matumizi Mengineyo" loading="lazy"><figcaption><span>▶</span>Video fupi: Kugawanya Matumizi Mengineyo</figcaption></figure>
+<ol>
+  <li>Chini ya <b>Ongeza haraka</b> bonyeza kitu kilichopendekezwa: Internet ofisini, King'amuzi, Vocha, Mafuta ya magari ya viongozi, Mishahara ya walinzi, Generator. Au bonyeza <span class="btn">Ongeza kitu</span> na uandike jina lako.</li>
+  <li>Weka <b>Sehemu ya Mengineyo</b> (%) kwa kila kitu. Safu ya mfano inaonyesha kila kitu kingepata kiasi gani.</li>
+  <li>Angalia <b>Jumla</b>. Inaonyesha <i>zimebaki X%</i> au <i>imezidi kwa X%</i>. Lazima ifike 100%.</li>
+  <li>Bonyeza <span class="btn">Hifadhi</span>.</li>
+</ol>
+<div class="tip">Mgawanyo unaanza kutumika kwa mauzo yajayo. Pesa iliyokusanywa tayari inabaki kwenye akiba ya <b>Mengineyo</b>. Kila kitu kinaonekana kwenye <b>Ripoti &gt; Ripoti ya Matumizi Mengineyo</b>, ambako unakilipa.</div>
+<p>Ukiondoa vitu vyote na kuhifadhi, Matumizi Mengineyo yanarudi kuwa fungu moja.</p>
+
+<h2>6. Kadi &amp; TV</h2>
+<p>Bonyeza <span class="btn">Kadi &amp; TV</span> (kwenye website). Kuna sehemu mbili.</p>
+<figure class="shot"><img src="img/sp-kadi.jpg" alt="Kadi &amp; TV" loading="lazy"><figcaption><b>Kadi &amp; TV</b><ol class="co"><li><i>1</i>Washa zawadi</li><li><i>2</i>Kila ziara ngapi</li><li><i>3</i>Punguzo</li><li><i>4</i>Ofa kwenye TV</li><li><i>5</i>Fungua TV</li></ol></figcaption></figure>
+<figure class="shot phone"><img src="img/sp-kadi-mteja.jpg" alt="Kadi ya mteja kwenye simu yake" loading="lazy"><figcaption><b>Kadi ya mteja kwenye simu yake</b><ol class="co"><li><i>1</i>QR ya mteja</li><li><i>2</i>Ziara na zawadi</li></ol></figcaption></figure>
+<figure class="shot"><img src="img/sp-tv.jpg" alt="TV ya saluni: ofa, mshindi wa wiki na QR" loading="lazy"><figcaption><b>TV ya saluni: ofa, mshindi wa wiki na QR</b></figcaption></figure>
+<figure class="clip"><img src="vid/v-sp-kadi.webp" alt="Video: Kadi ya mteja na TV" loading="lazy"><figcaption><span>▶</span>Video fupi: Kadi ya mteja na TV</figcaption></figure>
+<h3>Kadi ya mteja (zawadi)</h3>
+<p>Mteja anayekuja mara nyingi anapata punguzo. Ziara huhesabiwa bili ikilipwa.</p>
+<ol>
+  <li>Washa <b>Washa zawadi</b>.</li>
+  <li>Weka <b>Kila ziara (N)</b>, <b>Punguzo (TZS)</b> na <b>Bili ya chini (TZS)</b>. Mfumo unaonyesha mfano: <i>Kila ziara 5 mteja anapata punguzo la TZS 2,000.</i></li>
+  <li>Bonyeza <span class="btn">Hifadhi</span>.</li>
+</ol>
+<p>Kwenye bili, cashier anabonyeza <span class="btn">Mteja</span> na kuscan kadi ya mteja au kuandika namba yake ya simu. Mteja mpya anapata SMS yenye kiungo cha kadi yake. Kwenye simu yake, kadi inaonyesha QR yake, ziara zake na zawadi inayokuja (angalia mwongozo wa Mauzo).</p>
+<h3>TV &amp; Mashindano</h3>
+<ol>
+  <li><b>Ofa ya TV</b>: andika ofa itakayoonekana kwenye TV ya saluni, mfano <i>Leo: kusuka punguzo 10%</i>. Ukiiacha tupu, TV haionyeshi mstari wa ofa.</li>
+  <li><b>Zawadi ya mshindi wa wiki (TZS)</b>: pesa ya mhudumu bora wa wiki. Weka 0 kama hakuna zawadi.</li>
+  <li>Bonyeza <span class="btn">Hifadhi</span>.</li>
+  <li>Bonyeza <span class="btn">Fungua TV</span>. Ukurasa wa TV unafunguka. Fungua kiungo hicho kwenye TV ya saluni (browser) na ubonyeze <span class="btn">Skrini nzima</span>.</li>
+</ol>
+<p>TV inaonyesha ofa, <b>Mhudumu bora wa wiki</b>, kanuni ya kadi ya mteja na QR ya huduma (<i>Scan uone huduma zetu</i>). Mshindi anachaguliwa kwenye menyu ya <b>Mashindano</b>: alama zinatokana na wateja waliohudumiwa, wateja waliorudi na nyota walizotoa wateja.</p>
+
+<h2>7. QR ya Huduma</h2>
+<p>Bonyeza <span class="btn">QR ya Huduma</span>. Hii ni <b>QR ya huduma za branch</b>. Ichapishe na uibandike mlangoni, ukutani au mezani. Mtu akiiscan kwa simu yake, anaona huduma zote za tawi, bei na muda, pamoja na wasusi (picha na nyota), bila kuingia kwenye mfumo.</p>
+<figure class="shot"><img src="img/sp-qr.jpg" alt="QR ya Huduma" loading="lazy"><figcaption><b>QR ya Huduma</b><ol class="co"><li><i>1</i>QR ya kubandika</li><li><i>2</i>Chapisha</li><li><i>3</i>Ukurasa wa mteja</li><li><i>4</i>Tuma WhatsApp</li><li><i>5</i>QR mpya</li></ol></figcaption></figure>
+<figure class="shot phone"><img src="img/sp-qr-mteja.jpg" alt="Mteja akiscan QR anaona hivi" loading="lazy"><figcaption><b>Mteja akiscan QR anaona hivi</b><ol class="co"><li><i>1</i>Mteja anaona hivi</li><li><i>2</i>Tafuta huduma</li><li><i>3</i>Bei na muda</li></ol></figcaption></figure>
+<figure class="clip"><img src="vid/v-sp-qr.webp" alt="Video: QR ya Huduma" loading="lazy"><figcaption><span>▶</span>Video fupi: QR ya Huduma</figcaption></figure>
+<table>
+  <tr><th>Kitufe</th><th>Kazi yake</th></tr>
+  <tr><td><span class="btn">Chapisha</span></td><td>Inachapisha kadi ya QR yenye maandishi <i>Huduma zetu - Scan QR uone huduma na bei zetu</i>.</td></tr>
+  <tr><td><span class="btn">Fungua ukurasa</span></td><td>Inafungua ukurasa ambao mteja ataona.</td></tr>
+  <tr><td><span class="btn">Nakili kiungo</span></td><td>Inanakili kiungo ili ukitume kwa WhatsApp au mitandao.</td></tr>
+  <tr><td><span class="btn">QR mpya</span></td><td>Inatengeneza QR mpya. Ya zamani inaacha kufanya kazi, hata kwenye TV.</td></tr>
+</table>
+<div class="warn">Ukibonyeza <b>QR mpya</b>, QR zote zilizochapishwa zinaacha kufanya kazi. Utahitaji kuchapisha na kubandika mpya.</div>
+
+<h2>8. Setting kwenye app</h2>
+<p>Kwenye app, kigae <span class="btn">Setting</span> kinafungua <b>Mipangilio</b>, yenye makundi mawili:</p>
+<ul>
+  <li><b>Timu</b>: <span class="btn">Watumiaji</span>, yaani akaunti za kuingia, nafasi (roles) na hali zao.</li>
+  <li><b>Huduma na pesa</b>: <span class="btn">Huduma</span>, <span class="btn">Kamisheni</span>, <span class="btn">Mgawanyo wa Matumizi Mengineyo</span> na <span class="btn">QR ya Huduma</span>.</li>
+</ul>
+<table>
+  <tr><th>Website</th><th>App</th></tr>
+  <tr><td>Kamisheni: unaandika <b>Kiasi</b> (TSh) kwa kila fungu</td><td>Kamisheni: unaandika <b>asilimia</b> kwa kila fungu. Huduma iliyowekwa inaonyesha <i>Imewekwa · 100%</i>.</td></tr>
+  <tr><td>Kichujio <b>Hazina kamisheni</b></td><td>Kitufe <i>X hazina kamisheni - weka sasa</i></td></tr>
+  <tr><td><b>Kadi &amp; TV</b></td><td>Haipo kwenye app. Iweke kwenye website.</td></tr>
+</table>
+<p>Kitufe cha kitabu juu ya skrini ya Mipangilio kinafungua mwongozo huu.</p>
+
+<h2>9. Maswali ya kawaida</h2>
+<table>
+  <tr><th>Tatizo</th><th>Fanya hivi</th></tr>
+  <tr><td>Sioni menyu ya Mipangilio</td><td>Ni ya CEO na ofisi kuu tu. Meneja na cashier hawaioni.</td></tr>
+  <tr><td>Huduma haionekani kwenye Mauzo</td><td>Haina kamisheni bado, au haipo hai (Haipo Hai). Iwekee kamisheni kwenye sehemu ya 4.</td></tr>
+  <tr><td>Siwezi kuhifadhi kamisheni</td><td><b>Kiasi Kilichobaki</b> si 0. Rekebisha mafungu yajumlishe bei nzima.</td></tr>
+  <tr><td>Mtumiaji amepoteza namba ya kuingia</td><td>Tuma nyingine kutoka kwenye orodha ya watumiaji. Namba ya zamani inaisha baada ya saa 72.</td></tr>
+  <tr><td>Mfanyakazi ameacha kazi</td><td>Bonyeza <b>Ondoa ufikiaji</b>. Rekodi zake zinabaki.</td></tr>
+  <tr><td>Siwezi kumpa mtu jukumu la CEO</td><td>CEO anaweza kutoa MANAGER na CASHIER tu. Ofisi kuu inatoa majukumu ya juu.</td></tr>
+  <tr><td>QR ya huduma imenakiliwa na watu wasiohusika</td><td>Bonyeza <b>QR mpya</b>, kisha chapisha na ubandike mpya.</td></tr>
+  <tr><td>TV haionyeshi ofa</td><td>Andika <b>Ofa ya TV</b> na ubonyeze Hifadhi. Kisha onyesha upya ukurasa wa TV.</td></tr>
+</table>
+
+<p class="foot">SalonixTZ · Mwongozo wa Setting ya POS · toleo la Desemba 2026 · www.salonixtz.com</p>
+</div>
+</body>
+</html>

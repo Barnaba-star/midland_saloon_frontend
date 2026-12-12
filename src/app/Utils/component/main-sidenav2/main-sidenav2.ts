@@ -166,6 +166,25 @@ export class MainSidenav2 implements OnInit, OnDestroy {
   @ViewChild('searchInput') searchInputRef?: ElementRef<HTMLInputElement>;
 
 
+  /** The manual (public/manual) of the window open now; all manuals otherwise (owner, 2026-12-12). */
+  manualHref(): string {
+    const u = (this.router.url || '').split('?')[0];
+    const map: [RegExp, string][] = [
+      [/^\/pos\/saloonSales/, 'mauzo'],
+      [/^\/pos\/saloonStore/, 'stoo'],
+      [/^\/pos\/saloonService/, 'huduma'],
+      [/^\/pos\/saloonSetting/, 'setting-pos'],
+      [/^\/pos\/saloonStaff/, 'wahudumu'],
+      [/^\/pos\/saloonReports/, 'ripoti'],
+      [/^\/pos\/?$/, 'pos-mwanzo'],
+      [/^\/dashboard/, 'pos-mwanzo'],
+      [/^\/settings/, 'mipangilio'],
+      [/^\/admin/, 'admin'],
+    ];
+    const hit = map.find(([re]) => re.test(u));
+    return `/manual/${hit ? hit[1] : 'index'}.html`;
+  }
+
   constructor(
     private router: Router,
     private authDetails: Authentication,

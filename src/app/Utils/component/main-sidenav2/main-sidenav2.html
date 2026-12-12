@@ -132,6 +132,11 @@
         <mat-icon>{{ isDarkMode ? 'light_mode' : 'dark_mode' }}</mat-icon>
       </button>
 
+      <!-- MWONGOZO: the manual of the window open now (owner, 2026-12-12, as in BaronixTZ) -->
+      <a class="icon-btn manual-link" [href]="manualHref()" matTooltip="Mwongozo wa dirisha hili - soma au print">
+        <mat-icon>menu_book</mat-icon>
+      </a>
+
       <!-- SETTINGS SHORTCUT -->
       <button *appCan="'btn.header.settings'"
         type="button"

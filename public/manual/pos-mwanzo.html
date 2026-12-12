@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mwongozo - POS Mwanzo · SalonixTZ</title>
+<link rel="icon" href="/salonix-64.png">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Allura&family=Inter:wght@400;600;800;900&display=swap');
+  :root { --ink:#1c1410; --muted:#6f6254; --amber:#e8a020; --amber-d:#b26a00; --line:#e8dcc8; --soft:#fbf6ee; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Inter, system-ui, sans-serif; color:var(--ink); background:#f3ece1; line-height:1.55; }
+  .page { max-width: 820px; margin: 0 auto; background:#fff; padding: 40px 48px 56px; }
+  .bar { position: sticky; top:0; display:flex; gap:10px; justify-content:flex-end; padding:10px 16px; background:var(--ink); z-index:2; }
+  .bar button { font: 800 15px Inter, sans-serif; border:0; border-radius:10px; padding:10px 18px; cursor:pointer; background:var(--amber); color:var(--ink); }
+  .bar a { color:#f3ece1; align-self:center; font-weight:600; text-decoration:none; margin-right:auto; }
+  h1, h2 { font-family: Inter, system-ui, sans-serif; font-weight:900; letter-spacing:-.5px; margin:0; }
+  h1 { font-size: 46px; line-height:1.05; }
+  .cover .script { font-family: Allura, cursive; font-size: 34px; color: var(--amber); display:block; margin-bottom:4px; }
+  h2 { font-size: 28px; margin-top: 34px; padding-top: 8px; border-top: 3px solid var(--amber); }
+  h3 { font-size: 19px; margin: 18px 0 4px; }
+  .cover { background: var(--ink); color:#f3ece1; border-radius: 18px; padding: 30px 32px; margin-bottom: 26px; }
+  .cover h1 { color: var(--amber); }
+  .cover p { margin: 8px 0 0; color:#d9ccb8; }
+  ol, ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  .tip, .warn { border-radius: 12px; padding: 12px 14px; margin: 12px 0; font-size: 15px; }
+  .tip { background: var(--soft); border-left: 5px solid var(--amber); }
+  .warn { background: #fdecea; border-left: 5px solid #b3261e; }
+  .btn { display:inline-block; font-weight:800; background:var(--amber); color:var(--ink); padding:1px 8px; border-radius:6px; font-size: 14px; white-space:nowrap; }
+  table { width:100%; border-collapse: collapse; margin: 10px 0; font-size: 15px; }
+  td, th { border:1px solid var(--line); padding: 8px 10px; text-align:left; vertical-align: top; }
+  th { background: var(--soft); }
+  .toc { columns: 2; font-size: 15px; }
+  .foot { margin-top: 40px; color: var(--muted); font-size: 13px; text-align:center; }
+
+  /* Picha za skrini zenye mishale / namba (2026-12-07) */
+  figure.shot { margin: 14px 0 20px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--soft); break-inside: avoid; }
+  figure.shot img { display: block; width: 100%; height: auto; }
+  figure.shot.phone { max-width: 340px; margin-left: auto; margin-right: auto; }
+  figure.shot figcaption { padding: 10px 14px 12px; font-size: 14px; border-top: 1px solid var(--line); background: #fff; }
+  figure.shot figcaption b { display: block; margin-bottom: 4px; }
+  figure.shot ol.co { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 14px; }
+  figure.shot ol.co li { margin: 0; display: flex; gap: 7px; align-items: baseline; }
+  figure.shot ol.co i { font-style: normal; flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #e0262f; color: #fff; font-size: 12px; font-weight: 800; }
+  @media print { figure.shot { -webkit-print-color-adjust: exact; print-color-adjust: exact; } figure.shot ol.co i { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+  /* Video fupi za hatua kwa hatua (2026-12-08) */
+  figure.clip { margin: 6px auto 22px; max-width: 340px; border: 2px solid #e0262f; border-radius: 14px; overflow: hidden; background: #fff; break-inside: avoid; }
+  figure.clip.wide { max-width: 100%; }
+  figure.clip img { display: block; width: 100%; height: auto; }
+  figure.clip figcaption { padding: 8px 12px; font-size: 14px; font-weight: 700; background: #1c1410; color: #fff; display: flex; gap: 8px; align-items: center; }
+  figure.clip figcaption span { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #e0262f; font-size: 11px; }
+  @media print { figure.clip { display: none; } }
+  @media (max-width: 640px) { .page { padding: 24px 18px 40px; } h1 { font-size: 36px; } .toc { columns: 1; } }
+  @media print {
+    body { background:#fff; }
+    .bar { display:none; }
+    .page { padding: 0; max-width: none; }
+    h2 { break-before: auto; break-after: avoid; }
+    .tip, .warn, table, li { break-inside: avoid; }
+    .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    @page { size: A4; margin: 16mm 14mm; }
+  }
+</style>
+</head>
+<body>
+<div class="bar">
+  <a href="/pos" onclick="var r=document.referrer;if(r&&r.indexOf(location.origin)===0){if(history.length>1){history.back();}else{location.href=r;}return false;}">&larr; Rudi</a>
+  <button onclick="window.print()">Print / Hifadhi PDF</button>
+</div>
+<div class="page">
+<div class="cover">
+  <span class="script">SalonixTZ</span>
+  <h1>POS - Mwanzo</h1>
+  <p><b>Mwongozo wa CEO, meneja na cashier</b> - SalonixTZ (app na website)</p>
+  <p>Kuingia, kadi za Dashboard, menyu za POS, namba za leo, chati za mapato, mstari wa zamu, Ujumbe, Msaada na Matoleo.</p>
+</div>
+<div class="toc">
+  <ol>
+    <li>Kuingia kwenye mfumo</li>
+    <li>Kadi za Dashboard</li>
+    <li>Menyu za POS (website) na vigae (app)</li>
+    <li>Vigae vya namba (Mwanzo)</li>
+    <li>Chati za Mwanzo</li>
+    <li>Mstari wa zamu</li>
+    <li>Ujumbe - ongea na makao makuu</li>
+    <li>Msaada - maelekezo kutoka makao makuu</li>
+    <li>Matoleo (app)</li>
+    <li>Maswali ya kawaida</li>
+  </ol>
+</div>
+
+<h2>1. Kuingia kwenye mfumo</h2>
+<p>Fungua <b>www.salonixtz.com</b> (bonyeza <span class="btn">Ingia</span>) au fungua app ya <b>SalonixTz</b> kwenye simu.</p>
+<figure class="shot"><img src="img/mw-ingia.jpg" alt="Ukurasa wa kuingia" loading="lazy"><figcaption><b>Ukurasa wa kuingia</b><ol class="co"><li><i>1</i>Jina la mtumiaji</li><li><i>2</i>Neno la siri</li><li><i>3</i>Ingia</li></ol></figcaption></figure>
+<figure class="clip"><img src="vid/v-mw-ingia.webp" alt="Video: Kuingia kwenye mfumo" loading="lazy"><figcaption><span>▶</span>Video fupi: Kuingia kwenye mfumo</figcaption></figure>
+<ol>
+  <li>Andika <b>Jina la mtumiaji</b> na <b>Neno la siri</b>, kisha bonyeza <span class="btn">Ingia</span>.</li>
+  <li>Kama umesajiliwa kwenye matawi zaidi ya moja, utaona <i>Chagua tawi la kufanyia kazi</i> - gusa tawi unalofanyia kazi leo.</li>
+  <li><b>Mara ya kwanza kuingia:</b> utaona <i>Karibu! Hii ni mara yako ya kwanza kuingia.</i> Andika <b>Neno la siri jipya</b> (angalau herufi 6), lirudie, kisha bonyeza <span class="btn">Hifadhi na uendelee</span>. Neno ulilopewa linatumika mara moja tu.</li>
+</ol>
+<div class="warn">Ukiona <i>Muda wa huduma wa tawi hili umeisha</i>, tawi halijalipiwa. Kwenye ukurasa wa kuingia (website) bonyeza <span class="btn">Lipa sasa</span>, au mjulishe CEO/ofisi kuu.</div>
+<table>
+  <tr><th>Ujumbe unaouona</th><th>Maana / Fanya nini</th></tr>
+  <tr><td>Jina la mtumiaji au neno la siri si sahihi.</td><td>Angalia herufi kubwa/ndogo, kisha jaribu tena.</td></tr>
+  <tr><td>Hujawekwa kufanya kazi kwenye branch hiyo.</td><td>Hujaunganishwa na tawi hilo. Muombe CEO au ofisi kuu akuweke.</td></tr>
+  <tr><td>Akaunti yako bado haina role.</td><td>Muombe msimamizi akupe jukumu (role).</td></tr>
+  <tr><td>Hakuna mtandao au server haipatikani.</td><td>Angalia data/WiFi kisha jaribu tena.</td></tr>
+</table>
+
+<h2>2. Kadi za Dashboard</h2>
+<p>Ukiingia unaona <b>Karibu, jina lako</b> na kadi zenye namba 01, 02, 03. Kila kadi inaonekana tu kama jukumu lako linairuhusu.</p>
+<figure class="shot"><img src="img/mw-dashboard.jpg" alt="Dashboard baada ya kuingia" loading="lazy"><figcaption><b>Dashboard baada ya kuingia</b><ol class="co"><li><i>1</i>Kazi ya kila siku</li><li><i>2</i>Ofisi kuu: mipangilio</li><li><i>3</i>Ofisi kuu: matawi</li><li><i>4</i>Miongozo</li><li><i>5</i>Toka</li></ol></figcaption></figure>
+<figure class="clip"><img src="vid/v-mw-dashboard.webp" alt="Video: Dashboard: kadi na Fungua" loading="lazy"><figcaption><span>▶</span>Video fupi: Dashboard: kadi na Fungua</figcaption></figure>
+<table>
+  <tr><th>Kadi (website)</th><th>Kadi (app)</th><th>Inafungua nini</th></tr>
+  <tr><td><b>POS</b></td><td><b>POS</b></td><td>Kazi ya kila siku ya saloon: fungua bili, hudumia wateja, pokea malipo na angalia store.</td></tr>
+  <tr><td><b>Mipangilio</b></td><td><b>Mipangilio</b></td><td>Ofisi kuu: watumiaji, matawi, ruhusa na mipangilio ya mfumo.</td></tr>
+  <tr><td><b>Admin</b></td><td><b>Utawala</b></td><td>Ofisi kuu: soma matawi yanachosema, na uwachapishie maelekezo.</td></tr>
+</table>
+<p>Bonyeza <span class="btn">Fungua</span> kwenye kadi unayotaka. Kitufe cha kutoka (<b>Toka</b>) kiko juu kulia.</p>
+<div class="tip">CEO, meneja na cashier wa tawi kwa kawaida wanaingia moja kwa moja kwenye <b>POS</b> - kadi za Mipangilio na Admin ni za ofisi kuu.</div>
+
+<h2>3. Menyu za POS (website) na vigae (app)</h2>
+<p>Kwenye website menyu ziko pembeni kushoto. Kwenye app, juu kuna bendi yenye jina lako na namba za leo, kisha kadi kubwa ya dhahabu ya <b>Mauzo</b> (kazi ya kila siku), na chini yake vigae vya <b>Moduli</b>. Kila mtu anaona menyu za jukumu lake tu.</p>
+<figure class="shot"><img src="img/mw-menyu.jpg" alt="POS: menyu, Mwongozo na tawi" loading="lazy"><figcaption><b>POS: menyu, Mwongozo na tawi</b><ol class="co"><li><i>1</i>Namba za leo</li><li><i>2</i>Bili na malipo</li><li><i>3</i>Ripoti na kufunga zamu</li><li><i>4</i>Ongea na makao makuu</li><li><i>5</i>Mwongozo wa dirisha hili</li><li><i>6</i>Tawi lako</li></ol></figcaption></figure>
+<figure class="clip"><img src="vid/v-mw-menyu.webp" alt="Video: Kufungua menyu kwenye simu" loading="lazy"><figcaption><span>▶</span>Video fupi: Kufungua menyu kwenye simu</figcaption></figure>
+<table>
+  <tr><th>Menyu (website)</th><th>Kigae (app)</th><th>Kazi yake</th></tr>
+  <tr><td>Nyumbani</td><td>Mwanzo</td><td>Namba za leo na chati za tawi (sehemu ya 4 na 5).</td></tr>
+  <tr><td>Watumishi</td><td>Watumishi</td><td>Wahudumu, vinyozi na wasusi wa tawi.</td></tr>
+  <tr><td>Huduma</td><td>Huduma</td><td>Huduma za saloon na bei zake.</td></tr>
+  <tr><td>Store</td><td>Store</td><td>Bidhaa za saloon, idadi na zilizotumika.</td></tr>
+  <tr><td>Mauzo</td><td>Mauzo (kadi kubwa)</td><td>Fungua bili, ongeza huduma, lipa na historia (mwongozo wa Mauzo).</td></tr>
+  <tr><td>Mashindano</td><td>Mashindano</td><td>Wahudumu bora wa wiki: wateja, wa kudumu na nyota.</td></tr>
+  <tr><td>Ripoti</td><td>Ripoti</td><td>Mapato, matumizi, kamisheni na kufunga zamu.</td></tr>
+  <tr><td>Mipangilio</td><td>Mipangilio</td><td>Mipangilio ya tawi: watumiaji, kamisheni na mgawanyo wa Matumizi Mengineyo (CEO tu).</td></tr>
+  <tr><td>Ujumbe</td><td>Ujumbe</td><td>Tuma ujumbe kwa ofisi kuu na upate majibu (sehemu ya 7).</td></tr>
+  <tr><td>Msaada</td><td>Msaada</td><td>Maelekezo kutoka makao makuu (sehemu ya 8).</td></tr>
+  <tr><td>-</td><td>Matoleo</td><td>Toleo la app ulilonalo na historia ya kila update (sehemu ya 9).</td></tr>
+</table>
+<div class="tip">Meneja na cashier wanaona menyu ya Ripoti kwa jina <b>Matumizi</b>. <b>Mipangilio</b> ya tawi inaonekana kwa CEO (na ofisi kuu) tu.</div>
+<p>Cashier hana ukurasa wa Mwanzo wenye pesa: akiingia POS kwenye app anaona vigae vya kazi zake; kwenye website ukurasa wa Nyumbani ukiwa umefichwa kwa jukumu lako, unapelekwa moja kwa moja kwenye menyu ya kwanza unayoruhusiwa.</p>
+
+<h2>4. Vigae vya namba (Mwanzo)</h2>
+<p>Website: bonyeza <span class="btn">Nyumbani</span>. App: gusa kigae <span class="btn">Mwanzo</span>. Juu kuna jina la tawi lako, kisha namba hizi:</p>
+<figure class="shot"><img src="img/mw-vigae.jpg" alt="Vigae vya namba" loading="lazy"><figcaption><b>Vigae vya namba</b><ol class="co"><li><i>1</i>Mapato ya leo</li><li><i>2</i>Bili zilizo wazi</li><li><i>3</i>Huduma za leo</li><li><i>4</i>Bidhaa zilizofunguliwa</li></ol></figcaption></figure>
+<figure class="clip"><img src="vid/v-mw-vigae.webp" alt="Video: Vigae vya namba" loading="lazy"><figcaption><span>▶</span>Video fupi: Vigae vya namba</figcaption></figure>
+<table>
+  <tr><th>Kigae</th><th>Maana yake</th></tr>
+  <tr><td><b>Mapato ya leo</b></td><td>Pesa iliyoingia leo (TZS), na mshale juu/chini wenye asilimia <i>ikilinganishwa na jana</i>.</td></tr>
+  <tr><td><b>Bili hazijalipwa</b></td><td>Idadi ya bili zilizo wazi na jumla ya pesa yake.</td></tr>
+  <tr><td><b>Huduma za leo</b></td><td>Idadi ya huduma zilizofanyika leo.</td></tr>
+  <tr><td><b>Vituo vilivyo wazi</b> (website) / <b>Bidhaa zilizofunguliwa</b> (app)</td><td>Bidhaa za store zilizofunguliwa kati ya zote, mf. 2 / 3.</td></tr>
+</table>
+<p>Kwenye app, bendi ya juu ya POS pia inaonyesha kwa ufupi <b>Mapato ya leo</b>, <b>Bili wazi</b> na <b>Huduma leo</b>.</p>
+<div class="tip">Vigae hivi ni vya kusoma tu. Kufanya kazi kwenye bili nenda <b>Mauzo</b>; kuona bidhaa nenda <b>Store</b>.</div>
+
+<h2>5. Chati za Mwanzo</h2>
+<p>Chini ya vigae kuna chati. Zinaonekana kwa CEO, meneja na ofisi kuu (cashier hazioni).</p>
+<figure class="shot"><img src="img/mw-chati.jpg" alt="Chati za Mwanzo" loading="lazy"><figcaption><b>Chati za Mwanzo</b><ol class="co"><li><i>1</i>Mapato siku 30</li><li><i>2</i>Pesa inakwenda wapi</li><li><i>3</i>Mapato kwa huduma</li><li><i>4</i>Pesa inamfikia nani</li></ol></figcaption></figure>
+<figure class="clip"><img src="vid/v-mw-chati.webp" alt="Video: Chati za Mwanzo" loading="lazy"><figcaption><span>▶</span>Video fupi: Chati za Mwanzo</figcaption></figure>
+<ul>
+  <li><b>Mapato, siku 30 zilizopita</b> - mstari wa mapato kila siku ya tawi lako. Website: peleka kipanya juu ya siku kuona tarehe na kiasi.</li>
+  <li><b>Mapato kwa huduma</b> (Mwezi huu) - huduma zilizoleta pesa nyingi; zilizobaki zinajumlishwa kama <i>Mengineyo</i>.</li>
+  <li><b>Pesa inamfikia nani</b> (Mwezi huu) - duara: Wafanyakazi, Mwenye saluni, na Gharama za uendeshaji.</li>
+  <li><b>Pesa inakwenda wapi</b> (Mwezi huu) - mafungu ya kamisheni: Mfanyakazi, Mwenye saluni, Stock, TRA, Kodi, Umeme, Maji, Matengenezo, Dharura, Mkopo, Mengineyo.</li>
+  <li><b>Stock na manunuzi</b> (Wiki hii) - pesa iliyotengwa kwa manunuzi (<i>imetengwa</i>), iliyolipwa (<i>imelipwa</i>) na inayodaiwa (<i>inadaiwa</i>), kwa kila bidhaa.</li>
+</ul>
+<p>Kama hakuna mauzo bado, chati inaonyesha <i>Bado hakuna kilichorekodiwa.</i></p>
+
+<h2>6. Mstari wa zamu</h2>
+<p>Mstari wa zamu uko juu ya ukurasa wa <b>Mauzo</b> (website na app). Bili zinafunguliwa, kuongezewa huduma na kulipwa <b>ndani ya zamu</b> tu.</p>
+<figure class="shot"><img src="img/mw-zamu.jpg" alt="Mstari wa zamu (Mauzo)" loading="lazy"><figcaption><b>Mstari wa zamu (Mauzo)</b><ol class="co"><li><i>1</i>Hali ya zamu</li><li><i>2</i>Tangu saa ngapi</li><li><i>3</i>Funga zamu</li><li><i>4</i>Inafanya kazi zamu ikiwa wazi</li></ol></figcaption></figure>
+<figure class="clip"><img src="vid/v-mw-zamu.webp" alt="Video: Kufunga zamu" loading="lazy"><figcaption><span>▶</span>Video fupi: Kufunga zamu</figcaption></figure>
+<table>
+  <tr><th>Hali</th><th>Maana / Fanya nini</th></tr>
+  <tr><td><b>Hakuna zamu</b></td><td><i>Huna zamu iliyo wazi.</i> Bonyeza <span class="btn">Fungua zamu</span> ili uanze kuuza. Kitufe cha <span class="btn">+ Fungua Bill</span> kimezimwa mpaka zamu ifunguliwe.</td></tr>
+  <tr><td><b>Wazi</b></td><td><i>Zamu iko wazi tangu saa...</i>. Unaweza kuuza. Ukimaliza kazi bonyeza <span class="btn">Funga zamu</span>, kisha <span class="btn">Ndiyo, funga</span>.</td></tr>
+  <tr><td><b>Inasubiri makabidhiano</b></td><td><i>Zamu yako imefungwa.</i> Fanya makabidhiano ya pesa na uhesabu store kwanza: bonyeza <span class="btn">Fanya makabidhiano</span> (website) au <span class="btn">Kabidhi</span> (app), kisha ufungue zamu mpya.</td></tr>
+</table>
+<p>Baada ya kufunga zamu kuna hatua mbili: <b>1. Makabidhiano ya pesa</b> na <b>2. Hesabu ya store</b> (bonyeza <span class="btn">Hesabu store</span>). Vitu vinavyokosekana store vinaandikwa kwenye zamu yako. Maelezo kamili yako kwenye mwongozo wa Ripoti.</p>
+<div class="warn">Ukishafunga zamu huwezi kuuza tena mpaka umefanya makabidhiano yake na kufungua zamu mpya.</div>
+<p>Kama mtu mwingine amefungua zamu, mstari unaonyesha <i>Imefunguliwa na (jina) tangu (saa)</i> na <i>Ukitaka kuuza wewe mwenyewe, fungua zamu yako.</i></p>
+
+<h2>7. Ujumbe - ongea na makao makuu</h2>
+<p>Fungua <span class="btn">Ujumbe</span>. Hapa unaleta maoni, swali au lalamiko kwa makao makuu na unaona jibu hapa hapa.</p>
+<figure class="shot"><img src="img/mw-ujumbe.jpg" alt="Ujumbe kwa makao makuu" loading="lazy"><figcaption><b>Ujumbe kwa makao makuu</b><ol class="co"><li><i>1</i>Ujumbe mpya</li><li><i>2</i>Aina: Maoni / Swali / Lalamiko</li><li><i>3</i>Hali ya ujumbe</li></ol></figcaption></figure>
+<figure class="clip"><img src="vid/v-mw-ujumbe.webp" alt="Video: Kutuma ujumbe mpya" loading="lazy"><figcaption><span>▶</span>Video fupi: Kutuma ujumbe mpya</figcaption></figure>
+<ol>
+  <li>Bonyeza <span class="btn">Ujumbe mpya</span>.</li>
+  <li>Chagua <b>Aina</b>: <span class="btn">Maoni</span>, <span class="btn">Swali</span> au <span class="btn">Lalamiko</span>.</li>
+  <li>Andika <b>Kichwa</b> (Ni kuhusu nini?) na <b>Ujumbe</b> (Eleza kilichotokea...).</li>
+  <li>Bonyeza <span class="btn">Tuma</span>. Utaona <i>Umetumwa. Utaona jibu hapa.</i></li>
+</ol>
+<p>Kila ujumbe una hali: <b>Mpya</b>, <b>Inashughulikiwa</b> au <b>Imefungwa</b>. Fungua ujumbe kusoma majibu na kuandika jibu lako (<i>Andika jibu...</i>). Mazungumzo yakiwa <b>Imefungwa</b> huwezi kuongeza jibu.</p>
+<div class="tip">Kwenye website kila mtu wa POS (hata cashier) anaona Ujumbe. Kwenye app, kigae cha Ujumbe ni cha CEO na meneja.</div>
+
+<h2>8. Msaada - maelekezo kutoka makao makuu</h2>
+<p>Fungua <span class="btn">Msaada</span>. Hapa kuna <b>Maelekezo kutoka makao makuu</b>: jinsi ya kufanya mambo, na kilichobadilika.</p>
+<figure class="shot"><img src="img/mw-msaada.jpg" alt="Msaada: maelekezo ya makao makuu" loading="lazy"><figcaption><b>Msaada: maelekezo ya makao makuu</b><ol class="co"><li><i>1</i>Maelekezo ya makao makuu</li><li><i>2</i>Kila elekezo</li></ol></figcaption></figure>
+<figure class="clip"><img src="vid/v-mw-msaada.webp" alt="Video: Kufungua Msaada" loading="lazy"><figcaption><span>▶</span>Video fupi: Kufungua Msaada</figcaption></figure>
+<ul>
+  <li>Maelekezo yenye video: website bonyeza <span class="btn">Angalia video</span>; app gusa <span class="btn">Angalia video (nakili link)</span> - link inanakiliwa, ibandike kwenye browser.</li>
+  <li>Maelekezo yenye faili: website bonyeza <span class="btn">Fungua faili</span>.</li>
+</ul>
+<p>Kama hakuna kitu bado utaona <i>Maelekezo yanayochapishwa na makao makuu yataonekana hapa.</i></p>
+
+<h2>9. Matoleo (app)</h2>
+<p>Kwenye app, kigae <span class="btn">Matoleo</span> kinaonyesha <b>Toleo</b> la app ulilonalo (alama <i>Ulilonalo</i>) na <b>Historia ya matoleo</b>: kila update na kilichoongezwa, jipya juu. Historia hiyo hiyo iko pia kwenye ukurasa wa kupakua app kwenye website.</p>
+<figure class="shot"><img src="img/mw-matoleo.jpg" alt="Website: ukurasa wa app (/app) - toleo na historia ya matoleo" loading="lazy"><figcaption><b>Website: ukurasa wa app (/app) - toleo na historia ya matoleo</b><ol class="co"><li><i>1</i>Toleo la sasa</li><li><i>2</i>Kila update, jipya juu</li><li><i>3</i>Pakua toleo jipya</li></ol></figcaption></figure>
+<figure class="clip"><img src="vid/v-mw-matoleo.webp" alt="Video: Toleo jipya na historia" loading="lazy"><figcaption><span>▶</span>Video fupi: Toleo jipya na historia</figcaption></figure>
+<div class="tip">App ikitoka toleo jipya, utaombwa ku-update kabla ya kuendelea. Pakua toleo jipya kutoka www.salonixtz.com/app.</div>
+
+<h2>10. Maswali ya kawaida</h2>
+<table>
+  <tr><th>Tatizo</th><th>Fanya hivi</th></tr>
+  <tr><td>Sioni menyu au kigae fulani</td><td>Jukumu lako halijaruhusiwa kukiona. Muulize CEO au ofisi kuu (Mipangilio &gt; Muonekano).</td></tr>
+  <tr><td>Mapato ya leo ni 0</td><td>Hakuna bili iliyolipwa leo bado. Angalia jina la tawi juu - huenda umeingia tawi jingine.</td></tr>
+  <tr><td>Siwezi kufungua bill</td><td>Zamu haijafunguliwa. Bonyeza <b>Fungua zamu</b> kwenye mstari wa zamu (Mauzo).</td></tr>
+  <tr><td>Chati hazionekani</td><td>Chati ni za CEO, meneja na ofisi kuu tu.</td></tr>
+  <tr><td>Nataka kuingia tawi jingine</td><td>Toka (<b>Toka</b>), kisha ingia tena na uchague tawi.</td></tr>
+  <tr><td>Nimesahau neno la siri</td><td>Muombe CEO au ofisi kuu akuwekee jipya; utalibadilisha ukiingia mara ya kwanza.</td></tr>
+</table>
+
+<p class="foot">SalonixTZ · Mwongozo wa POS Mwanzo · toleo la Desemba 2026 · www.salonixtz.com</p>
+</div>
+</body>
+</html>

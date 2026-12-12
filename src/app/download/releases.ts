@@ -3,6 +3,16 @@ export interface Release { v: string; date: string; sw: string[]; en: string[]; 
 
 export const RELEASES: Release[] = [
   {
+    "v": "1.0.42",
+    "date": "2026-12-12",
+    "sw": [
+      "Mwongozo kila dirisha: kitufe cha kitabu juu ya Mwanzo, Mauzo, Watumishi, Huduma, Store, Ripoti, Mipangilio na Utawala kinafungua mwongozo wa dirisha hilo (picha zenye mishale na video fupi). Unaweza kuusoma, kuuchapisha (print) au kuuhifadhi kama PDF. Miongozo yote: www.salonixtz.com/manual/index.html"
+    ],
+    "en": [
+      "A manual for every window: the book button at the top of Home, Sales, Staff, Services, Store, Reports, Settings and Admin opens that window's manual (pictures with arrows and short videos). Read it, print it or keep it as a PDF. All manuals: www.salonixtz.com/manual/index.html"
+    ]
+  },
+  {
     "v": "1.0.41",
     "date": "2026-11-20",
     "sw": [

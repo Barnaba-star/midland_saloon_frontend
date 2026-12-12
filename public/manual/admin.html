@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mwongozo - Admin · SalonixTZ</title>
+<link rel="icon" href="/salonix-64.png">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Allura&family=Inter:wght@400;600;800;900&display=swap');
+  :root { --ink:#1c1410; --muted:#6f6254; --amber:#e8a020; --amber-d:#b26a00; --line:#e8dcc8; --soft:#fbf6ee; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Inter, system-ui, sans-serif; color:var(--ink); background:#f3ece1; line-height:1.55; }
+  .page { max-width: 820px; margin: 0 auto; background:#fff; padding: 40px 48px 56px; }
+  .bar { position: sticky; top:0; display:flex; gap:10px; justify-content:flex-end; padding:10px 16px; background:var(--ink); z-index:2; }
+  .bar button { font: 800 15px Inter, sans-serif; border:0; border-radius:10px; padding:10px 18px; cursor:pointer; background:var(--amber); color:var(--ink); }
+  .bar a { color:#f3ece1; align-self:center; font-weight:600; text-decoration:none; margin-right:auto; }
+  h1, h2 { font-family: Inter, system-ui, sans-serif; font-weight:900; letter-spacing:-.5px; margin:0; }
+  h1 { font-size: 46px; line-height:1.05; }
+  .cover .script { font-family: Allura, cursive; font-size: 34px; color: var(--amber); display:block; margin-bottom:4px; }
+  h2 { font-size: 28px; margin-top: 34px; padding-top: 8px; border-top: 3px solid var(--amber); }
+  h3 { font-size: 19px; margin: 18px 0 4px; }
+  .cover { background: var(--ink); color:#f3ece1; border-radius: 18px; padding: 30px 32px; margin-bottom: 26px; }
+  .cover h1 { color: var(--amber); }
+  .cover p { margin: 8px 0 0; color:#d9ccb8; }
+  ol, ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  .tip, .warn { border-radius: 12px; padding: 12px 14px; margin: 12px 0; font-size: 15px; }
+  .tip { background: var(--soft); border-left: 5px solid var(--amber); }
+  .warn { background: #fdecea; border-left: 5px solid #b3261e; }
+  .btn { display:inline-block; font-weight:800; background:var(--amber); color:var(--ink); padding:1px 8px; border-radius:6px; font-size: 14px; white-space:nowrap; }
+  table { width:100%; border-collapse: collapse; margin: 10px 0; font-size: 15px; }
+  td, th { border:1px solid var(--line); padding: 8px 10px; text-align:left; vertical-align: top; }
+  th { background: var(--soft); }
+  .toc { columns: 2; font-size: 15px; }
+  .foot { margin-top: 40px; color: var(--muted); font-size: 13px; text-align:center; }
+
+  /* Picha za skrini zenye mishale / namba (2026-12-07) */
+  figure.shot { margin: 14px 0 20px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--soft); break-inside: avoid; }
+  figure.shot img { display: block; width: 100%; height: auto; }
+  figure.shot.phone { max-width: 340px; margin-left: auto; margin-right: auto; }
+  figure.shot figcaption { padding: 10px 14px 12px; font-size: 14px; border-top: 1px solid var(--line); background: #fff; }
+  figure.shot figcaption b { display: block; margin-bottom: 4px; }
+  figure.shot ol.co { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 14px; }
+  figure.shot ol.co li { margin: 0; display: flex; gap: 7px; align-items: baseline; }
+  figure.shot ol.co i { font-style: normal; flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #e0262f; color: #fff; font-size: 12px; font-weight: 800; }
+  @media print { figure.shot { -webkit-print-color-adjust: exact; print-color-adjust: exact; } figure.shot ol.co i { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+  /* Video fupi za hatua kwa hatua (2026-12-08) */
+  figure.clip { margin: 6px auto 22px; max-width: 340px; border: 2px solid #e0262f; border-radius: 14px; overflow: hidden; background: #fff; break-inside: avoid; }
+  figure.clip.wide { max-width: 100%; }
+  figure.clip img { display: block; width: 100%; height: auto; }
+  figure.clip figcaption { padding: 8px 12px; font-size: 14px; font-weight: 700; background: #1c1410; color: #fff; display: flex; gap: 8px; align-items: center; }
+  figure.clip figcaption span { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #e0262f; font-size: 11px; }
+  @media print { figure.clip { display: none; } }
+  @media (max-width: 640px) { .page { padding: 24px 18px 40px; } h1 { font-size: 36px; } .toc { columns: 1; } }
+  @media print {
+    body { background:#fff; }
+    .bar { display:none; }
+    .page { padding: 0; max-width: none; }
+    h2 { break-before: auto; break-after: avoid; }
+    .tip, .warn, table, li { break-inside: avoid; }
+    .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    @page { size: A4; margin: 16mm 14mm; }
+  }
+</style>
+</head>
+<body>
+<div class="bar">
+  <a href="/admin" onclick="var r=document.referrer;if(r&&r.indexOf(location.origin)===0){if(history.length>1){history.back();}else{location.href=r;}return false;}">&larr; Rudi</a>
+  <button onclick="window.print()">Print / Hifadhi PDF</button>
+</div>
+<div class="page">
+<div class="cover">
+  <span class="script">SalonixTZ</span>
+  <h1>Admin</h1>
+  <p><b>Mwongozo wa ofisi kuu</b> (ROOT na Director) - SalonixTZ (app na website)</p>
+  <p>Kuendesha mfumo: ujumbe kutoka matawi, maelekezo kwa matawi, makosa, kumbukumbu za matendo, matawi yanayoisha, malipo, payroll na mikoa.</p>
+</div>
+<div class="toc">
+  <ol>
+    <li>Kufungua Admin na nani anaona nini</li>
+    <li>Ujumbe wa matawi</li>
+    <li>Maelekezo</li>
+    <li>Makosa</li>
+    <li>Kumbukumbu za Matendo</li>
+    <li>Matawi yanayoisha</li>
+    <li>Malipo</li>
+    <li>Mgawanyo wa mapato</li>
+    <li>Payroll (Orodha ya Malipo)</li>
+    <li>Mikoa</li>
+    <li>Maswali ya kawaida</li>
+  </ol>
+</div>
+
+<h2>1. Kufungua Admin na nani anaona nini</h2>
+<p><b>Mipangilio</b> ni jinsi mfumo unavyopangwa; <b>Admin</b> ni kuuendesha - matawi yanatuambia nini, tunawachapishia nini, na afya ya mfumo.</p>
+<figure class="shot"><img src="img/ad-fungua.jpg" alt="Admin: menyu" loading="lazy"><figcaption><b>Admin: menyu</b><ol class="co"><li><i>1</i>Sehemu za Admin</li><li><i>2</i>Mikoa (ROOT)</li><li><i>3</i>Mwongozo</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-ad-fungua.webp" alt="Video: Kufungua Admin" loading="lazy"><figcaption><span>▶</span>Video fupi: Kufungua Admin</figcaption></figure>
+<p>Kwenye <b>website</b>: kadi ya <b>Admin</b> kwenye Dashboard &gt; <span class="btn">Fungua</span>; menyu ziko kushoto. Kwenye <b>app</b>: kigae <b>Utawala</b>; sehemu ziko kwenye orodha <i>Sehemu</i>.</p>
+<table>
+  <tr><th>Website</th><th>App</th><th>Kazi yake</th><th>Nani</th></tr>
+  <tr><td>Ujumbe wa matawi</td><td>Ujumbe wa Matawi</td><td>Maoni, maswali, malalamiko kutoka POS</td><td>ROOT, Director</td></tr>
+  <tr><td>Maelekezo</td><td>Mwongozo</td><td>Maandishi, video na faili kwa matawi</td><td>ROOT, Director</td></tr>
+  <tr><td>Makosa</td><td>Makosa</td><td>Hitilafu za mfumo</td><td>ROOT, Director</td></tr>
+  <tr><td>Kumbukumbu za Matendo</td><td>Kumbukumbu za Matendo</td><td>Nani alifanya nini, lini</td><td>ROOT, Director</td></tr>
+  <tr><td>Matawi yanayoisha</td><td>Matawi yanayoisha</td><td>Usajili unaokaribia kuisha</td><td>ROOT, Director</td></tr>
+  <tr><td>Malipo</td><td>Malipo</td><td>Malipo ya usajili kutoka matawi</td><td>ROOT, Director</td></tr>
+  <tr><td>Orodha ya Malipo</td><td>Orodha ya mishahara</td><td>Nani analipwa nini mwezi huu</td><td>ROOT, Director</td></tr>
+  <tr><td>Mikoa</td><td>Mikoa</td><td>Mikoa na code za matawi</td><td>ROOT</td></tr>
+</table>
+<div class="tip">Kwenye app, jukumu la ADMIN pia linaweza kufungua Utawala (bila Malipo, Orodha ya mishahara na Mikoa). Sehemu yoyote inaweza kufichwa kwa jukumu kupitia Mipangilio &gt; Muonekano.</div>
+
+<h2>2. Ujumbe wa matawi</h2>
+<p>Matawi yanatuma <b>Maoni</b>, <b>Swali</b> au <b>Lalamiko</b> kutoka POS (menyu ya Ujumbe). Unajibu hapa na tawi linaona jibu kwenye skrini yake.</p>
+<figure class="shot"><img src="img/ad-ujumbe.jpg" alt="Ujumbe wa matawi" loading="lazy"><figcaption><b>Ujumbe wa matawi</b><ol class="co"><li><i>1</i>Hali: Mpya</li><li><i>2</i>Imefungwa</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-ad-ujumbe.webp" alt="Video: Kuchuja ujumbe wa matawi" loading="lazy"><figcaption><span>▶</span>Video fupi: Kuchuja ujumbe wa matawi</figcaption></figure>
+<ol>
+  <li>Fungua <span class="btn">Ujumbe wa matawi</span>. Tumia <i>Tafuta kwa tawi au maneno</i> na kichujio cha <b>Hali</b>: Mpya, Inashughulikiwa, Imefungwa, Zote.</li>
+  <li>Ujumbe wenye alama <b>Inatusubiri</b> ni wa kujibiwa. Bonyeza ujumbe kufungua mazungumzo.</li>
+  <li>Andika kwenye <i>Andika jibu...</i> kisha <span class="btn">Tuma</span>.</li>
+  <li>Badilisha <b>Hali</b> kuwa <i>Inashughulikiwa</i> au <i>Imefungwa</i> ukimaliza.</li>
+</ol>
+<div class="tip">Mazungumzo yakifungwa, tawi linaona <i>Mazungumzo haya yamefungwa</i> na haliwezi kuongeza tena.</div>
+
+<h2>3. Maelekezo</h2>
+<p>Maelekezo ni maandishi, link za video na faili yanayochapishwa kwa kila tawi. Matawi yanayasoma kwenye POS chini ya <b>Msaada</b>.</p>
+<figure class="shot"><img src="img/ad-maelekezo.jpg" alt="Maelekezo yaliyochapishwa" loading="lazy"><figcaption><b>Maelekezo yaliyochapishwa</b><ol class="co"><li><i>1</i>Andika jipya</li><li><i>2</i>Imechapishwa</li><li><i>3</i>Ondoa kwa matawi</li><li><i>4</i>Hariri</li></ol></figcaption></figure>
+<figure class="shot"><img src="img/ad-maelekezo-andika.jpg" alt="Maelekezo mapya" loading="lazy"><figcaption><b>Maelekezo mapya</b><ol class="co"><li><i>1</i>Kichwa</li><li><i>2</i>Maandishi</li><li><i>3</i>Link ya video</li><li><i>4</i>Faili (PDF au picha)</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-ad-maelekezo.webp" alt="Video: Kuandika maelekezo" loading="lazy"><figcaption><span>▶</span>Video fupi: Kuandika maelekezo</figcaption></figure>
+<ol>
+  <li>Fungua <span class="btn">Maelekezo</span> na bonyeza <span class="btn">Andika jipya</span>.</li>
+  <li>Jaza <b>Kichwa</b> (mf. Jinsi ya kufunga mauzo), <b>Maandishi</b>, <b>Link ya video</b> (mf. YouTube) na, ukipenda, <b>Faili</b> (PDF au picha hadi 10MB).</li>
+  <li><b>Mpangilio</b>: namba ndogo inatangulia.</li>
+  <li>Washa <b>Chapisha kwa matawi</b> ukimaliza. Ukiiacha imezimwa ni <b>Rasimu</b> - inaonekana hapa tu.</li>
+  <li>Kwenye orodha: <span class="btn">Chapisha</span> / <span class="btn">Ondoa</span> kuonyesha au kuficha kwa matawi; kufuta kunaondoa maelekezo na faili lake kila tawi.</li>
+</ol>
+<div class="tip">Video inawekwa kama link (si kupakiwa) ili tawi liamue lenyewe lini kutumia bando.</div>
+
+<h2>4. Makosa</h2>
+<p>Kila kilichokwama kwenye mfumo - backend na kwenye kivinjari/app.</p>
+<figure class="shot"><img src="img/ad-makosa.jpg" alt="Makosa ya Mfumo" loading="lazy"><figcaption><b>Makosa ya Mfumo</b><ol class="co"><li><i>1</i>Idadi</li><li><i>2</i>Chanzo</li><li><i>3</i>Kiwango</li><li><i>4</i>Onyesha upya</li><li><i>5</i>Futa yote</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-ad-makosa.webp" alt="Video: Kusoma makosa" loading="lazy"><figcaption><span>▶</span>Video fupi: Kusoma makosa</figcaption></figure>
+<ul>
+  <li>Juu: <i>Saa 24 zilizopita</i>, <i>Siku 7 zilizopita</i>, <i>Jumla yaliyoonyeshwa</i>.</li>
+  <li>Chuja kwa <b>Chanzo</b> (Backend / Frontend) na <b>Kiwango</b> (Kosa / Onyo).</li>
+  <li><span class="btn">Angalia</span> - maelezo kamili: muda, njia, mtumiaji, tawi, kivinjari, ujumbe, stack trace na payload. <span class="btn">Nakili maelezo</span> kumtumia fundi.</li>
+  <li><span class="btn">Futa</span> kosa moja, au <span class="btn">Futa yote</span> kusafisha orodha. <span class="btn">Onyesha upya</span> kusoma tena.</li>
+</ul>
+<div class="tip">Makosa yanabaki kwa siku zilizowekwa kwenye Mipangilio &gt; <i>Hifadhi makosa kwa (siku)</i>.</div>
+
+<h2>5. Kumbukumbu za Matendo</h2>
+<p>Kila mabadiliko yaliyofanyika kwenye mfumo, na nani aliyayafanya.</p>
+<figure class="shot"><img src="img/ad-audit.jpg" alt="Kumbukumbu za Matendo" loading="lazy"><figcaption><b>Kumbukumbu za Matendo</b><ol class="co"><li><i>2</i>Matokeo</li><li><i>3</i>Futa za zamani</li><li><i>4</i>Imefanikiwa</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-ad-audit.webp" alt="Video: Kutafuta kwenye kumbukumbu" loading="lazy"><figcaption><span>▶</span>Video fupi: Kutafuta kwenye kumbukumbu</figcaption></figure>
+<ol>
+  <li>Fungua <span class="btn">Kumbukumbu za Matendo</span>. Juu: <i>Saa 24 zilizopita</i>, <i>Siku 7 zilizopita</i>, <i>Watumiaji waliofanya mabadiliko</i>.</li>
+  <li>Tafuta kwa mtumiaji, kitendo au njia; chuja <b>Matokeo</b> (Imefanikiwa / Imeshindikana).</li>
+  <li><span class="btn">Angalia</span> - tawi, njia, msimbo wa hali, muda uliotumika, anwani ya IP na payload iliyotumwa.</li>
+  <li><span class="btn">Futa za zamani</span> - futa kumbukumbu zilizozidi siku ulizochagua.</li>
+</ol>
+<div class="warn">Kufuta kumbukumbu hakuwezi kutenduliwa. Siku 7 za mwisho haziwezi kufutwa kamwe.</div>
+
+<h2>6. Matawi yanayoisha</h2>
+<ol>
+  <li>Fungua <span class="btn">Matawi yanayoisha</span>. Chagua kipindi: Siku 7, 14, 30 au 90 zijazo.</li>
+  <li>Juu: <i>Yamekwisha isha</i>, <i>Ndani ya siku 7</i>, <i>Yanayoonyeshwa</i>.</li>
+  <li>Kila tawi: mkoa, simu, tarehe ya kuisha, hali (<i>Inaisha leo</i>, <i>Siku n zimebaki</i>, <i>Imeisha siku n zilizopita</i>), bei, aliyesajili na sababu.</li>
+</ol>
+<figure class="shot"><img src="img/ad-expiring.jpg" alt="Matawi yanayoisha" loading="lazy"><figcaption><b>Matawi yanayoisha</b><ol class="co"><li><i>1</i>Kipindi</li><li><i>2</i>Yamekwisha isha</li><li><i>3</i>Hali ya muda</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-ad-expiring.webp" alt="Video: Matawi yanayoisha" loading="lazy"><figcaption><span>▶</span>Video fupi: Matawi yanayoisha</figcaption></figure>
+<div class="tip">Wapigie simu matawi yaliyo ndani ya siku 7 kabla hayajazuiwa. Wanaweza kulipa wenyewe kwa kibao cha huduma juu ya skrini, au ofisi kuu ikalipia kupitia <b>Lipia Huduma &gt; Tawi la kulipia</b>.</div>
+
+<h2>7. Malipo</h2>
+<p>Fedha zilizopokelewa kutoka matawi, na malipo ambayo bado hayajakamilika.</p>
+<figure class="shot"><img src="img/ad-malipo.jpg" alt="Malipo ya usajili" loading="lazy"><figcaption><b>Malipo ya usajili</b><ol class="co"><li><i>1</i>Yaliyoingia</li><li><i>2</i>Yasiyotatuliwa</li><li><i>3</i>Mgawanyo wa mapato</li><li><i>4</i>Jumla</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-ad-malipo.webp" alt="Video: Yaliyoingia na Yasiyotatuliwa" loading="lazy"><figcaption><span>▶</span>Video fupi: Yaliyoingia na Yasiyotatuliwa</figcaption></figure>
+<ul>
+  <li>Juu: <i>Malipo yaliyoingia</i>, <i>Jumla iliyoingia</i>, <i>Mwezi huu</i> na <i>Salio la Snippe</i>.</li>
+  <li>Tabo <b>Yaliyoingia</b>: tarehe, tawi, kiasi, miezi, commission, staff aliyesajili, reference.</li>
+  <li>Tabo <b>Yasiyotatuliwa</b>: malipo yaliyokwama au kusubiri, na sababu. Bonyeza <span class="btn">Hakiki na Snippe</span> kuuliza Snippe hali yake halisi - yakiwa yamelipwa, tawi linaongezewa muda.</li>
+  <li><span class="btn">Mgawanyo wa mapato</span> - sehemu ya 8.</li>
+</ul>
+
+<h2>8. Mgawanyo wa mapato</h2>
+<p>Inaonyesha mapato ya usajili ya mwezi yanavyogawanyika: <b>Wafanyakazi</b> (kamisheni), <b>Wakurugenzi</b>, <b>ROOT</b> na <b>Matumizi</b> (uendeshaji).</p>
+<figure class="shot"><img src="img/ad-mgawanyo.jpg" alt="Mgawanyo wa mapato" loading="lazy"><figcaption><b>Mgawanyo wa mapato</b><ol class="co"><li><i>1</i>Mwezi</li><li><i>2</i>Nani anapata</li><li><i>3</i>Funga</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-ad-mgawanyo.webp" alt="Video: Mgawanyo wa mapato" loading="lazy"><figcaption><span>▶</span>Video fupi: Mgawanyo wa mapato</figcaption></figure>
+<ol>
+  <li>Chagua <b>Mwezi</b> na <b>Mwaka</b>.</li>
+  <li>Bonyeza <span class="btn">Nani</span> kwenye fungu kuona watu wake: <i>Anapata</i>, <i>Amelipwa</i>, <i>Anadai</i>.</li>
+  <li><span class="btn">Lipa</span> - andika <b>Kiasi unacholipa</b> (unaona <i>Kitakachobaki</i>), kisha <span class="btn">Rekodi malipo</span>.</li>
+</ol>
+<div class="warn">Hii inarekodi malipo tu - haitumi pesa yoyote. Tuma pesa kwanza (benki au simu), kisha rekodi.</div>
+
+<h2>9. Payroll (Orodha ya Malipo)</h2>
+<p>Orodha ya kila mtu anayedai mwezi huu, katika mpangilio wa kupeleka benki.</p>
+<figure class="shot"><img src="img/ad-payroll.jpg" alt="Orodha ya Malipo" loading="lazy"><figcaption><b>Orodha ya Malipo</b><ol class="co"><li><i>1</i>Mwezi na mwaka</li><li><i>2</i>Chapisha</li><li><i>3</i>Mapato ya mwezi</li><li><i>4</i>Mafungu</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-ad-payroll.webp" alt="Video: Orodha ya malipo ya mwezi" loading="lazy"><figcaption><span>▶</span>Video fupi: Orodha ya malipo ya mwezi</figcaption></figure>
+<ol>
+  <li>Fungua <span class="btn">Orodha ya Malipo</span> (app: <b>Orodha ya mishahara</b>), chagua <b>Mwezi</b> na <b>Mwaka</b>.</li>
+  <li>Juu: <i>Mapato ya mwezi</i> (kutoka malipo ya matawi) na <i>Uendeshaji</i>.</li>
+  <li>Kila mtu: jina kamili, nafasi (Root / Director / Staff), simu, benki, jina na namba ya akaunti, amepata, amelipwa, kulipwa.</li>
+  <li>Bonyeza <span class="btn">Chapisha</span> - karatasi ina <i>Jumla ya kulipa</i> na nafasi za <i>Imeandaliwa na</i> / <i>Imeidhinishwa na</i> na sahihi.</li>
+</ol>
+<div class="warn">Mtu asiye na namba ya simu au taarifa za benki anaonyeshwa juu. Kila mtu anaweka benki, jina la akaunti na namba ya akaunti mwenyewe kwenye profile yake kabla malipo hayajaagizwa.</div>
+
+<h2>10. Mikoa (ROOT)</h2>
+<ol>
+  <li>Fungua <span class="btn">Mikoa</span>. Tafuta kwa jina au code.</li>
+  <li><span class="btn">Ongeza mkoa</span>: <b>Jina la mkoa</b> (mf. Mwanza) na <b>Code</b> (mf. MWA), kisha <span class="btn">Hifadhi</span>.</li>
+  <li><span class="btn">Hariri</span> au <span class="btn">Futa</span> mkoa.</li>
+</ol>
+<figure class="shot"><img src="img/ad-mikoa.jpg" alt="Mikoa" loading="lazy"><figcaption><b>Mikoa</b><ol class="co"><li><i>1</i>Ongeza mkoa</li><li><i>3</i>Code ya mkoa</li><li><i>4</i>Hariri</li></ol></figcaption></figure>
+<figure class="clip wide"><img src="vid/v-ad-mikoa.webp" alt="Video: Kutafuta na kuongeza mkoa" loading="lazy"><figcaption><span>▶</span>Video fupi: Kutafuta na kuongeza mkoa</figcaption></figure>
+<div class="tip">Code ya mkoa ndiyo inatengeneza namba za matawi: MWA inazalisha MWA-001, MWA-002 n.k.</div>
+
+<h2>11. Maswali ya kawaida</h2>
+<table>
+  <tr><th>Tatizo</th><th>Fanya hivi</th></tr>
+  <tr><td>Sioni Admin</td><td>Ni ya ROOT na Director (na ADMIN kwenye app). Au imefichwa kwa jukumu lako kwenye Mipangilio &gt; Muonekano.</td></tr>
+  <tr><td>Tawi limelipa lakini bado limezuiwa</td><td>Malipo &gt; <b>Yasiyotatuliwa</b> &gt; <b>Hakiki na Snippe</b>.</td></tr>
+  <tr><td>Salio la Snippe linasema Haipatikani</td><td>Snippe haijajibu sasa - jaribu <b>Onyesha upya</b> baadaye.</td></tr>
+  <tr><td>Maelekezo hayaonekani kwa matawi</td><td>Hakikisha yamechapishwa (si Rasimu).</td></tr>
+  <tr><td>Payroll inasema hakuna anayedai</td><td>Hakuna tawi lililolipa mwezi huo, au wote wameshalipwa.</td></tr>
+  <tr><td>Siwezi kusajili tawi la mkoa mpya</td><td>Ongeza mkoa kwanza kwenye <b>Mikoa</b>.</td></tr>
+</table>
+
+<p class="foot">SalonixTZ · Mwongozo wa Admin · toleo la Desemba 2026 · www.salonixtz.com</p>
+</div>
+</body>
+</html>

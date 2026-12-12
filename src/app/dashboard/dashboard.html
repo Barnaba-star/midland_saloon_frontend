@@ -9,6 +9,7 @@
         <mat-icon>account_circle</mat-icon>
         <span>{{ fullName || ('DASHBOARD.WELCOME' | translate) }}</span>
       </div>
+      <a mat-icon-button href="/manual/index.html" aria-label="Miongozo" matTooltip="Miongozo - soma au print"><mat-icon>menu_book</mat-icon></a>
       <button mat-icon-button (click)="logout()" [attr.aria-label]="'MENU.LOGOUT' | translate" [matTooltip]="'MENU.LOGOUT' | translate">
         <mat-icon svgIcon="logout"></mat-icon>
       </button>

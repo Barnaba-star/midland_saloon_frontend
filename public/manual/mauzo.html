@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mwongozo - Mauzo · SalonixTZ</title>
+<link rel="icon" href="/salonix-64.png">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Allura&family=Inter:wght@400;600;800;900&display=swap');
+  :root { --ink:#1c1410; --muted:#6f6254; --amber:#e8a020; --amber-d:#b26a00; --line:#e8dcc8; --soft:#fbf6ee; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Inter, system-ui, sans-serif; color:var(--ink); background:#f3ece1; line-height:1.55; }
+  .page { max-width: 820px; margin: 0 auto; background:#fff; padding: 40px 48px 56px; }
+  .bar { position: sticky; top:0; display:flex; gap:10px; justify-content:flex-end; padding:10px 16px; background:var(--ink); z-index:2; }
+  .bar button { font: 800 15px Inter, sans-serif; border:0; border-radius:10px; padding:10px 18px; cursor:pointer; background:var(--amber); color:var(--ink); }
+  .bar a { color:#f3ece1; align-self:center; font-weight:600; text-decoration:none; margin-right:auto; }
+  h1, h2 { font-family: Inter, system-ui, sans-serif; font-weight:900; letter-spacing:-.5px; margin:0; }
+  h1 { font-size: 46px; line-height:1.05; }
+  .cover .script { font-family: Allura, cursive; font-size: 34px; color: var(--amber); display:block; margin-bottom:4px; }
+  h2 { font-size: 28px; margin-top: 34px; padding-top: 8px; border-top: 3px solid var(--amber); }
+  h3 { font-size: 19px; margin: 18px 0 4px; }
+  .cover { background: var(--ink); color:#f3ece1; border-radius: 18px; padding: 30px 32px; margin-bottom: 26px; }
+  .cover h1 { color: var(--amber); }
+  .cover p { margin: 8px 0 0; color:#d9ccb8; }
+  ol, ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  .tip, .warn { border-radius: 12px; padding: 12px 14px; margin: 12px 0; font-size: 15px; }
+  .tip { background: var(--soft); border-left: 5px solid var(--amber); }
+  .warn { background: #fdecea; border-left: 5px solid #b3261e; }
+  .btn { display:inline-block; font-weight:800; background:var(--amber); color:var(--ink); padding:1px 8px; border-radius:6px; font-size: 14px; white-space:nowrap; }
+  table { width:100%; border-collapse: collapse; margin: 10px 0; font-size: 15px; }
+  td, th { border:1px solid var(--line); padding: 8px 10px; text-align:left; vertical-align: top; }
+  th { background: var(--soft); }
+  .toc { columns: 2; font-size: 15px; }
+  .foot { margin-top: 40px; color: var(--muted); font-size: 13px; text-align:center; }
+
+  /* Picha za skrini zenye mishale / namba (2026-12-07) */
+  figure.shot { margin: 14px 0 20px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--soft); break-inside: avoid; }
+  figure.shot img { display: block; width: 100%; height: auto; }
+  figure.shot.phone { max-width: 340px; margin-left: auto; margin-right: auto; }
+  figure.shot figcaption { padding: 10px 14px 12px; font-size: 14px; border-top: 1px solid var(--line); background: #fff; }
+  figure.shot figcaption b { display: block; margin-bottom: 4px; }
+  figure.shot ol.co { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 14px; }
+  figure.shot ol.co li { margin: 0; display: flex; gap: 7px; align-items: baseline; }
+  figure.shot ol.co i { font-style: normal; flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #e0262f; color: #fff; font-size: 12px; font-weight: 800; }
+  @media print { figure.shot { -webkit-print-color-adjust: exact; print-color-adjust: exact; } figure.shot ol.co i { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+  /* Video fupi za hatua kwa hatua (2026-12-08) */
+  figure.clip { margin: 6px auto 22px; max-width: 340px; border: 2px solid #e0262f; border-radius: 14px; overflow: hidden; background: #fff; break-inside: avoid; }
+  figure.clip.wide { max-width: 100%; }
+  figure.clip img { display: block; width: 100%; height: auto; }
+  figure.clip figcaption { padding: 8px 12px; font-size: 14px; font-weight: 700; background: #1c1410; color: #fff; display: flex; gap: 8px; align-items: center; }
+  figure.clip figcaption span { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #e0262f; font-size: 11px; }
+  @media print { figure.clip { display: none; } }
+  @media (max-width: 640px) { .page { padding: 24px 18px 40px; } h1 { font-size: 36px; } .toc { columns: 1; } }
+  @media print {
+    body { background:#fff; }
+    .bar { display:none; }
+    .page { padding: 0; max-width: none; }
+    h2 { break-before: auto; break-after: avoid; }
+    .tip, .warn, table, li { break-inside: avoid; }
+    .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    @page { size: A4; margin: 16mm 14mm; }
+  }
+</style>
+</head>
+<body>
+<div class="bar">
+  <a href="/pos/saloonSales" onclick="var r=document.referrer;if(r&&r.indexOf(location.origin)===0){if(history.length>1){history.back();}else{location.href=r;}return false;}">&larr; Rudi</a>
+  <button onclick="window.print()">Print / Hifadhi PDF</button>
+</div>
+<div class="page">
+<div class="cover">
+  <span class="script">SalonixTZ</span>
+  <h1>Mauzo</h1>
+  <p><b>Mwongozo wa cashier, meneja na CEO</b> - SalonixTZ (app na website)</p>
+  <p>Kufungua bili, kuweka mteja, kuongeza huduma na mhudumu, kulipa, risiti, picha za mtindo, historia ya mauzo na Mashindano ya wiki.</p>
+</div>
+<div class="toc">
+  <ol>
+    <li>Dirisha la Mauzo</li>
+    <li>Fungua zamu kwanza</li>
+    <li>Kufungua bili</li>
+    <li>Kadi ya bili</li>
+    <li>Kuongeza huduma na mhudumu</li>
+    <li>Kuondoa huduma na kufuta bili tupu</li>
+    <li>Mteja wa bili na zawadi</li>
+    <li>Picha za mtindo</li>
+    <li>Kulipa bili</li>
+    <li>Risiti (app)</li>
+    <li>Historia ya Mauzo</li>
+    <li>Mashindano ya wiki</li>
+    <li>Maswali ya kawaida</li>
+  </ol>
+</div>
+
+<h2>1. Dirisha la Mauzo</h2>
+<p>Website: menyu <span class="btn">Mauzo</span>. App: kadi kubwa ya dhahabu <span class="btn">Mauzo</span> kwenye POS. Dirisha lina tabo mbili:</p>
+<figure class="shot"><img src="img/mz-dirisha.jpg" alt="Dirisha la Mauzo" loading="lazy"><figcaption><b>Dirisha la Mauzo</b><ol class="co"><li><i>1</i>Bili na kulipa</li><li><i>2</i>Mauzo yaliyolipwa</li><li><i>3</i>Bili zilizo wazi</li><li><i>4</i>Mwongozo</li></ol></figcaption></figure>
+<figure class="clip"><img src="vid/v-mz-dirisha.webp" alt="Video: Tabo mbili za Mauzo" loading="lazy"><figcaption><span>▶</span>Video fupi: Tabo mbili za Mauzo</figcaption></figure>
+<table>
+  <tr><th>Tabo (website)</th><th>Tabo (app)</th><th>Kazi yake</th></tr>
+  <tr><td><b>Mauzo Mapya</b></td><td><b>Mauzo Mapya</b></td><td>Mstari wa zamu, bili zinazoendelea, kufungua bili, kuongeza huduma na kulipa.</td></tr>
+  <tr><td><b>Historia ya Mauzo</b></td><td><b>Historia</b></td><td>Mauzo yaliyolipwa kwa kipindi: jumla, muhtasari wa malipo na miamala.</td></tr>
+</table>
+<div class="tip">Kama tabo au kitufe hakionekani, jukumu lako halijaruhusiwa (Mipangilio &gt; Muonekano). Kwenye app utaona <i>Sehemu hii imefichwa kwa nafasi yako.</i></div>
+
+<h2>2. Fungua zamu kwanza</h2>
+<p>Juu ya <b>Mauzo Mapya</b> kuna mstari wa zamu. Bili zinafunguliwa, kuongezewa huduma na kulipwa ndani ya zamu tu.</p>
+<figure class="shot"><img src="img/mz-zamu.jpg" alt="Mstari wa zamu" loading="lazy"><figcaption><b>Mstari wa zamu</b><ol class="co"><li><i>1</i>Zamu iko wazi</li><li><i>2</i>Kazi ikiisha: Funga zamu</li><li><i>3</i>Aliyefungua</li></ol></figcaption></figure>
+<figure class="clip"><img src="vid/v-mz-zamu.webp" alt="Video: Mstari wa zamu" loading="lazy"><figcaption><span>▶</span>Video fupi: Mstari wa zamu</figcaption></figure>
+<ol>
+  <li>Ukiona <i>Huna zamu iliyo wazi</i>, bonyeza <span class="btn">Fungua zamu</span>. Utaona <i>Zamu imefunguliwa - unaweza kuuza</i>.</li>
+  <li>Kazi ikiisha bonyeza <span class="btn">Funga zamu</span>, kisha <span class="btn">Ndiyo, funga</span>.</li>
+  <li>Fanya makabidhiano ya pesa na uhesabu store: website <span class="btn">Fanya makabidhiano</span>, app <span class="btn">Kabidhi</span> (angalia mwongozo wa Ripoti).</li>
+</ol>
+<div class="warn">Zamu ikiwa imefungwa, <span class="btn">+ Fungua Bill</span>, <span class="btn">Ongeza Huduma</span> na malipo vimezimwa mpaka ufanye makabidhiano na kufungua zamu mpya.</div>
+
+<h2>3. Kufungua bili</h2>
+<p>Mteja akifika, mfungulie bili:</p>
+<figure class="shot"><img src="img/mz-fungua.jpg" alt="Fungua Bili Mpya" loading="lazy"><figcaption><b>Fungua Bili Mpya</b><ol class="co"><li><i>1</i>Dirisha la bili mpya</li><li><i>2</i>Chagua code ya bili</li></ol></figcaption></figure>
+<figure class="clip"><img src="vid/v-mz-fungua.webp" alt="Video: Kufungua bili" loading="lazy"><figcaption><span>▶</span>Video fupi: Kufungua bili</figcaption></figure>
+<ol>
+  <li>Bonyeza <span class="btn">+ Fungua Bill</span> (website: juu kulia ya <i>Bili Zinazoendelea</i>; app: kitufe cha chini kulia).</li>
+  <li>Chagua code ya bili: <b>SK-1</b>, <b>SK-2</b> au <b>SK-3</b>. Website: <i>Fungua Bili Mpya</i> &gt; <i>Chagua namba ya bili</i>, kisha thibitisha. App: <i>Chagua code ya bili ya mteja</i> - gusa code; code yenye bili wazi ina alama <i>Iko wazi (idadi)</i>.</li>
+  <li>Bili mpya inaonekana kwenye orodha ya <b>Bili Zinazoendelea</b>.</li>
+</ol>
+<p>Juu ya orodha unaona idadi ya bili na tarehe (mf. <i>3 Bili Zinazoendelea • Leo</i>). Kwenye app pia unaona <i>Zimeshalipwa</i> na <i>Zinasubiri malipo</i> pamoja na <b>Jumla</b>.</p>
+
+<h2>4. Kadi ya bili</h2>
+<p>Kila bili inaonekana kama kadi:</p>
+<figure class="shot"><img src="img/mz-kadi.jpg" alt="Kadi ya bili" loading="lazy"><figcaption><b>Kadi ya bili</b><ol class="co"><li><i>1</i>Code ya bili</li><li><i>2</i>Aliyeifungua</li><li><i>3</i>Hali</li><li><i>4</i>Jumla ya bili</li><li><i>5</i>Ongeza huduma</li><li><i>6</i>Tazama ndani na lipa</li><li><i>7</i>Mteja</li></ol></figcaption></figure>
+<figure class="clip"><img src="vid/v-mz-kadi.webp" alt="Video: Sehemu za kadi ya bili" loading="lazy"><figcaption><span>▶</span>Video fupi: Sehemu za kadi ya bili</figcaption></figure>
+<table>
+  <tr><th>Sehemu</th><th>Maana yake</th></tr>
+  <tr><td><b>Code</b> (mf. SK-1)</td><td>Namba ya bili, na <i>Imefunguliwa na (jina)</i> - aliyeifungua.</td></tr>
+  <tr><td><b>Hali</b></td><td>Website: imelipwa au inasubiri. App: <i>HAINA HUDUMA</i>, <i>INASUBIRI MALIPO</i> au <i>SEHEMU: kiasi</i>.</td></tr>
+  <tr><td><b>Bill / Kiasi Kilicholipwa</b></td><td>Jumla ya huduma na kiasi kilicholipwa (Tshs).</td></tr>
+  <tr><td><b>Mteja / Zawadi</b></td><td>Jina la mteja aliyewekwa na <i>Zawadi: -TZS ...</i> kama zawadi imetumika.</td></tr>
+</table>
+<p>Vitufe vya kadi (website):</p>
+<table>
+  <tr><th>Kitufe</th><th>Kazi yake</th></tr>
+  <tr><td><span class="btn">Ongeza Huduma</span></td><td>Weka mhudumu na huduma alizofanya kwenye bili (sehemu ya 5).</td></tr>
+  <tr><td><span class="btn">Mteja</span></td><td>Weka mteja kwenye bili na tumia zawadi yake (sehemu ya 7).</td></tr>
+  <tr><td><span class="btn">Tazama Ndani</span></td><td>Fungua bili: huduma zake, mhudumu, jumla, picha za mtindo na malipo (sehemu ya 9).</td></tr>
+  <tr><td><span class="btn">Futa</span></td><td>Inaonekana tu bili ikiwa bado 0 - kufuta bili iliyofunguliwa kwa makosa.</td></tr>
+</table>
+<p>Kwenye app gusa kadi ya bili kuifungua: ndani yake kuna huduma, mteja, picha za mtindo na kitufe cha <span class="btn">LIPA</span>.</p>
+<div class="warn">Ni aliyefungua bili tu anayeweza kuongeza au kuondoa huduma. Mwingine akijaribu ataona <i>Bili hii imefunguliwa na (jina) - ni yeye tu anayeweza kuongeza au kuondoa huduma</i>.</div>
+
+<h2>5. Kuongeza huduma na mhudumu</h2>
+<figure class="shot"><img src="img/mz-ongeza.jpg" alt="Ongeza Huduma Kwenye Bili" loading="lazy"><figcaption><b>Ongeza Huduma Kwenye Bili</b><ol class="co"><li><i>1</i>Mhudumu</li><li><i>2</i>Huduma alizofanya</li><li><i>3</i>Wasilisha</li></ol></figcaption></figure>
+<figure class="clip"><img src="vid/v-mz-ongeza.webp" alt="Video: Kuongeza huduma na mhudumu" loading="lazy"><figcaption><span>▶</span>Video fupi: Kuongeza huduma na mhudumu</figcaption></figure>
+<h3>Website</h3>
+<ol>
+  <li>Kwenye kadi ya bili bonyeza <span class="btn">Ongeza Huduma</span>. Dirisha <i>Ongeza Huduma Kwenye Bili</i> linafunguka.</li>
+  <li><b>Chagua mhudumu</b> - aliyemhudumia mteja.</li>
+  <li><b>Chagua huduma</b> - weka tiki kwenye huduma zote alizofanya.</li>
+  <li>Hifadhi. Utaona <i>Bili imehifadhiwa</i> na jumla ya bili inapanda.</li>
+</ol>
+<h3>App</h3>
+<ol>
+  <li>Fungua bili, gusa <span class="btn">Ongeza Huduma</span>.</li>
+  <li><b>1. Mhudumu</b> - gusa mhudumu.</li>
+  <li><b>2. Huduma alizofanya</b> - tafuta (<i>Tafuta huduma</i>) na gusa huduma; kila huduma inaonyesha bei na muda (dk).</li>
+  <li>Gusa <span class="btn">Ongeza (idadi) · (kiasi)</span>. Utaona <i>Huduma (idadi) zimeongezwa kwa (mhudumu)</i>.</li>
+</ol>
+<div class="tip">Mhudumu sahihi ni muhimu: kamisheni ya mhudumu inahesabiwa kutoka huduma zilizowekwa kwa jina lake. Huduma za wahudumu tofauti zinaweza kuwa kwenye bili moja - ongeza kila mhudumu peke yake.</div>
+<p>Kama orodha ni tupu: <i>Hakuna wahudumu. Ongeza kwenye Watumishi.</i> au <i>Hakuna huduma. Ongeza kwenye Huduma.</i></p>
+
+<h2>6. Kuondoa huduma na kufuta bili tupu</h2>
+<figure class="shot"><img src="img/mz-futa.jpg" alt="Bili tupu na kitufe cha Futa" loading="lazy"><figcaption><b>Bili tupu na kitufe cha Futa</b><ol class="co"><li><i>1</i>Futa bili tupu (0)</li><li><i>2</i>Bili haina kitu</li></ol></figcaption></figure>
+<figure class="clip"><img src="vid/v-mz-futa.webp" alt="Video: Kufuta bili tupu" loading="lazy"><figcaption><span>▶</span>Video fupi: Kufuta bili tupu</figcaption></figure>
+<ul>
+  <li><b>Kuondoa huduma (app):</b> ndani ya bili, gusa alama ya kuondoa (<i>Ondoa</i>) kwenye mstari wa huduma, kisha <span class="btn">Ndiyo, ondoa</span>. Inawezekana tu kabla bili haijalipwa, zamu ikiwa wazi.</li>
+  <li><b>Kufuta bili tupu:</b> bili isiyo na huduma (0) inaweza kufutwa. Website: <span class="btn">Futa</span> kwenye kadi, kisha thibitisha <i>Bili (code) haina kitu. Ifutwe?</i>. App: ndani ya bili gusa <span class="btn">Futa bili</span>, kisha <span class="btn">Ndiyo, futa</span>.</li>
+</ul>
+<div class="warn">Bili yenye huduma haiwezi kufutwa. Bili iliyolipwa haiwezi kubadilishwa.</div>
+
+<h2>7. Mteja wa bili na zawadi</h2>
+<p>Mteja mwenye kadi ya SalonixTZ anapata zawadi baada ya ziara kadhaa. Weka mteja kwenye bili kabla ya kulipa:</p>
+<figure class="shot"><img src="img/mz-mteja.jpg" alt="Mteja wa bili" loading="lazy"><figcaption><b>Mteja wa bili</b><ol class="co"><li><i>1</i>Mteja wa bili</li><li><i>2</i>Tumia zawadi</li><li><i>3</i>Badilisha mteja</li><li><i>4</i>Maliza (Sawa)</li></ol></figcaption></figure>
+<figure class="clip"><img src="vid/v-mz-mteja.webp" alt="Video: Kuweka mteja kwenye bili" loading="lazy"><figcaption><span>▶</span>Video fupi: Kuweka mteja kwenye bili</figcaption></figure>
+<ol>
+  <li>Website: bonyeza <span class="btn">Mteja</span> kwenye kadi ya bili. App: ndani ya bili gusa sehemu ya <i>Hakuna mteja kwenye bili</i> / <span class="btn">Mteja</span>.</li>
+  <li><span class="btn">Scan kadi ya mteja</span> - elekeza kamera kwenye QR ya kadi; <b>au</b> andika namba ya simu na bonyeza <span class="btn">Tafuta</span>.</li>
+  <li>Akipatikana, bonyeza <span class="btn">Weka kwenye bili</span>. Utaona <i>Ziara zote</i> na <i>Ziara (n) kati ya (m) kuelekea zawadi</i>.</li>
+  <li>Kama hajasajiliwa (<i>Mteja huyu hajasajiliwa.</i>): bonyeza <span class="btn">Sajili mteja</span>, andika <b>Jina</b> na <b>Namba ya simu</b>, kisha <span class="btn">Sajili na weka kwenye bili</span>. Atapokea SMS yenye kiungo cha kadi yake.</li>
+  <li>Akiwa na zawadi (<i>Ana zawadi ... (punguzo TZS ...)</i>), bonyeza <span class="btn">Tumia zawadi</span>. Bili inaonyesha <i>Zawadi: -TZS ...</i> na kiasi cha <b>Kulipa</b> kinapungua.</li>
+</ol>
+<p>Kubadilisha: <span class="btn">Badilisha mteja</span> au <span class="btn">Ondoa zawadi</span>. Maliza kwa <span class="btn">Sawa</span>.</p>
+
+<h2>8. Picha za mtindo</h2>
+<p>Bili ikiwa na mteja, ndani yake kuna <b>Picha za mtindo</b> - picha za kabla na baada ya kuhudumiwa, zinakaa kwenye kadi ya mteja.</p>
+<figure class="shot"><img src="img/mz-picha.jpg" alt="Picha za mtindo" loading="lazy"><figcaption><b>Picha za mtindo</b><ol class="co"><li><i>1</i>Kabla au Baada</li><li><i>2</i>Mhudumu</li><li><i>3</i>Piga / weka picha</li><li><i>4</i>Picha zilizohifadhiwa</li></ol></figcaption></figure>
+<figure class="clip"><img src="vid/v-mz-picha.webp" alt="Video: Picha za kabla na baada" loading="lazy"><figcaption><span>▶</span>Video fupi: Picha za kabla na baada</figcaption></figure>
+<ol>
+  <li>Chagua <span class="btn">Kabla</span> au <span class="btn">Baada</span>.</li>
+  <li>Website: bonyeza <span class="btn">Piga/Weka picha</span>. App: gusa <span class="btn">Piga picha</span>.</li>
+  <li>Utaona <i>Picha imehifadhiwa</i>. Gusa picha kuiona kubwa.</li>
+</ol>
+<p>Kuondoa picha: website bonyeza <i>Ondoa picha</i> mara mbili (<i>Ondoa?</i>); app <span class="btn">Ndiyo, ondoa</span>.</p>
+
+<h2>9. Kulipa bili</h2>
+<figure class="shot"><img src="img/mz-lipa.jpg" alt="Tazama Ndani: kulipa bili" loading="lazy"><figcaption><b>Tazama Ndani: kulipa bili</b><ol class="co"><li><i>1</i>Jumla ya bili</li><li><i>2</i>Njia ya malipo</li><li><i>3</i>Endelea Kulipa</li></ol></figcaption></figure>
+<figure class="clip"><img src="vid/v-mz-lipa.webp" alt="Video: Kulipa bili" loading="lazy"><figcaption><span>▶</span>Video fupi: Kulipa bili</figcaption></figure>
+<h3>Website</h3>
+<ol>
+  <li>Kwenye kadi ya bili bonyeza <span class="btn">Tazama Ndani</span>. Unaona huduma, mhudumu wa kila huduma, <b>JUMLA YA MAUZO</b>, zawadi ya mteja na <b>Kulipa</b>.</li>
+  <li>Kwenye <b>MALIPO</b> chagua <i>Chagua Njia ya Malipo</i>: Taslimu (Cash), M-Pesa, Tigo Pesa, Airtel Money, HaloPesa au Benki.</li>
+  <li>Bonyeza <span class="btn">Endelea Kulipa</span>. Utaona <i>Bili imesasishwa</i> na bili inaonyesha imelipwa.</li>
+</ol>
+<h3>App</h3>
+<ol>
+  <li>Fungua bili, gusa <span class="btn">LIPA (kiasi)</span>.</li>
+  <li>Angalia <b>Kiasi cha kulipa</b> (Jumla ya huduma ukiondoa Zawadi ya mteja).</li>
+  <li>Chagua <b>Njia ya malipo</b>: Taslimu (Cash), M-Pesa, Tigo Pesa (Mixx), Airtel Money, HaloPesa au Benki.</li>
+  <li>Kwa cash unaweza kuandika <b>Pesa aliyotoa (si lazima)</b> - app inaonyesha <b>Chenji</b> (au <i>Bado anadaiwa</i>).</li>
+  <li>Gusa <span class="btn">Lipa (kiasi) · (njia)</span>. Utaona <i>Bili (code) imelipwa</i>.</li>
+</ol>
+<div class="warn">Bili inalipwa yote kwa njia moja ya malipo. Hakikisha pesa ya simu/benki imeingia kabla ya kubonyeza kulipa - bili iliyolipwa haibadilishwi.</div>
+
+<h2>10. Risiti (app)</h2>
+<p>Ndani ya bili, gusa alama ya <b>Risiti</b>. Risiti inaonyesha code ya bili, kila huduma na <i>Mhudumu</i>, <b>JUMLA</b> na <i>Asante kwa kuja!</i></p>
+<figure class="shot"><img src="img/mz-risiti.jpg" alt="Website: maelezo ya bili iliyolipwa (Historia ya Mauzo). Kuchapisha risiti ni kwenye app." loading="lazy"><figcaption><b>Website: maelezo ya bili iliyolipwa (Historia ya Mauzo). Kuchapisha risiti ni kwenye app.</b><ol class="co"><li><i>1</i>Imelipwa</li><li><i>2</i>Njia ya malipo</li><li><i>3</i>Huduma na mhudumu</li><li><i>4</i>Jumla</li></ol></figcaption></figure>
+<ul>
+  <li><span class="btn">Chapisha</span> - inachapisha kwenye printer ya risiti.</li>
+  <li><span class="btn">Badili printer</span> - chagua printer nyingine.</li>
+</ul>
+
+<h2>11. Historia ya Mauzo</h2>
+<p>Fungua tabo <span class="btn">Historia ya Mauzo</span> (website) au <span class="btn">Historia</span> (app).</p>
+<figure class="shot"><img src="img/mz-historia.jpg" alt="Historia ya Mauzo" loading="lazy"><figcaption><b>Historia ya Mauzo</b><ol class="co"><li><i>1</i>Chagua kipindi</li><li><i>2</i>Jumla</li><li><i>3</i>Kwa kila njia ya malipo</li><li><i>4</i>Kila muamala</li></ol></figcaption></figure>
+<figure class="clip"><img src="vid/v-mz-historia.webp" alt="Video: Historia ya Mauzo" loading="lazy"><figcaption><span>▶</span>Video fupi: Historia ya Mauzo</figcaption></figure>
+<ol>
+  <li>Chagua kipindi: <span class="btn">Leo</span>, <span class="btn">Jana</span>, <span class="btn">Wiki hii</span>, <span class="btn">Wiki iliyopita</span>, <span class="btn">Mwezi huu</span>, <span class="btn">Mwezi uliopita</span>, <span class="btn">Mwaka huu</span>, <span class="btn">Mwaka uliopita</span> - au <i>Chagua tarehe</i> kwa siku moja.</li>
+  <li>Juu unaona idadi ya mauzo na <b>JUMLA YA MAUZO</b>.</li>
+  <li><b>MUHTASARI WA MALIPO</b> - kiasi kwa kila njia ya malipo (Cash, M-Pesa...).</li>
+  <li><b>MIAMALA YA MAUZO</b> - kila muamala: Msimbo wa Mauzo, Tarehe, Njia ya Malipo, Hali, Kiasi. Website: bonyeza alama ya kitendo (<i>Tazama maelezo ya mauzo</i>) kuona huduma za bili hiyo.</li>
+</ol>
+<p>Kama hakuna: <i>Hakuna miamala ya mauzo kwa tarehe uliyochagua.</i></p>
+
+<h2>12. Mashindano ya wiki</h2>
+<p>Menyu/kigae <span class="btn">Mashindano</span> kinaonyesha wahudumu bora wa wiki. Chagua <span class="btn">Wiki hii</span> au <span class="btn">Wiki iliyopita</span>.</p>
+<figure class="shot"><img src="img/mz-mashindano.jpg" alt="Mashindano ya wiki" loading="lazy"><figcaption><b>Mashindano ya wiki</b><ol class="co"><li><i>1</i>Wiki hii / iliyopita</li><li><i>2</i>Zawadi ya mshindi</li><li><i>3</i>Wateja waliohudumiwa</li><li><i>4</i>Alama</li></ol></figcaption></figure>
+<figure class="clip"><img src="vid/v-mz-mashindano.webp" alt="Video: Mashindano ya wiki" loading="lazy"><figcaption><span>▶</span>Video fupi: Mashindano ya wiki</figcaption></figure>
+<ul>
+  <li>Kila mhudumu: <b>Wateja</b> aliowahudumia, <b>Wa kudumu</b> (wateja waliorudi), nyota za wateja (maoni) na <b>Alama</b>.</li>
+  <li>Alama zinatokana na wateja waliohudumiwa, wateja waliorudi na nyota walizotoa wateja.</li>
+  <li>App inaonyesha <i>Mhudumu bora wa wiki</i>, <i>Mshindi wa wiki iliyopita</i> na zawadi yake (<i>Mshindi anapata TZS ...</i>) kama imewekwa.</li>
+</ul>
+<div class="tip">Ndiyo sababu ni muhimu kuweka mhudumu sahihi na mteja kwenye kila bili - ndivyo mashindano yanavyohesabiwa.</div>
+
+<h2>13. Maswali ya kawaida</h2>
+<table>
+  <tr><th>Tatizo</th><th>Fanya hivi</th></tr>
+  <tr><td>Kitufe cha Fungua Bill kimezimwa</td><td>Hakuna zamu iliyo wazi, au zamu yako imefungwa. Fungua zamu (au fanya makabidhiano kwanza).</td></tr>
+  <tr><td>Siwezi kuongeza huduma kwenye bili</td><td>Bili imefunguliwa na mtu mwingine - ni yeye tu anayeweza kuongeza. Au zamu imefungwa.</td></tr>
+  <tr><td>Nimeweka huduma au mhudumu kwa makosa</td><td>App: ondoa huduma ndani ya bili kabla ya kulipa. Website: muombe meneja/CEO akusaidie kabla bili haijalipwa.</td></tr>
+  <tr><td>Nimefungua bili kwa makosa</td><td>Kama haina huduma, ifute (<b>Futa</b> / <b>Futa bili</b>).</td></tr>
+  <tr><td>Mteja hapatikani kwa namba ya simu</td><td>Hajasajiliwa - bonyeza <b>Sajili mteja</b>.</td></tr>
+  <tr><td>Zawadi haionekani</td><td>Mteja bado hajafikisha ziara za kutosha. Angalia <i>Ziara (n) kati ya (m) kuelekea zawadi</i>.</td></tr>
+  <tr><td>Sioni tabo ya Historia</td><td>Jukumu lako halijaruhusiwa kuiona - muulize CEO.</td></tr>
+</table>
+
+<p class="foot">SalonixTZ · Mwongozo wa Mauzo · toleo la Desemba 2026 · www.salonixtz.com</p>
+</div>
+</body>
+</html>
