@@ -9,7 +9,7 @@
           @if (qr()) {
             <img class="qc-qr" [src]="qr()" alt="QR" />
           }
-          <span class="qc-branch">{{ s.branchName }}</span>
+          <span class="qc-branch">{{ s.office?.name || s.branchName }}</span>
         </div>
         <div class="qc-door-side">
           <a class="qc-link" [href]="link()" target="_blank" rel="noopener">{{ link() }}</a>
@@ -35,4 +35,54 @@
       <p class="qc-text">{{ 'PUBLIC.ERR_NETWORK' | translate }}</p>
     }
   </section>
+
+  @if (settings(); as s) {
+    <section class="qc-card">
+      <h2 class="qc-title">{{ 'SERVICES_QR.OFFICE_TITLE' | translate }}</h2>
+      <p class="qc-text">{{ 'SERVICES_QR.OFFICE_TEXT' | translate }}</p>
+
+      <div class="qo-branch">
+        <div><span>{{ 'SERVICES_QR.F_NAME' | translate }}</span><b>{{ s.office?.name || s.branchName }}</b></div>
+        <div><span>{{ 'SERVICES_QR.F_PLACE' | translate }}</span><b>{{ place(s) || '-' }}</b></div>
+        <div><span>{{ 'SERVICES_QR.F_PHONE' | translate }}</span><b>{{ s.office?.phone || '-' }}</b></div>
+      </div>
+      <p class="qc-example">{{ 'SERVICES_QR.FROM_BRANCH' | translate }}</p>
+
+      <div class="qc-fields qo-fields">
+        <label class="qc-field qo-wide">
+          <span>{{ 'SERVICES_QR.F_ABOUT' | translate }}</span>
+          <textarea rows="3" maxlength="1000" [(ngModel)]="form.about" name="about" [placeholder]="'SERVICES_QR.F_ABOUT_HINT' | translate"></textarea>
+        </label>
+        <label class="qc-field qo-wide">
+          <span>{{ 'SERVICES_QR.F_HOURS' | translate }}</span>
+          <textarea rows="2" maxlength="500" [(ngModel)]="form.hours" name="hours" [placeholder]="'SERVICES_QR.F_HOURS_HINT' | translate"></textarea>
+        </label>
+        <label class="qc-field">
+          <span>{{ 'SERVICES_QR.F_WHATSAPP' | translate }}</span>
+          <input type="tel" maxlength="40" [(ngModel)]="form.whatsapp" name="whatsapp" placeholder="0712 345 678" />
+        </label>
+        <label class="qc-field">
+          <span>Instagram</span>
+          <input type="text" maxlength="200" [(ngModel)]="form.instagram" name="instagram" placeholder="@salonyetu" />
+        </label>
+        <label class="qc-field">
+          <span>TikTok</span>
+          <input type="text" maxlength="200" [(ngModel)]="form.tiktok" name="tiktok" placeholder="@salonyetu" />
+        </label>
+        <label class="qc-field">
+          <span>Facebook</span>
+          <input type="text" maxlength="200" [(ngModel)]="form.facebook" name="facebook" placeholder="salonyetu" />
+        </label>
+      </div>
+      <p class="qc-example">{{ 'SERVICES_QR.WA_HINT' | translate }}</p>
+      <div class="qc-buttons">
+        <button type="button" class="qc-btn qc-btn-gold" [disabled]="savingOffice()" (click)="saveOffice()">
+          <mat-icon>save</mat-icon><span>{{ 'QUEUE_SETTING.SAVE' | translate }}</span>
+        </button>
+        <a class="qc-btn" [href]="link()" target="_blank" rel="noopener">
+          <mat-icon>visibility</mat-icon><span>{{ 'SERVICES_QR.PREVIEW' | translate }}</span>
+        </a>
+      </div>
+    </section>
+  }
 </div>

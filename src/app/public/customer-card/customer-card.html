@@ -18,15 +18,6 @@
       <p class="pp-lead">{{ c.name }}</p>
     </div>
 
-    <section class="pp-card cc-qr-card">
-      @if (qr()) {
-        <img class="cc-qr" [src]="qr()" alt="QR" />
-      } @else {
-        <div class="cc-qr cc-qr-empty"></div>
-      }
-      <p class="pp-muted">{{ 'PUBLIC.CARD_SHOW' | translate }}</p>
-    </section>
-
     @if (c.rewardsAvailable > 0) {
       <section class="cc-reward">
         <h2 class="pp-card-title">{{ 'PUBLIC.CARD_HAVE_REWARD' | translate: { n: c.rewardsAvailable } }}</h2>

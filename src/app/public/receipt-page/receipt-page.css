@@ -1,0 +1,23 @@
+/* /risiti/:billUid - title bigger than anything inside it (owner's rule). */
+.rc-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.rc-title { margin: 0; font-size: 28px; line-height: 1.1; font-weight: 800; color: var(--sx-navy-700); }
+.rc-sub { margin: 4px 0 0; font-size: 14px; color: var(--sx-muted); }
+.rc-sub b { color: var(--sx-ink); }
+.rc-paid { display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 999px; background: var(--sx-success-bg); color: var(--sx-success); font-size: 13px; font-weight: 700; white-space: nowrap; }
+.rc-paid mat-icon { width: 18px; height: 18px; font-size: 18px; }
+.rc-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin: 16px 0 6px; }
+.rc-meta div { background: var(--sx-bg); border-radius: 10px; padding: 8px 10px; }
+.rc-meta dt { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--sx-muted); }
+.rc-meta dd { margin: 2px 0 0; font-size: 14px; font-weight: 700; color: var(--sx-ink); }
+.rc-lines { list-style: none; margin: 10px 0 0; padding: 0; }
+.rc-lines li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px dashed var(--sx-line); }
+.rc-l-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.rc-l-text b { font-size: 15px; overflow-wrap: anywhere; }
+.rc-l-text small { font-size: 12px; color: var(--sx-muted); }
+.rc-lines strong { font-size: 15px; white-space: nowrap; }
+.rc-totals { border-top: 2px solid var(--sx-ink); margin-top: 4px; padding-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.rc-totals div { display: flex; justify-content: space-between; font-size: 15px; }
+.rc-disc { color: var(--sx-success); }
+.rc-grand { font-size: 18px !important; font-weight: 800; color: var(--sx-gold-700); }
+.rc-thanks { margin: 14px 0 0; text-align: center; font-size: 14px; color: var(--sx-muted); }
+.rc-more { margin-top: 16px; }

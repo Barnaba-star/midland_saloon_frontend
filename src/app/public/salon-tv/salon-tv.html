@@ -103,17 +103,7 @@
           </section>
         }
 
-        <section class="tv-panel tv-join">
-          <h2 class="tv-title">{{ 'TV.SCAN' | translate }}</h2>
-          <div class="tv-join-body">
-            @if (qr()) {
-              <img class="tv-qr" [src]="qr()" alt="QR" />
-            } @else {
-              <div class="tv-qr"></div>
-            }
-            <p class="tv-join-text">{{ 'TV.SCAN_TEXT' | translate }}</p>
-          </div>
-        </section>
+        <!-- The QR panel was taken off the TV (owner, 2026-12-12: one office QR, printed). -->
       </div>
     </main>
 

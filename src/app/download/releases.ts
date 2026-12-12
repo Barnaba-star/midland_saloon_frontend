@@ -3,6 +3,20 @@ export interface Release { v: string; date: string; sw: string[]; en: string[]; 
 
 export const RELEASES: Release[] = [
   {
+    "v": "1.0.43",
+    "date": "2026-12-12",
+    "sw": [
+      "QR ya Ofisi (Mipangilio > QR ya Ofisi, zamani QR ya Huduma): QR moja ya ofisi. Mteja akiiskani anaona jina, mahali, simu, saa za kazi, WhatsApp na mitandao ya ofisi, huduma zote na bei zake, na wahudumu pamoja na picha za kazi zao na nyota. CEO anaandika saa za kazi, WhatsApp, Instagram, TikTok, Facebook na maneno machache kuhusu ofisi.",
+      "Risiti yenye QR: kila risiti ya bili iliyolipwa ina QR. Ukiiskani unaona bili hiyo (huduma, wahudumu, jumla na njia ya malipo) pamoja na taarifa za ofisi. Risiti pia inaonyesha mahali na simu ya ofisi.",
+      "QR zimepunguzwa: QR ya kadi ya mteja na QR ya kamisheni ya mhudumu zimeondolewa. Mteja anatafutwa kwa namba ya simu; mhudumu anatumiwa kiungo cha kamisheni yake."
+    ],
+    "en": [
+      "Office QR (Settings > Office QR, formerly Services QR): one QR for the office. A guest who scans it sees the office's name, place, phone, opening hours, WhatsApp and social pages, every service with its price, and the stylists with their work photos and stars. The CEO writes the hours, WhatsApp, Instagram, TikTok, Facebook and a few words about the office.",
+      "Receipt with a QR: every paid bill's receipt has a QR. Scanning it shows that bill (services, stylists, total and how it was paid) with the office's details. The receipt also shows the office's place and phone.",
+      "Fewer QRs: the customer card QR and the stylist commission QR are gone. Customers are found by phone number; a stylist gets a link to their commission."
+    ]
+  },
+  {
     "v": "1.0.42",
     "date": "2026-12-12",
     "sw": [

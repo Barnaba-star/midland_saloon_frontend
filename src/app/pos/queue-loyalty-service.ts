@@ -21,12 +21,29 @@ export interface QueueTicketRow {
   smsSent: boolean;
 }
 
+export interface OfficeDetails {
+  name?: string;
+  address?: string | null;
+  region?: string | null;
+  phone?: string | null;
+  about?: string | null;
+  hours?: string | null;
+  whatsapp?: string | null;
+  instagram?: string | null;
+  tiktok?: string | null;
+  facebook?: string | null;
+  link?: string;
+}
+
 export interface QueueSettingsView {
   token: string;
   link: string;
   enabled: boolean;
   smsOn: boolean;
   branchName: string;
+  /** The office QR's page (/huduma/TOKEN) and what it shows (2026-12-12). */
+  officeLink?: string;
+  office?: OfficeDetails;
 }
 
 export interface LoyaltyRuleView {
@@ -83,6 +100,11 @@ export class QueueLoyaltyService {
   }
   saveSettings(body: { enabled?: boolean; smsOn?: boolean; newCard?: boolean }): Observable<{ data: QueueSettingsView }> {
     return this.http.post<{ data: QueueSettingsView }>(`${this.url}/queue/settings`, body);
+  }
+
+  /** QR ya Ofisi: hours, WhatsApp, social pages and a few words about the office. */
+  saveOffice(body: { about: string; hours: string; whatsapp: string; instagram: string; tiktok: string; facebook: string }): Observable<{ data: QueueSettingsView }> {
+    return this.http.post<{ data: QueueSettingsView }>(`${this.url}/queue/office`, body);
   }
 
   rule(): Observable<{ data: LoyaltyRuleView }> {

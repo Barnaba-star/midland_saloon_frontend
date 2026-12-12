@@ -15,3 +15,6 @@
 .sc-warn { background: var(--sx-danger-bg); color: var(--sx-danger); border-color: transparent; }
 .sc-btn:disabled { opacity: .5; cursor: default; }
 @media (max-width: 600px) { .sc-buttons { grid-template-columns: 1fr; } }
+
+.sc-off { pointer-events: none; opacity: .5; }
+a.sc-btn { text-decoration: none; }

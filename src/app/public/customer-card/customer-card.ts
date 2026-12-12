@@ -3,11 +3,11 @@ import { ActivatedRoute } from '@angular/router';
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { TranslatePipe } from '@ngx-translate/core';
 import { CardView, PublicApi, StylePhoto, errorCode, photoUrl } from '../public-api';
-import { qrDataUrl } from '../../Utils/services/qr';
 
 /**
- * /kadi/:token - the customer's card on their own phone: a big QR of this
- * same link (the till scans it) and how close the next reward is.
+ * /kadi/:token - the customer's card on their own phone: how close the next
+ * reward is and their style photos. No QR since 2026-12-12 (the till finds
+ * the customer by phone number).
  */
 @Component({
   selector: 'app-customer-card',
@@ -22,7 +22,6 @@ export class CustomerCard implements OnInit {
 
   token = '';
   card = signal<CardView | null>(null);
-  qr = signal('');
   loading = signal(true);
   error = signal('');
   /** "Mitindo yako": the styles done on this guest, newest first. */
@@ -58,8 +57,6 @@ export class CustomerCard implements OnInit {
       next: (c) => {
         this.card.set(c);
         this.loading.set(false);
-        const link = `${location.origin}/kadi/${c.cardToken || this.token}`;
-        qrDataUrl(link, 640).then((url) => this.qr.set(url)).catch(() => this.qr.set(''));
         this.loadPhotos(c.cardToken || this.token);
       },
       error: (e) => {

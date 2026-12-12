@@ -5,12 +5,43 @@ import { environment } from '../Utils/enviroments/environment';
 
 export interface DoorService { uid: string; name: string; price: number; minutes: number; description?: string | null; }
 export interface DoorStaff { uid: string; name: string; waiting: number; }
+/** The office QR's details (owner, 2026-12-12): the branch's name, address and phone + what the CEO wrote. */
+export interface OfficeInfo {
+  name: string;
+  address: string | null;
+  region: string | null;
+  phone: string | null;
+  about: string | null;
+  hours: string | null;
+  whatsapp: string | null;
+  instagram: string | null;
+  tiktok: string | null;
+  facebook: string | null;
+  link: string;
+}
+export interface OfficePhoto { url: string; staffUid: string; staffName: string; caption: string | null; }
 export interface DoorInfo {
   branchName: string;
   enabled: boolean;
   waiting: number;
   services: DoorService[];
   staff: DoorStaff[];
+  office?: OfficeInfo;
+  photos?: OfficePhoto[];
+}
+/** /risiti/:billUid - a paid bill seen from its receipt's QR. */
+export interface ReceiptView {
+  code: string | null;
+  paidAt: string | null;
+  date: string | null;
+  method: string | null;
+  bill: number;
+  discount: number;
+  paid: number;
+  customer: string;
+  servedBy: string;
+  lines: { service: string; price: number; staff: string | null }[];
+  office: OfficeInfo;
 }
 export interface TicketView {
   number: number;
@@ -110,6 +141,11 @@ export class PublicApi {
 
   leave(token: string): Observable<{ status: string }> {
     return this.http.post<{ status: string }>(`${this.base}/ticket/${encodeURIComponent(token)}/leave`, {});
+  }
+
+  /** A paid bill, from the QR on its receipt (/risiti/BILL_UID). */
+  receipt(billUid: string): Observable<ReceiptView> {
+    return this.http.get<ReceiptView>(`${this.base}/receipt/${encodeURIComponent(billUid)}`);
   }
 
   /** A stylist's own commission card (/kamisheni/TOKEN). */

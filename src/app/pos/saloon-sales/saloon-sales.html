@@ -128,6 +128,24 @@
     </button>
   }
 
+  <!-- RISITI: the paid bill's receipt with its QR (owner, 2026-12-12) -->
+  @if (sale.paymentStatus === 'PAID') {
+    <button
+      type="button"
+      class="sale-action-btn customer-btn"
+      [disabled]="printingReceipt === sale.uid"
+      (click)="printBillReceipt(sale.uid)"
+    >
+      <span class="action-icon">
+        <mat-icon>receipt_long</mat-icon>
+      </span>
+
+      <span class="action-text">
+        {{ 'RECEIPT_PAGE.BUTTON' | translate }}
+      </span>
+    </button>
+  }
+
   <!-- TAZAMA NDANI -->
   <button
     type="button"
@@ -779,6 +797,17 @@
                 <!-- ACTION -->
                 <td class="action-cell sx-card-actions">
 
+                  @if (sale.paymentStatus === 'PAID') {
+                    <button
+                      type="button"
+                      class="sale-action-btn"
+                      [disabled]="printingReceipt === sale.uid"
+                      (click)="printBillReceipt(sale.uid)"
+                      [title]="'RECEIPT_PAGE.BUTTON' | translate"
+                    >
+                      <mat-icon>receipt_long</mat-icon>
+                    </button>
+                  }
                   <button
                     type="button"
                     class="sale-action-btn"

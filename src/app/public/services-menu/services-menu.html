@@ -1,7 +1,7 @@
 <header class="pp-top">
   <img class="pp-logo" src="assets/images/salonix-logo.png" alt="SalonixTz" />
   @if (door(); as d) {
-    <p class="pp-branch">{{ d.branchName }}</p>
+    <p class="pp-branch">{{ office()?.name || d.branchName }}</p>
   }
 </header>
 
@@ -9,17 +9,49 @@
   @if (loading()) {
     <p class="pp-loading">{{ 'PUBLIC.LOADING' | translate }}</p>
   } @else if (loadError()) {
-    <h1 class="pp-title">{{ 'MENU_PAGE.TITLE' | translate }}</h1>
+    <h1 class="pp-title">{{ 'OFFICE_PAGE.WELCOME' | translate }}</h1>
     <p class="pp-error">{{ ('PUBLIC.ERR_' + (loadError() === 'QUEUE_NOT_FOUND' || loadError() === 'NOT_FOUND' ? 'QUEUE_NOT_FOUND' : 'NETWORK')) | translate }}</p>
     @if (loadError() === 'NETWORK' || loadError() === 'UNKNOWN') {
       <button type="button" class="pp-btn pp-btn-ghost" (click)="load()">{{ 'PUBLIC.RETRY' | translate }}</button>
     }
   } @else if (door(); as d) {
-    <div>
-      <h1 class="pp-title">{{ 'MENU_PAGE.TITLE' | translate }}</h1>
-      <p class="pp-lead">{{ 'MENU_PAGE.LEAD' | translate: { branch: d.branchName } }}</p>
-    </div>
-
+    <!-- The office: who we are, where, when, how to reach us -->
+    <section class="om-hero">
+      <p class="om-kicker">{{ 'OFFICE_PAGE.WELCOME' | translate }}</p>
+      <h1 class="om-name">{{ office()?.name || d.branchName }}</h1>
+      @if (office()?.about; as about) {
+        <p class="om-about">{{ about }}</p>
+      }
+      <ul class="om-facts">
+        @if (place()) {
+          <li><mat-icon>place</mat-icon><span><small>{{ 'OFFICE_PAGE.WHERE' | translate }}</small>{{ place() }}</span></li>
+        }
+        @if (office()?.phone; as ph) {
+          <li><mat-icon>call</mat-icon><span><small>{{ 'OFFICE_PAGE.PHONE' | translate }}</small><a [href]="tel()">{{ ph }}</a></span></li>
+        }
+        @if (office()?.hours; as h) {
+          <li><mat-icon>schedule</mat-icon><span><small>{{ 'OFFICE_PAGE.HOURS' | translate }}</small><span class="om-pre">{{ h }}</span></span></li>
+        }
+      </ul>
+      <div class="om-actions">
+        @if (whatsapp()) {
+          <a class="pp-btn om-wa" [href]="whatsapp()" target="_blank" rel="noopener"><mat-icon>chat</mat-icon>{{ 'OFFICE_PAGE.WHATSAPP' | translate }}</a>
+        }
+        @if (tel()) {
+          <a class="pp-btn pp-btn-ghost" [href]="tel()"><mat-icon>call</mat-icon>{{ 'OFFICE_PAGE.CALL' | translate }}</a>
+        }
+      </div>
+      @if (socials().length) {
+        <div class="om-socials">
+          <span class="om-follow">{{ 'OFFICE_PAGE.FOLLOW' | translate }}</span>
+          @for (s of socials(); track s.kind) {
+            <a class="om-chip" [href]="s.href" target="_blank" rel="noopener">
+              <b>{{ ('OFFICE_PAGE.' + s.kind.toUpperCase()) | translate }}</b> {{ s.label }}
+            </a>
+          }
+        </div>
+      }
+    </section>
 
     <section class="pp-card">
       <h2 class="pp-card-title">{{ 'MENU_PAGE.SERVICES' | translate }} ({{ d.services.length }})</h2>
@@ -51,7 +83,7 @@
 
     @if (d.staff.length) {
       <section class="pp-card">
-        <h2 class="pp-card-title">{{ 'MENU_PAGE.STAFF' | translate }}</h2>
+        <h2 class="pp-card-title">{{ 'MENU_PAGE.STAFF' | translate }} ({{ d.staff.length }})</h2>
         <ul class="sm-staff">
           @for (p of d.staff; track p.uid) {
             <li>
@@ -74,6 +106,20 @@
             </li>
           }
         </ul>
+      </section>
+    }
+
+    @if (photos().length) {
+      <section class="pp-card">
+        <h2 class="pp-card-title">{{ 'OFFICE_PAGE.PHOTOS' | translate }}</h2>
+        <div class="om-gallery">
+          @for (ph of photos(); track ph.url) {
+            <a class="om-photo" [routerLink]="['/mhudumu', token, ph.staffUid]">
+              <img [src]="photo(ph.url)" [alt]="ph.caption || ph.staffName" loading="lazy" />
+              <span>{{ ph.staffName }}</span>
+            </a>
+          }
+        </div>
       </section>
     }
   }

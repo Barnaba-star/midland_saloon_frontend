@@ -1,0 +1,95 @@
+<header class="pp-top">
+  <img class="pp-logo" src="assets/images/salonix-logo.png" alt="SalonixTz" />
+  @if (r(); as x) {
+    <p class="pp-branch">{{ x.office.name }}</p>
+  }
+</header>
+
+<main class="pp-main">
+  @if (loading()) {
+    <p class="pp-loading">{{ 'PUBLIC.LOADING' | translate }}</p>
+  } @else if (error()) {
+    <h1 class="pp-title">{{ 'RECEIPT_PAGE.TITLE' | translate }}</h1>
+    <p class="pp-error">{{ (error() === 'NETWORK' || error() === 'UNKNOWN' ? 'PUBLIC.ERR_NETWORK' : 'RECEIPT_PAGE.NOT_FOUND') | translate }}</p>
+    @if (error() === 'NETWORK' || error() === 'UNKNOWN') {
+      <button type="button" class="pp-btn pp-btn-ghost" (click)="load()">{{ 'PUBLIC.RETRY' | translate }}</button>
+    }
+  } @else if (r(); as x) {
+    <section class="pp-card rc-bill">
+      <div class="rc-head">
+        <div>
+          <h1 class="rc-title">{{ 'RECEIPT_PAGE.TITLE' | translate }}</h1>
+          <p class="rc-sub">{{ 'RECEIPT_PAGE.BILL' | translate }} <b>{{ x.code }}</b></p>
+        </div>
+        <span class="rc-paid"><mat-icon>check_circle</mat-icon>{{ 'RECEIPT_PAGE.PAID' | translate }}</span>
+      </div>
+      <dl class="rc-meta">
+        <div><dt>{{ 'RECEIPT_PAGE.DATE' | translate }}</dt><dd>{{ (x.paidAt || x.date) | date: 'd MMM y, HH:mm' }}</dd></div>
+        @if (x.method) {
+          <div><dt>{{ 'RECEIPT_PAGE.METHOD' | translate }}</dt><dd>{{ method(x.method) }}</dd></div>
+        }
+        @if (x.customer) {
+          <div><dt>{{ 'RECEIPT_PAGE.CUSTOMER' | translate }}</dt><dd>{{ x.customer }}</dd></div>
+        }
+      </dl>
+      <ul class="rc-lines">
+        @for (l of x.lines; track $index) {
+          <li>
+            <span class="rc-l-text">
+              <b>{{ l.service }}</b>
+              @if (l.staff) {
+                <small>{{ 'RECEIPT_PAGE.BY' | translate: { name: l.staff } }}</small>
+              }
+            </span>
+            <strong>TZS {{ l.price | number: '1.0-0' }}</strong>
+          </li>
+        }
+      </ul>
+      <div class="rc-totals">
+        <div><span>{{ 'RECEIPT_PAGE.TOTAL' | translate }}</span><b>TZS {{ x.bill | number: '1.0-0' }}</b></div>
+        @if (x.discount > 0) {
+          <div class="rc-disc"><span>{{ 'RECEIPT_PAGE.DISCOUNT' | translate }}</span><b>- TZS {{ x.discount | number: '1.0-0' }}</b></div>
+        }
+        <div class="rc-grand"><span>{{ 'RECEIPT_PAGE.PAID_AMOUNT' | translate }}</span><b>TZS {{ x.paid | number: '1.0-0' }}</b></div>
+      </div>
+      <p class="rc-thanks">{{ 'RECEIPT_PAGE.THANKS' | translate }}</p>
+    </section>
+
+    <section class="om-hero">
+      <p class="om-kicker">{{ 'RECEIPT_PAGE.OFFICE' | translate }}</p>
+      <h2 class="om-name">{{ x.office.name }}</h2>
+      @if (x.office.about; as about) {
+        <p class="om-about">{{ about }}</p>
+      }
+      <ul class="om-facts">
+        @if (place()) {
+          <li><mat-icon>place</mat-icon><span><small>{{ 'OFFICE_PAGE.WHERE' | translate }}</small>{{ place() }}</span></li>
+        }
+        @if (x.office.phone; as ph) {
+          <li><mat-icon>call</mat-icon><span><small>{{ 'OFFICE_PAGE.PHONE' | translate }}</small><a [href]="tel()">{{ ph }}</a></span></li>
+        }
+        @if (x.office.hours; as h) {
+          <li><mat-icon>schedule</mat-icon><span><small>{{ 'OFFICE_PAGE.HOURS' | translate }}</small><span class="om-pre">{{ h }}</span></span></li>
+        }
+      </ul>
+      <div class="om-actions">
+        @if (whatsapp()) {
+          <a class="pp-btn om-wa" [href]="whatsapp()" target="_blank" rel="noopener"><mat-icon>chat</mat-icon>{{ 'OFFICE_PAGE.WHATSAPP' | translate }}</a>
+        }
+        @if (tel()) {
+          <a class="pp-btn pp-btn-ghost" [href]="tel()"><mat-icon>call</mat-icon>{{ 'OFFICE_PAGE.CALL' | translate }}</a>
+        }
+      </div>
+      @if (socials().length) {
+        <div class="om-socials">
+          <span class="om-follow">{{ 'OFFICE_PAGE.FOLLOW' | translate }}</span>
+          @for (s of socials(); track s.kind) {
+            <a class="om-chip" [href]="s.href" target="_blank" rel="noopener"><b>{{ ('OFFICE_PAGE.' + s.kind.toUpperCase()) | translate }}</b> {{ s.label }}</a>
+          }
+        </div>
+      }
+      <a class="pp-btn rc-more" [href]="x.office.link"><mat-icon>content_cut</mat-icon>{{ 'RECEIPT_PAGE.SEE_SERVICES' | translate }}</a>
+    </section>
+  }
+  <p class="pp-foot">SalonixTz</p>
+</main>

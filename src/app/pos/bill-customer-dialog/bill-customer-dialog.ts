@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, OnDestroy, OnInit, inject, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DecimalPipe } from '@angular/common';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
@@ -18,8 +18,8 @@ export interface BillCustomerData {
 type View = 'current' | 'search' | 'found' | 'register';
 
 /**
- * Mteja: put a customer (their card) on an open bill - scan the card QR with
- * the camera, or type the phone; not known yet - register. Then the reward,
+ * Mteja: put a customer on an open bill - type their phone; not known yet -
+ * register. (The card QR scan was taken out 2026-12-12: one office QR only.) Then the reward,
  * when they have one, comes off the bill.
  */
 @Component({
@@ -29,7 +29,7 @@ type View = 'current' | 'search' | 'found' | 'register';
   styleUrl: './bill-customer-dialog.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class BillCustomerDialog implements OnInit, OnDestroy {
+export class BillCustomerDialog implements OnInit {
   private api = inject(QueueLoyaltyService);
   private ref = inject(MatDialogRef<BillCustomerDialog>);
   data: BillCustomerData = inject(MAT_DIALOG_DATA);
@@ -47,14 +47,6 @@ export class BillCustomerDialog implements OnInit, OnDestroy {
   regName = '';
   regPhone = '';
 
-  /** Camera scanning works where the browser has BarcodeDetector (Chrome on Android). */
-  canScan = typeof window !== 'undefined' && 'BarcodeDetector' in window && !!navigator.mediaDevices?.getUserMedia;
-  scanning = signal(false);
-  scanError = signal(false);
-  private video = viewChild<ElementRef<HTMLVideoElement>>('video');
-  private stream: MediaStream | null = null;
-  private scanTimer: any = null;
-
   ngOnInit(): void {
     const s = this.data.sale;
     this.billName.set(s.customerName ?? null);
@@ -64,10 +56,6 @@ export class BillCustomerDialog implements OnInit, OnDestroy {
       this.customer.set(this.data.known && this.data.known.uid === s.customerUid ? this.data.known : null);
       this.view.set('current');
     }
-  }
-
-  ngOnDestroy(): void {
-    this.stopScan();
   }
 
   close(): void {
@@ -172,55 +160,5 @@ export class BillCustomerDialog implements OnInit, OnDestroy {
     this.customerUid.set(bill?.customerUid ?? c?.uid ?? null);
     this.view.set('current');
     this.data.onChange(bill, c);
-  }
-
-  // ------------------------------------------------------------- camera
-
-  async startScan(): Promise<void> {
-    if (!this.canScan || this.scanning()) {
-      return;
-    }
-    this.scanError.set(false);
-    try {
-      this.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
-    } catch {
-      this.scanError.set(true);
-      return;
-    }
-    this.scanning.set(true);
-    // The <video> appears with scanning(); wait a tick for it.
-    setTimeout(() => {
-      const el = this.video()?.nativeElement;
-      if (!el || !this.stream) {
-        this.stopScan();
-        return;
-      }
-      el.srcObject = this.stream;
-      el.play().catch(() => {});
-      const Detector = (window as any).BarcodeDetector;
-      const detector = new Detector({ formats: ['qr_code'] });
-      this.scanTimer = setInterval(async () => {
-        if (el.readyState < 2) {
-          return;
-        }
-        try {
-          const codes = await detector.detect(el);
-          const raw = codes?.[0]?.rawValue;
-          if (raw) {
-            this.stopScan();
-            this.query = raw;
-            this.find(raw);
-          }
-        } catch {}
-      }, 300);
-    });
-  }
-
-  stopScan(): void {
-    clearInterval(this.scanTimer);
-    this.scanTimer = null;
-    this.stream?.getTracks().forEach((t) => t.stop());
-    this.stream = null;
-    this.scanning.set(false);
   }
 }

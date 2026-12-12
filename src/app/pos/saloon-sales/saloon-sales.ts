@@ -25,6 +25,8 @@ import { ShiftBar, ShiftState } from '../shift-bar/shift-bar';
 import { EmptyStateComponent } from '../../Utils/component/empty-state/empty-state';
 import { BillCustomerDialog } from '../bill-customer-dialog/bill-customer-dialog';
 import { BillLoyalty, LoyaltyCustomer } from '../queue-loyalty-service';
+import { PublicApi } from '../../public/public-api';
+import { printReceipt } from '../../Utils/services/print-receipt';
 
 
 interface PaymentSummary {
@@ -81,7 +83,52 @@ export class SaloonSales implements OnInit{
     private dialog: MatDialog,
     private cdr: ChangeDetectorRef,
     private translate: TranslateService,
+    private publicApi: PublicApi,
   ) {}
+
+  /** Which bill's receipt is being fetched (its button shows busy). */
+  printingReceipt: string | null = null;
+
+  /**
+   * Risiti (owner, 2026-12-12): the paid bill's receipt to print, with the
+   * office's details and a QR that opens this bill (/risiti/BILL_UID).
+   */
+  printBillReceipt(billUid?: string | null): void {
+    if (!billUid || this.printingReceipt) {
+      return;
+    }
+    this.printingReceipt = billUid;
+    this.cdr.markForCheck();
+    const t = (k: string) => this.translate.instant('RECEIPT_PAGE.' + k);
+    this.publicApi.receipt(billUid).subscribe({
+      next: (r) => {
+        this.printingReceipt = null;
+        this.cdr.markForCheck();
+        printReceipt(
+          r,
+          billUid,
+          {
+            receipt: t('TITLE'), bill: t('BILL'), date: t('DATE'), method: t('METHOD'), customer: t('CUSTOMER'),
+            total: t('TOTAL'), discount: t('DISCOUNT'), paid: t('PAID_AMOUNT'), thanks: t('THANKS'), scan: t('SCAN'),
+            by: this.translate.instant('RECEIPT_PAGE.BY', { name: '{{name}}' }),
+          },
+          (m) => this.receiptMethod(m),
+        );
+      },
+      error: () => {
+        this.printingReceipt = null;
+        this.cdr.markForCheck();
+        this.alertService.show('error', 'RECEIPT_PAGE.PRINT_FAILED');
+      },
+    });
+  }
+
+  private receiptMethod(m: string | null): string {
+    if (!m) return '';
+    const key = 'RECEIPT_PAGE.M_' + m.toUpperCase().replace(/[^A-Z]/g, '_');
+    const v = this.translate.instant(key);
+    return v && v !== key ? v : m;
+  }
   ngOnInit(): void {
     // Selling is what this page is opened for: start on New Sales (the open
     // bills), not History. History stays one tap away on its tab.
@@ -378,6 +425,10 @@ openSaleDetailsDialogForMore(sale: SalesOpened) {
         if (res.data) {
           console.log('Sale Updated Successfully', res.data);
           this.alertService.show('success', 'POS_T.SALES.SALE_UPDATED');
+          // Paid: the receipt comes out at once (owner, 2026-12-12).
+          if (res.data.paymentStatus === 'PAID') {
+            this.printBillReceipt(res.data.uid);
+          }
           const index = this.salesOpenedList.findIndex((idx) => idx.uid === res.data.uid);
           if (index !== -1) {
             this.salesOpenedList = this.salesOpenedList.map((item) =>

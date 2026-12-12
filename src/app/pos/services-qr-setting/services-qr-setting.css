@@ -1,0 +1,10 @@
+/* QR ya Ofisi - the office's details form (2026-12-12). */
+.qo-branch { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 12px 0 6px; }
+.qo-branch div { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; border-radius: 10px; background: var(--sx-bg); border: 1px solid var(--sx-line); min-width: 0; }
+.qo-branch span { font-size: 12px; font-weight: 600; color: var(--sx-muted); }
+.qo-branch b { font-size: 14px; color: var(--sx-ink); overflow-wrap: anywhere; }
+.qo-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.qo-wide { grid-column: 1 / -1; }
+.qc-field textarea { padding: 10px 12px; border: 1.5px solid var(--sx-line); border-radius: 10px; background: var(--sx-surface); color: var(--sx-ink); font: inherit; font-size: 15px; resize: vertical; }
+.qc-field textarea:focus { outline: none; border-color: var(--sx-gold-500); }
+@media (max-width: 600px) { .qo-branch, .qo-fields { grid-template-columns: 1fr; } }

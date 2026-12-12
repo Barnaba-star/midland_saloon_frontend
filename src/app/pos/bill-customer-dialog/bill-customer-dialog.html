@@ -52,22 +52,6 @@
     }
 
     @case ('search') {
-      @if (scanning()) {
-        <div class="bc-cam">
-          <video #video playsinline muted></video>
-          <p class="bc-line">{{ 'BILL_CUSTOMER.SCAN_HINT' | translate }}</p>
-          <button type="button" class="bc-btn" (click)="stopScan()">{{ 'BILL_CUSTOMER.STOP_SCAN' | translate }}</button>
-        </div>
-      } @else {
-        @if (canScan) {
-          <button type="button" class="bc-btn bc-btn-gold bc-wide" (click)="startScan()">
-            <mat-icon>qr_code_scanner</mat-icon><span>{{ 'BILL_CUSTOMER.SCAN' | translate }}</span>
-          </button>
-          @if (scanError()) {
-            <p class="bc-error">{{ 'BILL_CUSTOMER.CAMERA_FAILED' | translate }}</p>
-          }
-          <p class="bc-or">{{ 'BILL_CUSTOMER.OR_TYPE' | translate }}</p>
-        }
         <form class="bc-find" (ngSubmit)="find()">
           <input type="text" inputmode="tel" name="query" [(ngModel)]="query" [placeholder]="'BILL_CUSTOMER.PHONE_PLACEHOLDER' | translate" autocomplete="off" />
           <button type="submit" class="bc-btn bc-btn-gold" [disabled]="busy() || !query.trim()">
@@ -82,7 +66,6 @@
             </button>
           </div>
         }
-      }
     }
 
     @case ('found') {

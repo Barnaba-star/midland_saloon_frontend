@@ -158,6 +158,11 @@ export const routes: Routes = [
   loadComponent: () => import('./public/salon-tv/salon-tv').then(m => m.SalonTv)
 },
 {
+  // The QR on a paid bill's receipt: the bill and the office (owner, 2026-12-12).
+  path: 'risiti/:billUid',
+  loadComponent: () => import('./public/receipt-page/receipt-page').then(m => m.ReceiptPage)
+},
+{
   path: 'mhudumu/:doorToken/:staffUid',
   loadComponent: () => import('./public/stylist-page/stylist-page').then(m => m.StylistPage)
 },

@@ -3,7 +3,6 @@ import { ActivatedRoute } from '@angular/router';
 import { DecimalPipe } from '@angular/common';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { PublicApi, TvPerson, TvView, errorCode, photoUrl } from '../public-api';
-import { qrDataUrl } from '../../Utils/services/qr';
 
 const POLL_MS = 10_000;
 const FLASH_MS = 8_000;
@@ -31,7 +30,6 @@ export class SalonTv implements OnInit, OnDestroy {
   error = signal('');
   /** The last refresh failed; the screen keeps showing the last answer. */
   stale = signal(false);
-  qr = signal('');
   now = signal(new Date());
   /** Numbers called since the last refresh glow for a few seconds. */
   fresh = signal<Set<number>>(new Set());
@@ -41,7 +39,6 @@ export class SalonTv implements OnInit, OnDestroy {
   private clock: any = null;
   private flashTimer: any = null;
   private wakeLock: any = null;
-  private qrFor = '';
   private seenCalled: Set<number> | null = null;
 
   /** Called first (they should walk up now), then those in the chair. */
@@ -102,12 +99,6 @@ export class SalonTv implements OnInit, OnDestroy {
         this.tv.set(t);
         this.error.set('');
         this.stale.set(false);
-        // The services QR (the door queue is off since 2026-11-14).
-        const link = `${location.origin}/huduma/${this.token}`;
-        if (link !== this.qrFor) {
-          this.qrFor = link;
-          qrDataUrl(link, 640).then((u) => this.qr.set(u)).catch(() => this.qr.set(''));
-        }
       },
       error: (e) => {
         if (this.tv()) {
