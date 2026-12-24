@@ -3,6 +3,16 @@ export interface Release { v: string; date: string; sw: string[]; en: string[]; 
 
 export const RELEASES: Release[] = [
   {
+    "v": "1.0.44",
+    "date": "2026-12-24",
+    "sw": [
+      "Jicho (Ripoti > Jicho, CEO na Meneja): unganisha computer ya branch inayoangalia kamera kwa code ya namba 6, ongeza kamera kwa namba yake ya NVR, chora viti juu ya picha ya kamera na uchague kinyozi wa kila kiti. Mteja (si mhudumu) akikaa kitini kisha akaondoka bila bili ya kinyozi huyo, CEO na Meneja wanapata taarifa yenye picha; weka Kweli au Si kweli. Pia viti vyenye wateja sasa hivi, hesabu ya watu na ulinzi wa usiku."
+    ],
+    "en": [
+      "Jicho (Reports > Jicho, CEO and manager): connect the branch computer that watches the cameras with a 6-digit code, add cameras by their NVR number, draw the chairs on the camera picture and pick each chair's barber. When a customer (not staff) sits and leaves with no bill from that barber, the CEO and manager get a notice with a picture; mark it True or Not true. Also the chairs in use right now, people counts and night security."
+    ]
+  },
+  {
     "v": "1.0.43",
     "date": "2026-12-12",
     "sw": [
