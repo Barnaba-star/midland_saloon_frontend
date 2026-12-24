@@ -1166,6 +1166,12 @@
     </div>
   }
 
+  @case ('REPORTS.JICHO') {
+    <div class="action-container">
+      <app-jicho />
+    </div>
+  }
+
   @case ('REPORTS.STORE') {
     <div class="action-container">
       <app-store-usage (periodChange)="selectDateFilter($event)" />

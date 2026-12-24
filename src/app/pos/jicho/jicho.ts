@@ -1,0 +1,253 @@
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { FormsModule } from '@angular/forms';
+import { MatIconModule } from '@angular/material/icon';
+import { TranslatePipe } from '@ngx-translate/core';
+import { environment } from '../../Utils/enviroments/environment';
+import { LangDatePipe } from '../../Utils/pipes/lang-date.pipe';
+
+interface Zone { id: string; name: string; kind?: string; staffUid: string | null; poly: number[][]; }
+interface Modules {
+  eneo?: { zones: Zone[]; startAfter?: number; endAfter?: number; minMinutes?: number; needSeated?: boolean; hours?: Hours };
+  watu?: { everyMinutes?: number };
+  ulinzi?: { hours?: Hours; cooldownMinutes?: number };
+}
+interface Hours { from: string; to: string; }
+interface Camera { uid: string; name: string; channel: number; stream: number; modules: Modules; snapshotAt: string | null; hasSnapshot: boolean; wantSnapshot: boolean; }
+interface Device { uid: string; name: string; version: string; lastSeenAt: string | null; online: boolean; cameras: { id: string; ok: boolean | null; error: string; people: number | null }[]; }
+interface Live { cameraUid: string; zoneId: string; zoneName: string; staffName: string | null; minutes: number | null; billOpen: boolean; }
+interface JEvent { uid: string; type: string; cameraName: string; zoneName: string; staffName: string | null; startedAt: string | null; endedAt: string | null; minutes: number | null; billFound: boolean | null; verdict: string | null; hasImage: boolean; createdAt: string; }
+interface Staff { uid: string; name: string; faces: number; }
+interface Status {
+  devices: Device[]; cameras: Camera[]; live: Live[]; staff: Staff[]; cases: JEvent[];
+  today: { visits: number; withBill: number; cases: number };
+}
+
+/**
+ * Jicho (owner, 2026-12-24): the branch computer that watches the cameras. Here the CEO/manager
+ * pairs it with a 6-digit code, adds cameras, draws the chairs on the camera picture and gives
+ * each chair its staff, sees the chairs in use now, and marks each case Kweli / Si kweli.
+ */
+@Component({
+  selector: 'app-jicho',
+  imports: [FormsModule, MatIconModule, TranslatePipe, LangDatePipe],
+  templateUrl: './jicho.html',
+  styleUrl: './jicho.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class Jicho implements OnInit, OnDestroy {
+  status: Status | null = null;
+  loading = false;
+  failed = false;
+  message = '';
+
+  code: string | null = null;
+  codeLeft = 0;
+  private codeTimer: ReturnType<typeof setInterval> | null = null;
+  private refreshTimer: ReturnType<typeof setInterval> | null = null;
+
+  newCamName = '';
+  newCamChannel = 1;
+
+  /** The camera being set up (chairs, modules). */
+  editing: Camera | null = null;
+  draft: Modules = {};
+  activeZone: Zone | null = null;
+  snapshots: Record<string, string> = {};
+  caseImages: Record<string, string> = {};
+
+  private readonly api = `${environment.baseApiUrl}/saloon/jicho`;
+
+  constructor(private http: HttpClient, private cdr: ChangeDetectorRef) {}
+
+  ngOnInit(): void {
+    this.load();
+    this.refreshTimer = setInterval(() => this.load(true), 30000);
+  }
+
+  ngOnDestroy(): void {
+    if (this.codeTimer) clearInterval(this.codeTimer);
+    if (this.refreshTimer) clearInterval(this.refreshTimer);
+    Object.values(this.snapshots).concat(Object.values(this.caseImages)).forEach(u => URL.revokeObjectURL(u));
+  }
+
+  load(quiet = false): void {
+    if (!quiet) { this.loading = true; this.failed = false; this.cdr.markForCheck(); }
+    this.http.get<{ data: Status }>(`${this.api}/status`).subscribe({
+      next: (r) => {
+        this.status = r.data;
+        this.loading = false;
+        for (const c of r.data.cameras) if (c.hasSnapshot && !this.snapshots[c.uid]) this.loadSnapshot(c);
+        for (const e of r.data.cases) if (e.hasImage && !this.caseImages[e.uid]) this.loadCaseImage(e);
+        // A Jicho that just paired ends the code.
+        if (this.code && r.data.devices.some(d => d.online)) this.clearCode();
+        this.cdr.markForCheck();
+      },
+      error: () => { this.loading = false; if (!quiet) this.failed = true; this.cdr.markForCheck(); },
+    });
+  }
+
+  // ------------------------------------------------------------- pairing
+  newCode(): void {
+    this.message = '';
+    this.http.post<{ data: { code: string; expiresAt: string } }>(`${this.api}/pair-code`, {}).subscribe({
+      next: (r) => {
+        this.code = r.data.code;
+        this.codeLeft = 600;
+        if (this.codeTimer) clearInterval(this.codeTimer);
+        this.codeTimer = setInterval(() => {
+          this.codeLeft--;
+          if (this.codeLeft <= 0) this.clearCode();
+          if (this.codeLeft % 5 === 0) this.load(true);
+          this.cdr.markForCheck();
+        }, 1000);
+        this.cdr.markForCheck();
+      },
+      error: (e) => this.fail(e),
+    });
+  }
+
+  private clearCode(): void {
+    this.code = null;
+    if (this.codeTimer) clearInterval(this.codeTimer);
+    this.codeTimer = null;
+  }
+
+  codeText(): string {
+    return this.code ? `${this.code.slice(0, 3)} ${this.code.slice(3)}` : '';
+  }
+
+  timeLeft(): string {
+    const m = Math.floor(this.codeLeft / 60), s = this.codeLeft % 60;
+    return `${m}:${s.toString().padStart(2, '0')}`;
+  }
+
+  removeDevice(d: Device): void {
+    this.http.post(`${this.api}/devices/${d.uid}/remove`, {}).subscribe({ next: () => this.load(), error: (e) => this.fail(e) });
+  }
+
+  // ------------------------------------------------------------- cameras
+  addCamera(): void {
+    this.http.post<{ data: Camera }>(`${this.api}/cameras`, {
+      name: this.newCamName || 'Kamera', channel: this.newCamChannel,
+      modules: { eneo: { zones: [], needSeated: true, minMinutes: 3, hours: { from: '07:00', to: '23:00' } }, watu: { everyMinutes: 5 } },
+    }).subscribe({
+      next: (r) => { this.newCamName = ''; this.newCamChannel = (this.status?.cameras.length ?? 0) + 2; this.load(); this.edit(r.data); },
+      error: (e) => this.fail(e),
+    });
+  }
+
+  removeCamera(c: Camera): void {
+    this.http.post(`${this.api}/cameras/${c.uid}/remove`, {}).subscribe({
+      next: () => { if (this.editing?.uid === c.uid) this.editing = null; this.load(); },
+      error: (e) => this.fail(e),
+    });
+  }
+
+  askSnapshot(c: Camera): void {
+    this.http.post(`${this.api}/cameras/${c.uid}/snapshot`, {}).subscribe({
+      next: () => { this.message = 'JICHO.SNAPSHOT_ASKED'; delete this.snapshots[c.uid]; this.load(true); this.cdr.markForCheck(); },
+      error: (e) => this.fail(e),
+    });
+  }
+
+  private loadSnapshot(c: Camera): void {
+    this.http.get(`${this.api}/cameras/${c.uid}/snapshot`, { responseType: 'blob' }).subscribe({
+      next: (b) => { this.snapshots[c.uid] = URL.createObjectURL(b); this.cdr.markForCheck(); },
+      error: () => {},
+    });
+  }
+
+  private loadCaseImage(e: JEvent): void {
+    this.http.get(`${this.api}/events/${e.uid}/image`, { responseType: 'blob' }).subscribe({
+      next: (b) => { this.caseImages[e.uid] = URL.createObjectURL(b); this.cdr.markForCheck(); },
+      error: () => {},
+    });
+  }
+
+  edit(c: Camera): void {
+    this.editing = c;
+    this.draft = JSON.parse(JSON.stringify(c.modules || {}));
+    this.draft.eneo ??= { zones: [], needSeated: true, minMinutes: 3 };
+    this.draft.eneo.zones ??= [];
+    this.activeZone = null;
+    if (!c.hasSnapshot) this.askSnapshot(c);
+    this.cdr.markForCheck();
+  }
+
+  toggle(name: 'eneo' | 'watu' | 'ulinzi', on: boolean): void {
+    if (!on) { delete this.draft[name]; return; }
+    if (name === 'eneo') this.draft.eneo = { zones: [], needSeated: true, minMinutes: 3, hours: { from: '07:00', to: '23:00' } };
+    if (name === 'watu') this.draft.watu = { everyMinutes: 5 };
+    if (name === 'ulinzi') this.draft.ulinzi = { hours: { from: '23:00', to: '06:30' }, cooldownMinutes: 10 };
+  }
+
+  newZone(): void {
+    const zones = this.draft.eneo!.zones;
+    const z: Zone = { id: 'k' + Date.now().toString(36), name: `Kiti ${zones.length + 1}`, kind: 'kiti', staffUid: null, poly: [] };
+    zones.push(z);
+    this.activeZone = z;
+  }
+
+  removeZone(z: Zone): void {
+    this.draft.eneo!.zones = this.draft.eneo!.zones.filter(x => x !== z);
+    if (this.activeZone === z) this.activeZone = null;
+  }
+
+  /** Each click on the picture adds a corner to the chair being drawn (4 corners make a chair). */
+  clickPicture(ev: MouseEvent): void {
+    if (!this.activeZone) return;
+    const el = ev.currentTarget as HTMLElement;
+    const r = el.getBoundingClientRect();
+    const x = Math.round(((ev.clientX - r.left) / r.width) * 10000) / 10000;
+    const y = Math.round(((ev.clientY - r.top) / r.height) * 10000) / 10000;
+    if (this.activeZone.poly.length >= 8) this.activeZone.poly = [];
+    this.activeZone.poly.push([x, y]);
+  }
+
+  points(z: Zone): string {
+    return z.poly.map(p => `${p[0] * 100},${p[1] * 100}`).join(' ');
+  }
+
+  label(z: Zone): { x: number; y: number } {
+    if (!z.poly.length) return { x: 0, y: 0 };
+    return { x: Math.min(...z.poly.map(p => p[0])) * 100, y: Math.min(...z.poly.map(p => p[1])) * 100 };
+  }
+
+  saveCamera(): void {
+    if (!this.editing) return;
+    const bad = this.draft.eneo?.zones.find(z => z.poly.length < 3);
+    if (bad) { this.message = 'JICHO.ZONE_NEEDS_CORNERS'; this.cdr.markForCheck(); return; }
+    this.http.post<{ data: Camera }>(`${this.api}/cameras`, {
+      uid: this.editing.uid, name: this.editing.name, channel: this.editing.channel, modules: this.draft,
+    }).subscribe({
+      next: (r) => { this.editing = null; this.message = 'JICHO.SAVED'; this.load(); this.cdr.markForCheck(); void r; },
+      error: (e) => this.fail(e),
+    });
+  }
+
+  // ------------------------------------------------------------- cases
+  verdict(e: JEvent, v: 'KWELI' | 'SI_KWELI'): void {
+    this.http.post<{ data: JEvent }>(`${this.api}/events/${e.uid}/verdict`, { verdict: v }).subscribe({
+      next: (r) => { e.verdict = r.data.verdict; this.cdr.markForCheck(); },
+      error: (er) => this.fail(er),
+    });
+  }
+
+  camStatus(c: Camera): { ok: boolean | null; error: string; people: number | null } | null {
+    for (const d of this.status?.devices ?? []) {
+      const s = d.cameras?.find(x => x.id === c.uid);
+      if (s) return s;
+    }
+    return null;
+  }
+
+  staffName(uid: string | null): string {
+    return this.status?.staff.find(s => s.uid === uid)?.name ?? '';
+  }
+
+  private fail(e: { error?: { message?: string } }): void {
+    this.message = e?.error?.message ?? 'JICHO.FAILED';
+    this.cdr.markForCheck();
+  }
+}

@@ -214,6 +214,12 @@ export const routes: Routes = [
         canActivate: [canSee('pos.reports', () => '/pos')],
         loadComponent:()=>import('./pos/saloon-reports/saloon-reports').then(m=>m.SaloonReports)
       },
+      {
+        // Jicho (owner, 2026-12-24): the camera computer - pairing code, chairs, cases. Notifications open here.
+        path: 'jicho',
+        canActivate: [canSee('pos.reports', () => '/pos')],
+        loadComponent: () => import('./pos/jicho/jicho').then(m => m.Jicho)
+      },
        {
         path: 'saloonStore',
         canActivate: [canSee('pos.store', () => '/pos')],

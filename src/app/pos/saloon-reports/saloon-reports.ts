@@ -6,6 +6,7 @@ import { PotsLedger } from '../pots-ledger/pots-ledger';
 import { CashUp } from '../cash-up/cash-up';
 import { StockTake } from '../stock-take/stock-take';
 import { StoreUsage } from '../store-usage/store-usage';
+import { Jicho } from '../jicho/jicho';
 import { DoorCheck } from '../door-check/door-check';
 import { PotNamePipe } from '../../Utils/pipes/pot-name.pipe';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, OnInit, TemplateRef, ViewChild, inject } from '@angular/core';
@@ -44,7 +45,7 @@ import { EmptyStateComponent } from '../../Utils/component/empty-state/empty-sta
   selector: 'app-saloon-reports',
   standalone: true,
   imports: [LangDatePipe, StatusKeyPipe, 
-    Insights, PotsLedger, CashUp, StockTake, StoreUsage, DoorCheck, PotNamePipe, EmptyStateComponent,Title2, MatIcon, CommonModule, FormsModule, CdkConnectedOverlay, CdkOverlayOrigin, MatFormField, MatLabel, FormsModule,
+    Insights, PotsLedger, CashUp, StockTake, StoreUsage, DoorCheck, Jicho, PotNamePipe, EmptyStateComponent,Title2, MatIcon, CommonModule, FormsModule, CdkConnectedOverlay, CdkOverlayOrigin, MatFormField, MatLabel, FormsModule,
     MatDatepickerModule,
     MatFormFieldModule,
     MatInputModule,
@@ -157,6 +158,13 @@ export class SaloonReports implements OnInit{
       icon: 'report',
       title: 'REPORTS.DOOR',
       screen: 'tab.reports.door',
+      roles: [...this.fullAccessRoles, 'MANAGER']
+    },
+    {
+      // Jicho: the cameras see chairs used without a bill (owner, 2026-12-24). Never the cashier.
+      icon: 'report',
+      title: 'REPORTS.JICHO',
+      screen: 'tab.reports.jicho',
       roles: [...this.fullAccessRoles, 'MANAGER']
     },
     {
