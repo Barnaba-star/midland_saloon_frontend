@@ -3,6 +3,20 @@ export interface Release { v: string; date: string; sw: string[]; en: string[]; 
 
 export const RELEASES: Release[] = [
   {
+    "v": "1.0.46",
+    "date": "2026-12-29",
+    "sw": [
+      "Kamera ipige picha (Ripoti > Mlango > Nyuso za wahudumu): kamera ya branch yenyewe inamsajili mhudumu kama inavyomwona. Asimame karibu na aitazame, bonyeza Picha mpya, kisha gusa fremu yake. \"uso ✓\" = uso uko wazi na utasajiliwa; nguo na sehemu alipo zinakumbukwa kwa siku hiyo.",
+      "Ukiomba picha mpya ya kamera, picha ya zamani inaondoka papo hapo hadi mpya ifike.",
+      "Jicho inakuwa makini zaidi na nyuso ndogo au za mbali, ili isichanganye watu wawili (Jicho 0.1.5 kwenye computer ya branch)."
+    ],
+    "en": [
+      "Let the camera take it (Reports > Door > Team faces): the branch camera itself registers a staff member as it sees them. They stand close and look at it, press New picture, then touch their frame. \"face ✓\" = the face is clear and will be registered; clothes and place are remembered for that day.",
+      "When you ask for a new camera picture, the old one leaves the screen at once until the new one comes.",
+      "Jicho is more careful with small or distant faces, so it does not mix up two people (Jicho 0.1.5 on the branch computer)."
+    ]
+  },
+  {
     "v": "1.0.45",
     "date": "2026-12-29",
     "sw": [
