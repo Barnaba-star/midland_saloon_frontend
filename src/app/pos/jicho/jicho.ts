@@ -57,6 +57,8 @@ export class Jicho implements OnInit, OnDestroy {
   snapshots: Record<string, string> = {};
   private shown: Record<string, string | null> = {};
   private pictureTimer: ReturnType<typeof setInterval> | null = null;
+  /** The camera whose new picture was asked: the old one leaves the screen until it comes. */
+  waiting: string | null = null;
   caseImages: Record<string, string> = {};
 
   private readonly api = `${environment.baseApiUrl}/saloon/jicho`;
@@ -152,20 +154,30 @@ export class Jicho implements OnInit, OnDestroy {
   }
 
   askSnapshot(c: Camera): void {
+    if (this.waiting === c.uid) return;
+    this.waiting = c.uid;
+    this.message = '';
     this.http.post(`${this.api}/cameras/${c.uid}/snapshot`, {}).subscribe({
       next: () => {
-        this.message = 'JICHO.SNAPSHOT_ASKED';
         const old = c.snapshot;
         let n = 0;
         if (this.pictureTimer) clearInterval(this.pictureTimer);
         this.pictureTimer = setInterval(() => {
-          const now = this.status?.cameras.find(x => x.uid === c.uid)?.snapshot;
-          if (++n > 30 || (now && now !== old)) { clearInterval(this.pictureTimer!); this.pictureTimer = null; return; }
+          const shown = this.shown[c.uid];
+          const came = !!shown && shown !== old;
+          if (++n > 30 || came) {
+            clearInterval(this.pictureTimer!);
+            this.pictureTimer = null;
+            this.waiting = null;
+            if (!came) this.message = 'JICHO.NO_PICTURE';
+            this.cdr.markForCheck();
+            return;
+          }
           this.load(true);
-        }, 5000);
+        }, 3000);
         this.cdr.markForCheck();
       },
-      error: (e) => this.fail(e),
+      error: (e) => { this.waiting = null; this.fail(e); },
     });
   }
 
@@ -202,8 +214,8 @@ export class Jicho implements OnInit, OnDestroy {
   who(n: number, staffUid: string | null): void {
     const c = this.editing;
     if (!c) return;
-    this.http.post<{ data: Camera }>(`${this.api}/cameras/${c.uid}/who`, { person: n, snapshot: c.snapshot, staffUid }).subscribe({
-      next: (r) => { c.people = r.data.people; this.message = staffUid ? 'JICHO.WHO_SAVED' : 'JICHO.SAVED'; this.cdr.markForCheck(); },
+    this.http.post<{ data: Camera & { face: string | null } }>(`${this.api}/cameras/${c.uid}/who`, { person: n, snapshot: c.snapshot, staffUid }).subscribe({
+      next: (r) => { c.people = r.data.people; this.message = !staffUid ? 'JICHO.SAVED' : r.data.face === 'YES' ? 'JICHO.FACE_YES' : r.data.face === 'OTHER' ? 'JICHO.FACE_OTHER' : 'JICHO.WHO_SAVED'; this.cdr.markForCheck(); },
       error: (e) => { this.fail(e); this.load(true); },
     });
   }
@@ -229,7 +241,7 @@ export class Jicho implements OnInit, OnDestroy {
 
   /** Each click on the picture adds a corner to the chair being drawn (4 corners make a chair). */
   clickPicture(ev: MouseEvent): void {
-    if (!this.activeZone) return;
+    if (!this.activeZone || this.waiting) return;
     const el = ev.currentTarget as HTMLElement;
     const r = el.getBoundingClientRect();
     const x = Math.round(((ev.clientX - r.left) / r.width) * 10000) / 10000;

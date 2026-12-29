@@ -5,7 +5,9 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { environment } from '../../Utils/enviroments/environment';
 import { LangDatePipe } from '../../Utils/pipes/lang-date.pipe';
 
-interface Face { uid: string; at: string; }
+interface Face { uid: string; at: string; camera?: boolean; }
+interface Person { box: number[]; staffUid: string | null; face?: number[] | null; }
+interface Cam { uid: string; name: string; snapshot: string | null; people?: Person[]; }
 interface StaffRow {
   staffUid: string; name: string; category: string | null; agreed: boolean;
   agreedAt: string | null; agreedBy: string | null; faces: Face[]; ready: boolean;
@@ -38,12 +40,107 @@ export class StaffFaces implements OnInit, OnDestroy {
 
   private readonly api = `${environment.baseApiUrl}/saloon/door/faces`;
 
+  /** "Kamera ipige picha" (owner, 2026-12-29): the branch camera takes the face as it sees it. */
+  cams: Cam[] | null = null;
+  cam: Cam | null = null;
+  camPic = '';
+  waiting = false;
+  private camTimer: ReturnType<typeof setInterval> | null = null;
+  private readonly jicho = `${environment.baseApiUrl}/saloon/jicho`;
+
   constructor(private http: HttpClient, private cdr: ChangeDetectorRef) {}
 
   ngOnInit(): void { this.load(); }
 
   ngOnDestroy(): void {
     Object.values(this.pics).forEach(u => URL.revokeObjectURL(u));
+    this.closeCamera();
+  }
+
+  phoneFaces(s: StaffRow): number { return s.faces.filter(f => !f.camera).length; }
+  cameraFaces(s: StaffRow): number { return s.faces.length - this.phoneFaces(s); }
+
+  openCamera(): void {
+    this.message = '';
+    this.http.get<{ data: { cameras: Cam[] } }>(`${this.jicho}/status`).subscribe({
+      next: (r) => {
+        this.cams = r.data.cameras;
+        if (!this.cams.length) this.message = 'FACES.NO_CAMERA';
+        else this.useCamera(this.cams[0].uid);
+        this.cdr.markForCheck();
+      },
+      error: (e) => this.fail(e),
+    });
+  }
+
+  closeCamera(): void {
+    this.stopWaiting();
+    if (this.camPic) URL.revokeObjectURL(this.camPic);
+    this.camPic = '';
+    this.cam = null;
+    this.cams = null;
+  }
+
+  useCamera(uid: string): void {
+    this.stopWaiting();
+    this.cam = this.cams?.find(c => c.uid === uid) ?? null;
+    this.newPicture();
+  }
+
+  private stopWaiting(): void {
+    if (this.camTimer) clearInterval(this.camTimer);
+    this.camTimer = null;
+    this.waiting = false;
+  }
+
+  /** The old picture leaves the screen at once; the new one comes within seconds. */
+  newPicture(): void {
+    const c = this.cam;
+    if (!c || this.waiting) return;
+    if (this.camPic) URL.revokeObjectURL(this.camPic);
+    this.camPic = '';
+    this.message = '';
+    this.waiting = true;
+    this.http.post(`${this.jicho}/cameras/${c.uid}/snapshot`, {}).subscribe({
+      next: () => {
+        if (this.cam !== c) return;
+        let n = 0;
+        this.camTimer = setInterval(() => {
+          if (++n > 30) { this.stopWaiting(); this.message = 'JICHO.NO_PICTURE'; this.cdr.markForCheck(); return; }
+          this.http.get<{ data: { cameras: Cam[] } }>(`${this.jicho}/status`).subscribe({
+            next: (r) => {
+              const now = r.data.cameras.find(x => x.uid === c.uid);
+              if (this.cam !== c || !this.waiting || !now?.snapshot || now.snapshot === c.snapshot) return;
+              this.stopWaiting();
+              c.snapshot = now.snapshot;
+              c.people = now.people;
+              this.http.get(`${this.jicho}/cameras/${c.uid}/snapshot`, { responseType: 'blob' }).subscribe({
+                next: (b) => { if (this.cam === c) this.camPic = URL.createObjectURL(b); this.cdr.markForCheck(); },
+                error: (e) => this.fail(e),
+              });
+            },
+            error: () => {},
+          });
+        }, 3000);
+      },
+      error: (e) => { this.stopWaiting(); this.fail(e); },
+    });
+  }
+
+  /** The boss points at the person being registered. */
+  thisIs(n: number): void {
+    const c = this.cam;
+    if (!c || !this.open) return;
+    this.busy = true;
+    this.http.post<{ data: { face: string } }>(`${this.jicho}/cameras/${c.uid}/who`, { person: n, snapshot: c.snapshot, staffUid: this.open.staffUid }).subscribe({
+      next: (r) => {
+        this.busy = false;
+        const f = r.data.face;
+        this.message = f === 'YES' ? 'JICHO.FACE_YES' : f === 'FULL' ? 'FACES.CAMERA_FULL' : f === 'OTHER' ? 'JICHO.FACE_OTHER' : 'FACES.FACE_NOT_CLEAR';
+        this.load();
+      },
+      error: (e) => this.fail(e),
+    });
   }
 
   load(): void {
@@ -78,6 +175,7 @@ export class StaffFaces implements OnInit, OnDestroy {
   pick(s: StaffRow): void {
     this.open = this.open?.staffUid === s.staffUid ? null : s;
     this.confirm = null;
+    this.closeCamera();
     this.message = '';
     if (this.open) this.fetchPics(this.open);
     this.cdr.markForCheck();

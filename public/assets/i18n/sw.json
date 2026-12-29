@@ -2860,8 +2860,15 @@
     "SAVED": "Picha imehifadhiwa",
     "TIP1": "Uso mmoja tu kwenye picha, karibu na kamera.",
     "TIP2": "Mwanga mzuri - si kivuli, si dirisha nyuma yake.",
-    "TIP3": "Moja ya mbele, moja upande wa kushoto, moja upande wa kulia.",
-    "TIP4": "Bila miwani ya jua wala barakoa. Kama huvaa kofia kazini, piga moja akiwa nayo."
+    "TIP3": "Moja ya mbele, moja ageuke kidogo kushoto, moja kidogo kulia. Macho yote mawili yaonekane.",
+    "TIP4": "Bila miwani ya jua wala barakoa. Kama huvaa kofia kazini, piga moja akiwa nayo.",
+    "BY_CAMERA": "Kamera ipige picha ({{n}} kati ya 3)",
+    "BY_CAMERA_HELP": "Kamera ya branch inamsajili kama inavyomwona, ili imtambue vizuri zaidi.",
+    "CAMERA_STEPS": "1. {{name}} asimame karibu na kamera na aitazame.\n2. Bonyeza Picha mpya, kisha bonyeza fremu yake. \"uso ✓\" = uso uko wazi.\n3. Rudia kwa mikao mingine: amekaa, ameinama, amegeuka, na sehemu anazofanyia kazi.",
+    "NO_CAMERA": "Hakuna kamera ya Jicho bado. Iongeze kwanza: Ripoti > Jicho.",
+    "FACE_NOT_CLEAR": "Sawa. Nguo na mkao wake vimekumbukwa kwa leo. Uso hauonekani vizuri hapa: ili usajiliwe, asogee karibu na atazame kamera.",
+    "CAMERA_FULL": "Picha 3 za kamera zinatosha.",
+    "FACE_OK": "uso ✓"
   },
   "SCREEN_ACCESS": {
     "TITLE": "Muonekano",
@@ -2982,6 +2989,10 @@
     "WHO_HELP": "Chagua mhudumu kwa kila mtu aliye kwenye picha. Leo yote Jicho itamtambua kwa nguo hizo; kesho zinafutwa.",
     "NOT_STAFF": "Si mhudumu",
     "NOT_AGREED": "hajakubali",
-    "WHO_SAVED": "Sawa. Ndani ya kama dakika 1 Jicho itamtambua kwa nguo."
+    "WHO_SAVED": "Sawa. Ndani ya kama dakika 1 Jicho itamtambua kwa nguo.",
+    "WAIT_NEW": "Jicho inapiga picha mpya. Kawaida ni sekunde 15 hadi 30…",
+    "NO_PICTURE": "Picha mpya haijafika. Hakikisha Jicho imewashwa kwenye computer ya branch, kisha jaribu tena.",
+    "FACE_YES": "Sawa. Uso umesajiliwa kwa kamera hii.",
+    "FACE_OTHER": "Uso huu unafanana na mhudumu mwingine, haujasajiliwa. Hakikisha umechagua mtu sahihi."
   }
 }

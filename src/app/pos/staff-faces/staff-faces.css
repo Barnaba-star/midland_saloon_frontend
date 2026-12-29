@@ -61,3 +61,15 @@ h4 { margin: 4px 0 0; font-size: 16px; font-weight: 800; color: var(--sx-navy-90
 }
 .pic.add.disabled { opacity: .5; pointer-events: none; }
 .tips { margin: 0; padding-left: 18px; color: var(--sx-navy-900); font-size: 13px; display: flex; flex-direction: column; gap: 3px; }
+
+/* Kamera ipige picha */
+.cam-box { display: flex; flex-direction: column; gap: 10px; }
+.cam-box > p { margin: 0; font-size: 14px; white-space: pre-line; color: var(--sx-navy-900); }
+.cam-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.cam-wait { padding: 80px 20px; border-radius: 12px; background: #111; color: #ddd; text-align: center; }
+.cam-pic { position: relative; border-radius: 12px; overflow: hidden; background: #111; }
+.cam-pic img { display: block; width: 100%; }
+.who { position: absolute; padding: 0; border: 2px solid #fff; border-radius: 6px; background: transparent; cursor: pointer; }
+.who b { position: absolute; left: -2px; top: -2px; padding: 0 6px; border-radius: 6px; background: #fff; color: #14110d; font-size: 12px; white-space: nowrap; }
+.who.clear { border-color: #27ae60; }
+.who.clear b { background: #27ae60; color: #fff; }

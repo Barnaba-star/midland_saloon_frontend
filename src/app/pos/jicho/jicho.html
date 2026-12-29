@@ -122,7 +122,7 @@
         <div class="cam-top">
           <h3>{{ editing.name }}</h3>
           <span class="grow"></span>
-          <button type="button" class="jc-btn" (click)="askSnapshot(editing)"><mat-icon>photo_camera</mat-icon>{{ 'JICHO.NEW_PICTURE' | translate }}</button>
+          <button type="button" class="jc-btn" (click)="askSnapshot(editing)" [disabled]="waiting === editing.uid"><mat-icon>photo_camera</mat-icon>{{ 'JICHO.NEW_PICTURE' | translate }}</button>
         </div>
         <div class="row">
           <label>{{ 'JICHO.CAM_NAME' | translate }} <input [(ngModel)]="editing.name" /></label>
@@ -144,7 +144,9 @@
         @if (draft.eneo) {
           <p class="muted">{{ 'JICHO.DRAW_HELP' | translate }}</p>
           <div class="pic" (click)="clickPicture($event)" [class.drawing]="!!activeZone">
-            @if (snapshots[editing.uid]) {
+            @if (waiting === editing.uid) {
+              <div class="pic-wait">{{ 'JICHO.WAIT_NEW' | translate }}</div>
+            } @else if (snapshots[editing.uid]) {
               <img [src]="snapshots[editing.uid]" alt="" draggable="false" />
             } @else {
               <div class="pic-wait">{{ 'JICHO.WAIT_PICTURE' | translate }}</div>
@@ -154,7 +156,7 @@
                 <polygon [attr.points]="points(z)" [class.active]="z === activeZone" />
               }
             </svg>
-            @if (!activeZone) {
+            @if (!activeZone && waiting !== editing.uid) {
               @for (p of editing.people ?? []; track $index) {
                 <span class="person" [class.staff]="!!staffName(p.staffUid)" [style.left.%]="p.box[0] * 100" [style.top.%]="p.box[1] * 100"
                   [style.width.%]="(p.box[2] - p.box[0]) * 100" [style.height.%]="(p.box[3] - p.box[1]) * 100"><b>{{ $index + 1 }}{{ staffName(p.staffUid) ? ' ' + staffName(p.staffUid) : '' }}</b></span>
@@ -166,7 +168,7 @@
               }
             }
           </div>
-          @if (editing.people?.length) {
+          @if (editing.people?.length && waiting !== editing.uid) {
             <h4>{{ 'JICHO.WHO' | translate }}</h4>
             <p class="muted small">{{ 'JICHO.WHO_HELP' | translate }}</p>
             @for (p of editing.people; track $index) {

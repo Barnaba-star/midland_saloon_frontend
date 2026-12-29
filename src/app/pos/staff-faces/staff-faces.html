@@ -56,7 +56,7 @@
             }
 
             @if (open!.agreed) {
-              <h4>{{ 'FACES.PICTURES' | translate: { n: open!.faces.length, of: data.maxFaces } }}</h4>
+              <h4>{{ 'FACES.PICTURES' | translate: { n: phoneFaces(open!), of: data.maxFaces } }}</h4>
               @if (open!.faces.length < data.goodFaces) {
                 <p class="warn-line">{{ 'FACES.NEED' | translate: { n: data.goodFaces } }}</p>
               }
@@ -69,13 +69,44 @@
                     }
                   </div>
                 }
-                @if (canManage && open!.faces.length < data.maxFaces) {
+                @if (canManage && phoneFaces(open!) < data.maxFaces) {
                   <label class="pic add" [class.disabled]="busy">
                     <mat-icon>add_a_photo</mat-icon><span>{{ 'FACES.ADD' | translate }}</span>
                     <input type="file" accept="image/jpeg,image/png,image/webp" (change)="upload($event)" [disabled]="busy" hidden />
                   </label>
                 }
               </div>
+              @if (canManage) {
+                @if (!cams?.length) {
+                  <button type="button" class="dc-btn" (click)="openCamera()" [disabled]="busy">
+                    <mat-icon>videocam</mat-icon>{{ 'FACES.BY_CAMERA' | translate: { n: cameraFaces(open!) } }}</button>
+                  <p class="muted">{{ 'FACES.BY_CAMERA_HELP' | translate }}</p>
+                } @else {
+                  <div class="cam-box">
+                    <p>{{ 'FACES.CAMERA_STEPS' | translate: { name: open!.name } }}</p>
+                    <div class="cam-bar">
+                      @if (cams!.length > 1) {
+                        <select (change)="useCamera($any($event.target).value)">
+                          @for (c of cams; track c.uid) { <option [value]="c.uid" [selected]="c.uid === cam?.uid">{{ c.name }}</option> }
+                        </select>
+                      }
+                      <button type="button" class="dc-btn solid" (click)="newPicture()" [disabled]="waiting || busy"><mat-icon>photo_camera</mat-icon>{{ 'JICHO.NEW_PICTURE' | translate }}</button>
+                      <button type="button" class="link-btn" (click)="closeCamera()">{{ 'FACES.CANCEL' | translate }}</button>
+                    </div>
+                    @if (waiting) { <div class="cam-wait">{{ 'JICHO.WAIT_NEW' | translate }}</div> }
+                    @if (camPic) {
+                      <div class="cam-pic">
+                        <img [src]="camPic" alt="" />
+                        @for (p of cam?.people ?? []; track $index) {
+                          <button type="button" class="who" [class.clear]="!!p.face" (click)="thisIs($index)" [disabled]="busy"
+                            [style.left.%]="p.box[0] * 100" [style.top.%]="p.box[1] * 100"
+                            [style.width.%]="(p.box[2] - p.box[0]) * 100" [style.height.%]="(p.box[3] - p.box[1]) * 100"><b>{{ p.face ? ('FACES.FACE_OK' | translate) : '?' }}</b></button>
+                        }
+                      </div>
+                    }
+                  </div>
+                }
+              }
               <ul class="tips">
                 <li>{{ 'FACES.TIP1' | translate }}</li>
                 <li>{{ 'FACES.TIP2' | translate }}</li>

@@ -2860,8 +2860,15 @@
     "SAVED": "Picture saved",
     "TIP1": "One face only in the picture, close to the camera.",
     "TIP2": "Good light - no shadow, no window behind them.",
-    "TIP3": "One from the front, one from the left, one from the right.",
-    "TIP4": "No sunglasses or mask. If they wear a cap at work, take one with it on."
+    "TIP3": "One from the front, one turned slightly left, one slightly right. Both eyes visible.",
+    "TIP4": "No sunglasses or mask. If they wear a cap at work, take one with it on.",
+    "BY_CAMERA": "Let the camera take it ({{n}} of 3)",
+    "BY_CAMERA_HELP": "The branch camera registers them as it sees them, so it recognises them better.",
+    "CAMERA_STEPS": "1. {{name}} stands near the camera and looks at it.\n2. Press New picture, then click their frame. \"face ✓\" = the face is clear.\n3. Repeat in other positions: sitting, bent over, turned, and where they work.",
+    "NO_CAMERA": "No Jicho camera yet. Add one first: Reports > Jicho.",
+    "FACE_NOT_CLEAR": "Done. The clothes and position are remembered for today. The face is not clear here: to register it, they should come closer and look at the camera.",
+    "CAMERA_FULL": "Three camera pictures are enough.",
+    "FACE_OK": "face ✓"
   },
   "SCREEN_ACCESS": {
     "TITLE": "Screen access",
@@ -2982,6 +2989,10 @@
     "WHO_HELP": "Pick the staff member for each person on the picture. Jicho knows them by these clothes for today; they are deleted tomorrow.",
     "NOT_STAFF": "Not staff",
     "NOT_AGREED": "has not agreed",
-    "WHO_SAVED": "Done. Within about a minute Jicho will know them by their clothes."
+    "WHO_SAVED": "Done. Within about a minute Jicho will know them by their clothes.",
+    "WAIT_NEW": "Jicho is taking a new picture. Usually 15 to 30 seconds…",
+    "NO_PICTURE": "The new picture has not come. Make sure Jicho is running on the branch computer, then try again.",
+    "FACE_YES": "Done. The face is registered with this camera.",
+    "FACE_OTHER": "This face looks like another staff member and was not registered. Make sure you picked the right person."
   }
 }
