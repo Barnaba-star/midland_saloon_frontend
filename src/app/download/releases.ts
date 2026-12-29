@@ -3,6 +3,20 @@ export interface Release { v: string; date: string; sw: string[]; en: string[]; 
 
 export const RELEASES: Release[] = [
   {
+    "v": "1.0.45",
+    "date": "2026-12-29",
+    "sw": [
+      "Huyu ni... (Ripoti > Jicho > Weka viti): kila mtu aliyeonekana kwenye picha ya kamera ana fremu. Mguse, kisha chagua mhudumu; kwa siku hiyo Jicho itamtambua kwa nguo zake akiwa sehemu hiyo. Picha za nguo zinafutwa kesho yake. Mhudumu lazima awe amekubali kwanza.",
+      "Wahudumu waliosajiliwa nyuso wanatambuliwa na Jicho wakitazama kamera, ili wasihesabiwe kama wateja. Piga picha za uso kwa karibu: mbele, kushoto kidogo, kulia kidogo.",
+      "Picha mpya ya kamera inafika ndani ya sekunde chache badala ya dakika (Jicho 0.1.4 kwenye computer ya branch)."
+    ],
+    "en": [
+      "This is... (Reports > Jicho > set chairs): everyone seen on the camera picture has a frame. Tap one and pick the staff member; for that day Jicho knows them by their clothes at that spot. The clothes pictures are deleted the next day. The staff member must have agreed first.",
+      "Staff with registered faces are recognised by Jicho when they look towards the camera, so they are not counted as customers. Take the face photos close up: front, slightly left, slightly right.",
+      "A new camera picture arrives within seconds instead of a minute (Jicho 0.1.4 on the branch computer)."
+    ]
+  },
+  {
     "v": "1.0.44",
     "date": "2026-12-24",
     "sw": [
