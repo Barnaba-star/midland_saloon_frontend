@@ -2931,7 +2931,7 @@
     "REFRESH": "Refresh",
     "FAILED": "Failed. Try again.",
     "SAVED": "Saved.",
-    "SNAPSHOT_ASKED": "Jicho will send a new picture within a minute.",
+    "SNAPSHOT_ASKED": "Jicho is sending a new picture, please wait.",
     "VISITS": "Customers today (camera)",
     "WITH_BILL": "With a bill",
     "CASES_TODAY": "Cases today",
@@ -2977,6 +2977,11 @@
     "FACES_HINT": "⚠ = no registered face (Reports > Door > Team faces). Without a face Jicho uses posture only.",
     "ZONE_NEEDS_CORNERS": "Every chair needs 3 or more corners.",
     "CANCEL": "Cancel",
-    "SAVE": "Save"
+    "SAVE": "Save",
+    "WHO": "Who is this?",
+    "WHO_HELP": "Pick the staff member for each person on the picture. Jicho knows them by these clothes for today; they are deleted tomorrow.",
+    "NOT_STAFF": "Not staff",
+    "NOT_AGREED": "has not agreed",
+    "WHO_SAVED": "Done. Within about a minute Jicho will know them by their clothes."
   }
 }

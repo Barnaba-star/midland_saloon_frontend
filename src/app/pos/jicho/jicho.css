@@ -102,3 +102,10 @@ input.num { width: 80px; }
   .live-row { grid-template-columns: 1fr 1fr; }
   .code b { font-size: 34px; }
 }
+
+.person { position: absolute; border: 2px solid #fff; border-radius: 6px; pointer-events: none; box-shadow: 0 0 0 1px rgba(0, 0, 0, .45); }
+.person b { position: absolute; left: -2px; top: -2px; padding: 0 6px; background: #fff; color: #14110d; font-size: 12px; border-radius: 6px; white-space: nowrap; }
+.person.staff { border-color: #27ae60; }
+.person.staff b { background: #27ae60; color: #fff; }
+.who { display: flex; gap: 10px; align-items: center; margin-bottom: 6px; }
+.who b { min-width: 20px; }

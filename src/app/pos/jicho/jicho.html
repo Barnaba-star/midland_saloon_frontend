@@ -154,12 +154,33 @@
                 <polygon [attr.points]="points(z)" [class.active]="z === activeZone" />
               }
             </svg>
+            @if (!activeZone) {
+              @for (p of editing.people ?? []; track $index) {
+                <span class="person" [class.staff]="!!staffName(p.staffUid)" [style.left.%]="p.box[0] * 100" [style.top.%]="p.box[1] * 100"
+                  [style.width.%]="(p.box[2] - p.box[0]) * 100" [style.height.%]="(p.box[3] - p.box[1]) * 100"><b>{{ $index + 1 }}{{ staffName(p.staffUid) ? ' ' + staffName(p.staffUid) : '' }}</b></span>
+              }
+            }
             @for (z of draft.eneo.zones; track z.id) {
               @if (z.poly.length) {
                 <span class="zlabel" [style.left.%]="label(z).x" [style.top.%]="label(z).y">{{ z.name }}</span>
               }
             }
           </div>
+          @if (editing.people?.length) {
+            <h4>{{ 'JICHO.WHO' | translate }}</h4>
+            <p class="muted small">{{ 'JICHO.WHO_HELP' | translate }}</p>
+            @for (p of editing.people; track $index) {
+              <div class="who">
+                <b>{{ $index + 1 }}</b>
+                <select [ngModel]="staffName(p.staffUid) ? p.staffUid : null" (ngModelChange)="who($index, $event)">
+                  <option [ngValue]="null">{{ 'JICHO.NOT_STAFF' | translate }}</option>
+                  @for (s of status.staff; track s.uid) {
+                    <option [ngValue]="s.uid" [disabled]="s.agreed === false">{{ s.name }}{{ s.agreed === false ? ' (' + ('JICHO.NOT_AGREED' | translate) + ')' : '' }}</option>
+                  }
+                </select>
+              </div>
+            }
+          }
           <div class="zones">
             @for (z of draft.eneo.zones; track z.id) {
               <div class="zone" [class.active]="z === activeZone">

@@ -2931,7 +2931,7 @@
     "REFRESH": "Onyesha upya",
     "FAILED": "Imeshindikana. Jaribu tena.",
     "SAVED": "Imehifadhiwa.",
-    "SNAPSHOT_ASKED": "Jicho itatuma picha mpya ndani ya dakika 1.",
+    "SNAPSHOT_ASKED": "Jicho inatuma picha mpya, subiri kidogo.",
     "VISITS": "Wateja leo (kamera)",
     "WITH_BILL": "Wenye bili",
     "CASES_TODAY": "Kesi za leo",
@@ -2977,6 +2977,11 @@
     "FACES_HINT": "⚠ = mhudumu hajasajili sura (Ripoti > Mlango > Nyuso za wahudumu). Bila sura, Jicho inamtambua kwa mkao tu.",
     "ZONE_NEEDS_CORNERS": "Kila kiti kinahitaji pembe 3 au zaidi.",
     "CANCEL": "Acha",
-    "SAVE": "Hifadhi"
+    "SAVE": "Hifadhi",
+    "WHO": "Huyu ni nani?",
+    "WHO_HELP": "Chagua mhudumu kwa kila mtu aliye kwenye picha. Leo yote Jicho itamtambua kwa nguo hizo; kesho zinafutwa.",
+    "NOT_STAFF": "Si mhudumu",
+    "NOT_AGREED": "hajakubali",
+    "WHO_SAVED": "Sawa. Ndani ya kama dakika 1 Jicho itamtambua kwa nguo."
   }
 }

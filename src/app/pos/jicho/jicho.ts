@@ -13,11 +13,12 @@ interface Modules {
   ulinzi?: { hours?: Hours; cooldownMinutes?: number };
 }
 interface Hours { from: string; to: string; }
-interface Camera { uid: string; name: string; channel: number; stream: number; modules: Modules; snapshotAt: string | null; hasSnapshot: boolean; wantSnapshot: boolean; }
+interface Camera { uid: string; name: string; channel: number; stream: number; modules: Modules; snapshotAt: string | null; hasSnapshot: boolean; wantSnapshot: boolean; snapshot: string | null; people?: Person[]; }
+interface Person { box: number[]; staffUid: string | null; how: string | null; }
 interface Device { uid: string; name: string; version: string; lastSeenAt: string | null; online: boolean; cameras: { id: string; ok: boolean | null; error: string; people: number | null }[]; }
 interface Live { cameraUid: string; zoneId: string; zoneName: string; staffName: string | null; minutes: number | null; billOpen: boolean; }
 interface JEvent { uid: string; type: string; cameraName: string; zoneName: string; staffName: string | null; startedAt: string | null; endedAt: string | null; minutes: number | null; billFound: boolean | null; verdict: string | null; hasImage: boolean; createdAt: string; }
-interface Staff { uid: string; name: string; faces: number; }
+interface Staff { uid: string; name: string; faces: number; agreed?: boolean; }
 interface Status {
   devices: Device[]; cameras: Camera[]; live: Live[]; staff: Staff[]; cases: JEvent[];
   today: { visits: number; withBill: number; cases: number };
@@ -54,6 +55,8 @@ export class Jicho implements OnInit, OnDestroy {
   draft: Modules = {};
   activeZone: Zone | null = null;
   snapshots: Record<string, string> = {};
+  private shown: Record<string, string | null> = {};
+  private pictureTimer: ReturnType<typeof setInterval> | null = null;
   caseImages: Record<string, string> = {};
 
   private readonly api = `${environment.baseApiUrl}/saloon/jicho`;
@@ -68,6 +71,7 @@ export class Jicho implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     if (this.codeTimer) clearInterval(this.codeTimer);
     if (this.refreshTimer) clearInterval(this.refreshTimer);
+    if (this.pictureTimer) clearInterval(this.pictureTimer);
     Object.values(this.snapshots).concat(Object.values(this.caseImages)).forEach(u => URL.revokeObjectURL(u));
   }
 
@@ -77,7 +81,10 @@ export class Jicho implements OnInit, OnDestroy {
       next: (r) => {
         this.status = r.data;
         this.loading = false;
-        for (const c of r.data.cameras) if (c.hasSnapshot && !this.snapshots[c.uid]) this.loadSnapshot(c);
+        for (const c of r.data.cameras) {
+          if (c.hasSnapshot && (!this.snapshots[c.uid] || this.shown[c.uid] !== c.snapshot)) this.loadSnapshot(c);
+          if (this.editing?.uid === c.uid) { this.editing.people = c.people; this.editing.snapshot = c.snapshot; }
+        }
         for (const e of r.data.cases) if (e.hasImage && !this.caseImages[e.uid]) this.loadCaseImage(e);
         // A Jicho that just paired ends the code.
         if (this.code && r.data.devices.some(d => d.online)) this.clearCode();
@@ -146,14 +153,30 @@ export class Jicho implements OnInit, OnDestroy {
 
   askSnapshot(c: Camera): void {
     this.http.post(`${this.api}/cameras/${c.uid}/snapshot`, {}).subscribe({
-      next: () => { this.message = 'JICHO.SNAPSHOT_ASKED'; delete this.snapshots[c.uid]; this.load(true); this.cdr.markForCheck(); },
+      next: () => {
+        this.message = 'JICHO.SNAPSHOT_ASKED';
+        const old = c.snapshot;
+        let n = 0;
+        if (this.pictureTimer) clearInterval(this.pictureTimer);
+        this.pictureTimer = setInterval(() => {
+          const now = this.status?.cameras.find(x => x.uid === c.uid)?.snapshot;
+          if (++n > 30 || (now && now !== old)) { clearInterval(this.pictureTimer!); this.pictureTimer = null; return; }
+          this.load(true);
+        }, 5000);
+        this.cdr.markForCheck();
+      },
       error: (e) => this.fail(e),
     });
   }
 
   private loadSnapshot(c: Camera): void {
     this.http.get(`${this.api}/cameras/${c.uid}/snapshot`, { responseType: 'blob' }).subscribe({
-      next: (b) => { this.snapshots[c.uid] = URL.createObjectURL(b); this.cdr.markForCheck(); },
+      next: (b) => {
+        if (this.snapshots[c.uid]) URL.revokeObjectURL(this.snapshots[c.uid]);
+        this.snapshots[c.uid] = URL.createObjectURL(b);
+        this.shown[c.uid] = c.snapshot;
+        this.cdr.markForCheck();
+      },
       error: () => {},
     });
   }
@@ -173,6 +196,16 @@ export class Jicho implements OnInit, OnDestroy {
     this.activeZone = null;
     if (!c.hasSnapshot) this.askSnapshot(c);
     this.cdr.markForCheck();
+  }
+
+  /** "Huyu ni ...": person n on this picture is that staff today (null = si mhudumu). */
+  who(n: number, staffUid: string | null): void {
+    const c = this.editing;
+    if (!c) return;
+    this.http.post<{ data: Camera }>(`${this.api}/cameras/${c.uid}/who`, { person: n, snapshot: c.snapshot, staffUid }).subscribe({
+      next: (r) => { c.people = r.data.people; this.message = staffUid ? 'JICHO.WHO_SAVED' : 'JICHO.SAVED'; this.cdr.markForCheck(); },
+      error: (e) => { this.fail(e); this.load(true); },
+    });
   }
 
   toggle(name: 'eneo' | 'watu' | 'ulinzi', on: boolean): void {
