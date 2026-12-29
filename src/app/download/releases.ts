@@ -3,6 +3,16 @@ export interface Release { v: string; date: string; sw: string[]; en: string[]; 
 
 export const RELEASES: Release[] = [
   {
+    "v": "1.0.47",
+    "date": "2026-12-29",
+    "sw": [
+      "Picha ya kamera na fremu za watu sasa zinalingana daima. Kabla, baada ya kufungua kamera tena, picha ya zamani iliweza kubaki chini ya fremu mpya."
+    ],
+    "en": [
+      "The camera picture and the frames on it now always match. Before, after opening the camera again, an old picture could stay under the new frames."
+    ]
+  },
+  {
     "v": "1.0.46",
     "date": "2026-12-29",
     "sw": [
