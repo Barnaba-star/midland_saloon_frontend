@@ -3,6 +3,20 @@ export interface Release { v: string; date: string; sw: string[]; en: string[]; 
 
 export const RELEASES: Release[] = [
   {
+    "v": "1.0.48",
+    "date": "2026-12-30",
+    "sw": [
+      "Video fupi yenye sauti (Ripoti > Jicho): bonyeza alama ya video kwenye kamera, upate sekunde 10 kabla ya kubonyeza na sekunde 10 baada. Kukiwa na kesi (mteja bila bili au mtu usiku) video inakuja yenyewe.",
+      "Video imezimwa hadi CEO au Meneja aiwashe kwenye mipangilio ya kamera; sauti inaweza kuzimwa peke yake. Weka tangazo kwamba eneo lina kamera na linarekodi sauti.",
+      "Video zinaonekana kwa CEO na Meneja tu, na zinajifuta baada ya siku 7. Inahitaji Jicho 0.1.7 kwenye computer ya branch."
+    ],
+    "en": [
+      "Short videos with sound (Reports > Jicho): press the video icon on a camera and get the 10 seconds before you pressed and the 10 after. For a case (a customer with no bill, or somebody at night) the video comes by itself.",
+      "Video is off until the CEO or a manager switches it on in the camera's settings; the sound can be switched off on its own. Put up a notice that the place has a camera and records sound.",
+      "Only the CEO and managers see the videos, and they are deleted after 7 days. It needs Jicho 0.1.7 on the branch computer."
+    ]
+  },
+  {
     "v": "1.0.47",
     "date": "2026-12-29",
     "sw": [

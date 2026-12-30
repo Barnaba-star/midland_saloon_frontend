@@ -13,6 +13,18 @@
   @if (message) { <p class="note">{{ message | translate }}</p> }
   @if (failed) { <p class="note bad">{{ 'JICHO.FAILED' | translate }}</p> }
 
+  @if (playing; as v) {
+    <div class="jc-card">
+      <div class="cam-top">
+        <h3>{{ v.cameraName }} · {{ v.takenAt | langDate: 'dd MMM HH:mm' }}</h3>
+        <span class="grow"></span>
+        <button type="button" class="jc-btn" (click)="closeVideo()"><mat-icon>close</mat-icon>{{ 'JICHO.CLOSE' | translate }}</button>
+      </div>
+      @if (videoLoading) { <p class="muted">{{ 'JICHO.VIDEO_LOADING' | translate }}</p> }
+      @if (videoUrl) { <video class="clip" [src]="videoUrl" controls autoplay playsinline></video> }
+    </div>
+  }
+
   @if (status) {
     <!-- Today -->
     <div class="jc-stats">
@@ -52,6 +64,9 @@
               @if (e.staffName) { <span>{{ e.staffName }}</span> }
               <span class="muted">{{ e.createdAt | langDate: 'dd MMM HH:mm' }}
                 @if (e.minutes) { · {{ 'JICHO.MINUTES' | translate: { n: e.minutes } }} }</span>
+              @if (clipOf(e); as v) {
+                <button type="button" class="link-btn" (click)="play(v)"><mat-icon>play_circle</mat-icon>{{ 'JICHO.WATCH' | translate }}</button>
+              }
               <div class="verdict">
                 <button type="button" [class.on]="e.verdict === 'KWELI'" (click)="verdict(e, 'KWELI')">{{ 'JICHO.TRUE' | translate }}</button>
                 <button type="button" [class.on]="e.verdict === 'SI_KWELI'" (click)="verdict(e, 'SI_KWELI')">{{ 'JICHO.FALSE' | translate }}</button>
@@ -61,6 +76,24 @@
         }
       </div>
     </div>
+
+    <!-- Short videos -->
+    @if (status.canVideo && status.videos?.length) {
+      <div class="jc-card">
+        <h3>{{ 'JICHO.VIDEOS' | translate }}</h3>
+        <p class="muted small">{{ 'JICHO.VIDEOS_HELP' | translate }}</p>
+        @for (v of status.videos; track v.uid) {
+          <div class="dev">
+            <button type="button" class="link-btn" (click)="play(v)"><mat-icon>play_circle</mat-icon>{{ 'JICHO.WATCH' | translate }}</button>
+            <div class="dev-body">
+              <b>{{ v.cameraName }}{{ v.eventUid ? ' · ' + ('JICHO.VIDEO_CASE' | translate) : '' }}</b>
+              <span class="muted">{{ v.takenAt | langDate: 'dd MMM HH:mm' }} · {{ 'JICHO.SECONDS' | translate: { n: v.seconds ?? 0 } }} · {{ (v.sound ? 'JICHO.WITH_SOUND' : 'JICHO.NO_SOUND') | translate }}</span>
+            </div>
+            <button type="button" class="link-btn danger" (click)="removeVideo(v)">{{ 'JICHO.REMOVE' | translate }}</button>
+          </div>
+        }
+      </div>
+    }
 
     <!-- Computers + pairing -->
     <div class="jc-card">
@@ -102,6 +135,11 @@
               </span>
             }
             <span class="grow"></span>
+            @if (status.canVideo && c.modules.video) {
+              <button type="button" class="link-btn" (click)="askVideo(c)" [disabled]="!!filming">
+                <mat-icon>videocam</mat-icon>{{ (filming === c.uid ? 'JICHO.VIDEO_WAIT' : 'JICHO.TAKE_VIDEO') | translate }}
+              </button>
+            }
             <button type="button" class="link-btn" (click)="edit(c)">{{ 'JICHO.SETUP' | translate }}</button>
             <button type="button" class="link-btn danger" (click)="removeCamera(c)">{{ 'JICHO.REMOVE' | translate }}</button>
           </div>
@@ -133,7 +171,15 @@
           <label><input type="checkbox" [checked]="!!draft.eneo" (change)="toggle('eneo', $any($event.target).checked)" /> {{ 'JICHO.MOD_ENEO' | translate }}</label>
           <label><input type="checkbox" [checked]="!!draft.watu" (change)="toggle('watu', $any($event.target).checked)" /> {{ 'JICHO.MOD_WATU' | translate }}</label>
           <label><input type="checkbox" [checked]="!!draft.ulinzi" (change)="toggle('ulinzi', $any($event.target).checked)" /> {{ 'JICHO.MOD_ULINZI' | translate }}</label>
+          <label><input type="checkbox" [checked]="!!draft.video" (change)="toggle('video', $any($event.target).checked)" /> {{ 'JICHO.MOD_VIDEO' | translate }}</label>
         </div>
+        @if (draft.video; as v) {
+          <div class="mods">
+            <label><input type="checkbox" [(ngModel)]="v.sound" /> {{ 'JICHO.VIDEO_SOUND' | translate }}</label>
+            <label><input type="checkbox" [(ngModel)]="v.cases" /> {{ 'JICHO.VIDEO_CASES' | translate }}</label>
+          </div>
+          <p class="note bad">{{ (v.sound ? 'JICHO.VIDEO_NOTICE' : 'JICHO.VIDEO_NOTICE_SILENT') | translate }}</p>
+        }
         @if (draft.ulinzi?.hours; as h) {
           <div class="row">
             <label>{{ 'JICHO.NIGHT_FROM' | translate }} <input type="time" [(ngModel)]="h.from" /></label>

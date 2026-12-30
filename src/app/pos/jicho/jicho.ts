@@ -11,16 +11,19 @@ interface Modules {
   eneo?: { zones: Zone[]; startAfter?: number; endAfter?: number; minMinutes?: number; needSeated?: boolean; hours?: Hours };
   watu?: { everyMinutes?: number };
   ulinzi?: { hours?: Hours; cooldownMinutes?: number };
+  video?: { sound: boolean; cases: boolean };
 }
 interface Hours { from: string; to: string; }
-interface Camera { uid: string; name: string; channel: number; stream: number; modules: Modules; snapshotAt: string | null; hasSnapshot: boolean; wantSnapshot: boolean; snapshot: string | null; people?: Person[]; }
+interface Camera { uid: string; name: string; channel: number; stream: number; modules: Modules; snapshotAt: string | null; hasSnapshot: boolean; wantSnapshot: boolean; snapshot: string | null; people?: Person[]; videoAsked?: boolean; }
 interface Person { box: number[]; staffUid: string | null; how: string | null; }
 interface Device { uid: string; name: string; version: string; lastSeenAt: string | null; online: boolean; cameras: { id: string; ok: boolean | null; error: string; people: number | null }[]; }
 interface Live { cameraUid: string; zoneId: string; zoneName: string; staffName: string | null; minutes: number | null; billOpen: boolean; }
 interface JEvent { uid: string; type: string; cameraName: string; zoneName: string; staffName: string | null; startedAt: string | null; endedAt: string | null; minutes: number | null; billFound: boolean | null; verdict: string | null; hasImage: boolean; createdAt: string; }
+interface Clip { uid: string; cameraUid: string; cameraName: string; eventUid: string | null; takenAt: string | null; seconds: number | null; sound: boolean; askedBy: string | null; }
 interface Staff { uid: string; name: string; faces: number; agreed?: boolean; }
 interface Status {
   devices: Device[]; cameras: Camera[]; live: Live[]; staff: Staff[]; cases: JEvent[];
+  canVideo?: boolean; videos?: Clip[];
   today: { visits: number; withBill: number; cases: number };
 }
 
@@ -61,6 +64,14 @@ export class Jicho implements OnInit, OnDestroy {
   waiting: string | null = null;
   caseImages: Record<string, string> = {};
 
+  /** The video being watched (one at a time). */
+  playing: Clip | null = null;
+  videoUrl: string | null = null;
+  videoLoading = false;
+  /** The camera whose video was asked and has not come yet. */
+  filming: string | null = null;
+  private videoTimer: ReturnType<typeof setInterval> | null = null;
+
   private readonly api = `${environment.baseApiUrl}/saloon/jicho`;
 
   constructor(private http: HttpClient, private cdr: ChangeDetectorRef) {}
@@ -74,6 +85,8 @@ export class Jicho implements OnInit, OnDestroy {
     if (this.codeTimer) clearInterval(this.codeTimer);
     if (this.refreshTimer) clearInterval(this.refreshTimer);
     if (this.pictureTimer) clearInterval(this.pictureTimer);
+    if (this.videoTimer) clearInterval(this.videoTimer);
+    this.closeVideo();
     Object.values(this.snapshots).concat(Object.values(this.caseImages)).forEach(u => URL.revokeObjectURL(u));
   }
 
@@ -181,6 +194,69 @@ export class Jicho implements OnInit, OnDestroy {
     });
   }
 
+  // ------------------------------------------------------------- short videos
+  /** "Chukua video": 10 seconds before now and 10 after; Jicho sends it within about a minute. */
+  askVideo(c: Camera): void {
+    if (this.filming) return;
+    this.filming = c.uid;
+    this.message = '';
+    const had = new Set((this.status?.videos ?? []).map(v => v.uid));
+    this.http.post(`${this.api}/cameras/${c.uid}/video`, {}).subscribe({
+      next: () => {
+        let n = 0;
+        if (this.videoTimer) clearInterval(this.videoTimer);
+        this.videoTimer = setInterval(() => {
+          const got = this.status?.videos?.find(v => v.cameraUid === c.uid && !v.eventUid && !had.has(v.uid));
+          if (got || ++n > 30) {
+            clearInterval(this.videoTimer!);
+            this.videoTimer = null;
+            this.filming = null;
+            if (got) this.play(got); else this.message = 'JICHO.NO_VIDEO';
+            this.cdr.markForCheck();
+            return;
+          }
+          this.load(true);
+        }, 5000);
+        this.cdr.markForCheck();
+      },
+      error: (e) => { this.filming = null; this.fail(e); },
+    });
+  }
+
+  clipOf(e: JEvent): Clip | undefined {
+    return this.status?.videos?.find(v => v.eventUid === e.uid);
+  }
+
+  play(v: Clip): void {
+    this.closeVideo();
+    this.playing = v;
+    this.videoLoading = true;
+    this.http.get(`${this.api}/videos/${v.uid}`, { responseType: 'blob' }).subscribe({
+      next: (b) => {
+        if (this.playing !== v) return;
+        this.videoUrl = URL.createObjectURL(b);
+        this.videoLoading = false;
+        this.cdr.markForCheck();
+      },
+      error: () => { if (this.playing === v) this.closeVideo(); this.message = 'JICHO.FAILED'; this.cdr.markForCheck(); },
+    });
+    this.cdr.markForCheck();
+  }
+
+  closeVideo(): void {
+    if (this.videoUrl) URL.revokeObjectURL(this.videoUrl);
+    this.videoUrl = null;
+    this.playing = null;
+    this.videoLoading = false;
+  }
+
+  removeVideo(v: Clip): void {
+    this.http.post(`${this.api}/videos/${v.uid}/remove`, {}).subscribe({
+      next: () => { if (this.playing?.uid === v.uid) this.closeVideo(); this.load(true); },
+      error: (e) => this.fail(e),
+    });
+  }
+
   private loadSnapshot(c: Camera): void {
     this.http.get(`${this.api}/cameras/${c.uid}/snapshot`, { responseType: 'blob' }).subscribe({
       next: (b) => {
@@ -220,9 +296,10 @@ export class Jicho implements OnInit, OnDestroy {
     });
   }
 
-  toggle(name: 'eneo' | 'watu' | 'ulinzi', on: boolean): void {
+  toggle(name: 'eneo' | 'watu' | 'ulinzi' | 'video', on: boolean): void {
     if (!on) { delete this.draft[name]; return; }
     if (name === 'eneo') this.draft.eneo = { zones: [], needSeated: true, minMinutes: 3, hours: { from: '07:00', to: '23:00' } };
+    if (name === 'video') this.draft.video = { sound: true, cases: true };
     if (name === 'watu') this.draft.watu = { everyMinutes: 5 };
     if (name === 'ulinzi') this.draft.ulinzi = { hours: { from: '23:00', to: '06:30' }, cooldownMinutes: 10 };
   }
