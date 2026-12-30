@@ -31,6 +31,7 @@
       <div class="stat"><span>{{ 'JICHO.VISITS' | translate }}</span><b>{{ status.today.visits }}</b></div>
       <div class="stat"><span>{{ 'JICHO.WITH_BILL' | translate }}</span><b>{{ status.today.withBill }}</b></div>
       <div class="stat" [class.bad]="status.today.cases > 0"><span>{{ 'JICHO.CASES_TODAY' | translate }}</span><b>{{ status.today.cases }}</b></div>
+      @if (status.follows) { <div class="stat"><span>{{ 'JICHO.GUESTS' | translate }}</span><b>{{ status.today.guests ?? 0 }}</b></div> }
       <div class="stat"><span>{{ 'JICHO.IN_CHAIRS' | translate }}</span><b>{{ status.live.length }}</b></div>
     </div>
 
@@ -45,6 +46,25 @@
               <span>{{ l.staffName || '—' }}</span>
               <span>{{ 'JICHO.MINUTES' | translate: { n: l.minutes ?? 0 } }}</span>
               <span class="pill" [class.ok]="l.billOpen">{{ (l.billOpen ? 'JICHO.BILL_YES' : 'JICHO.BILL_NO') | translate }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    }
+
+    <!-- Visits: each customer from arriving to leaving, against the sales -->
+    @if (status.follows) {
+      <div class="jc-card">
+        <h3>{{ 'JICHO.VISITS_TODAY' | translate }}</h3>
+        <p class="muted small">{{ 'JICHO.VISITS_HELP' | translate }}</p>
+        @if (!status.visits?.length) { <p class="muted">{{ 'JICHO.NO_VISITS' | translate }}</p> }
+        <div class="live">
+          @for (v of status.visits; track v.uid) {
+            <div class="live-row" [class.bad]="v.outcome === 'KESI'">
+              <b>{{ v.startedAt | langDate: 'HH:mm' }} – {{ v.endedAt | langDate: 'HH:mm' }}</b>
+              <span>{{ v.zoneName || '—' }}{{ v.staffName ? ' · ' + v.staffName : '' }}</span>
+              <span>{{ 'JICHO.MINUTES' | translate: { n: v.minutes ?? 0 } }}</span>
+              <span class="pill" [class.ok]="v.outcome === 'LIPWA'" [class.idle]="v.outcome === 'MGENI' || v.outcome === 'SUBIRI'">{{ 'JICHO.OUT_' + v.outcome | translate }}</span>
             </div>
           }
         </div>
@@ -170,6 +190,7 @@
         <div class="mods">
           <label><input type="checkbox" [checked]="!!draft.eneo" (change)="toggle('eneo', $any($event.target).checked)" /> {{ 'JICHO.MOD_ENEO' | translate }}</label>
           <label><input type="checkbox" [checked]="!!draft.watu" (change)="toggle('watu', $any($event.target).checked)" /> {{ 'JICHO.MOD_WATU' | translate }}</label>
+          <label><input type="checkbox" [checked]="!!draft.ziara" (change)="toggle('ziara', $any($event.target).checked)" /> {{ 'JICHO.MOD_ZIARA' | translate }}</label>
           <label><input type="checkbox" [checked]="!!draft.ulinzi" (change)="toggle('ulinzi', $any($event.target).checked)" /> {{ 'JICHO.MOD_ULINZI' | translate }}</label>
           <label><input type="checkbox" [checked]="!!draft.video" (change)="toggle('video', $any($event.target).checked)" /> {{ 'JICHO.MOD_VIDEO' | translate }}</label>
         </div>
@@ -180,6 +201,7 @@
           </div>
           <p class="note bad">{{ (v.sound ? 'JICHO.VIDEO_NOTICE' : 'JICHO.VIDEO_NOTICE_SILENT') | translate }}</p>
         }
+        @if (draft.ziara) { <p class="muted">{{ 'JICHO.ZIARA_HELP' | translate }}</p> }
         @if (draft.ulinzi?.hours; as h) {
           <div class="row">
             <label>{{ 'JICHO.NIGHT_FROM' | translate }} <input type="time" [(ngModel)]="h.from" /></label>
@@ -236,7 +258,12 @@
                   <mat-icon>edit</mat-icon>{{ 'JICHO.DRAW' | translate }}
                 </button>
                 <input [(ngModel)]="z.name" />
-                <select [(ngModel)]="z.staffUid">
+                <select [ngModel]="z.kind || 'kiti'" (ngModelChange)="z.kind = $event">
+                  <option value="kiti">{{ 'JICHO.KIND_CHAIR' | translate }}</option>
+                  <option value="kaunta">{{ 'JICHO.KIND_COUNTER' | translate }}</option>
+                  <option value="mlango">{{ 'JICHO.KIND_DOOR' | translate }}</option>
+                </select>
+                <select [(ngModel)]="z.staffUid" [hidden]="z.kind === 'mlango'">
                   <option [ngValue]="null">{{ 'JICHO.NO_STAFF' | translate }}</option>
                   @for (s of status.staff; track s.uid) {
                     <option [ngValue]="s.uid">{{ s.name }}{{ s.faces ? '' : ' ⚠' }}</option>

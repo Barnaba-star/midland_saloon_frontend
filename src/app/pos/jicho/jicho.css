@@ -110,3 +110,4 @@ input.num { width: 80px; }
 .who { display: flex; gap: 10px; align-items: center; margin-bottom: 6px; }
 .who b { min-width: 20px; }
 .clip { width: 100%; max-height: 70vh; border-radius: 12px; background: #111; }
+.pill.idle { background: color-mix(in srgb, var(--sx-navy-900) 8%, transparent); color: var(--sx-muted); }

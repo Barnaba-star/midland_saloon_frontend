@@ -12,19 +12,21 @@ interface Modules {
   watu?: { everyMinutes?: number };
   ulinzi?: { hours?: Hours; cooldownMinutes?: number };
   video?: { sound: boolean; cases: boolean };
+  ziara?: Record<string, never>;
 }
 interface Hours { from: string; to: string; }
 interface Camera { uid: string; name: string; channel: number; stream: number; modules: Modules; snapshotAt: string | null; hasSnapshot: boolean; wantSnapshot: boolean; snapshot: string | null; people?: Person[]; videoAsked?: boolean; }
 interface Person { box: number[]; staffUid: string | null; how: string | null; }
 interface Device { uid: string; name: string; version: string; lastSeenAt: string | null; online: boolean; cameras: { id: string; ok: boolean | null; error: string; people: number | null }[]; }
 interface Live { cameraUid: string; zoneId: string; zoneName: string; staffName: string | null; minutes: number | null; billOpen: boolean; }
-interface JEvent { uid: string; type: string; cameraName: string; zoneName: string; staffName: string | null; startedAt: string | null; endedAt: string | null; minutes: number | null; billFound: boolean | null; verdict: string | null; hasImage: boolean; createdAt: string; }
+interface JEvent { uid: string; type: string; cameraName: string; zoneName: string; staffName: string | null; startedAt: string | null; endedAt: string | null; minutes: number | null; billFound: boolean | null; verdict: string | null; hasImage: boolean; createdAt: string; outcome?: string | null; }
 interface Clip { uid: string; cameraUid: string; cameraName: string; eventUid: string | null; takenAt: string | null; seconds: number | null; sound: boolean; askedBy: string | null; }
 interface Staff { uid: string; name: string; faces: number; agreed?: boolean; }
 interface Status {
   devices: Device[]; cameras: Camera[]; live: Live[]; staff: Staff[]; cases: JEvent[];
   canVideo?: boolean; videos?: Clip[];
-  today: { visits: number; withBill: number; cases: number };
+  follows?: boolean; visits?: JEvent[];
+  today: { visits: number; withBill: number; cases: number; guests?: number };
 }
 
 /**
@@ -296,10 +298,11 @@ export class Jicho implements OnInit, OnDestroy {
     });
   }
 
-  toggle(name: 'eneo' | 'watu' | 'ulinzi' | 'video', on: boolean): void {
+  toggle(name: 'eneo' | 'watu' | 'ulinzi' | 'video' | 'ziara', on: boolean): void {
     if (!on) { delete this.draft[name]; return; }
     if (name === 'eneo') this.draft.eneo = { zones: [], needSeated: true, minMinutes: 3, hours: { from: '07:00', to: '23:00' } };
     if (name === 'video') this.draft.video = { sound: true, cases: true };
+    if (name === 'ziara') this.draft.ziara = {};
     if (name === 'watu') this.draft.watu = { everyMinutes: 5 };
     if (name === 'ulinzi') this.draft.ulinzi = { hours: { from: '23:00', to: '06:30' }, cooldownMinutes: 10 };
   }
