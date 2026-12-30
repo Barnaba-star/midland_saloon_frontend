@@ -71,6 +71,29 @@
       </div>
     }
 
+    <!-- Somebody the camera does not know -->
+    @if (status.asks?.length) {
+      <div class="jc-card">
+        <h3>{{ 'JICHO.ASKS' | translate }}</h3>
+        <div class="cases">
+          @for (a of status.asks; track a.uid) {
+            <div class="case ask">
+              @if (caseImages[a.uid]) { <img [src]="caseImages[a.uid]" alt="" /> }
+              <div class="case-body">
+                <b>{{ 'JICHO.ASK_WHO' | translate }}</b>
+                <span class="muted">{{ a.cameraName }} · {{ a.startedAt | langDate: 'HH:mm' }} · {{ 'JICHO.MINUTES' | translate: { n: a.minutes } }}</span>
+                <select #who (change)="who.value && answerAsk(a, who.value); who.value = ''">
+                  <option value="">{{ 'JICHO.ASK_STAFF' | translate }}</option>
+                  @for (s of status.staff; track s.uid) { <option [value]="s.uid" [disabled]="s.agreed === false">{{ s.name }}</option> }
+                </select>
+                <div class="verdict"><button type="button" (click)="answerAsk(a, '')">{{ 'JICHO.ASK_NOT' | translate }}</button></div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+
     <!-- Cases -->
     <div class="jc-card">
       <h3>{{ 'JICHO.CASES' | translate }}</h3>
@@ -191,6 +214,7 @@
           <label><input type="checkbox" [checked]="!!draft.eneo" (change)="toggle('eneo', $any($event.target).checked)" /> {{ 'JICHO.MOD_ENEO' | translate }}</label>
           <label><input type="checkbox" [checked]="!!draft.watu" (change)="toggle('watu', $any($event.target).checked)" /> {{ 'JICHO.MOD_WATU' | translate }}</label>
           <label><input type="checkbox" [checked]="!!draft.ziara" (change)="toggle('ziara', $any($event.target).checked)" /> {{ 'JICHO.MOD_ZIARA' | translate }}</label>
+          <label><input type="checkbox" [checked]="!!draft.mtu" (change)="toggle('mtu', $any($event.target).checked)" /> {{ 'JICHO.MOD_MTU' | translate }}</label>
           <label><input type="checkbox" [checked]="!!draft.ulinzi" (change)="toggle('ulinzi', $any($event.target).checked)" /> {{ 'JICHO.MOD_ULINZI' | translate }}</label>
           <label><input type="checkbox" [checked]="!!draft.video" (change)="toggle('video', $any($event.target).checked)" /> {{ 'JICHO.MOD_VIDEO' | translate }}</label>
         </div>

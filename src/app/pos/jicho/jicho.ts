@@ -13,6 +13,7 @@ interface Modules {
   ulinzi?: { hours?: Hours; cooldownMinutes?: number };
   video?: { sound: boolean; cases: boolean };
   ziara?: Record<string, never>;
+  mtu?: { minutes: number };
 }
 interface Hours { from: string; to: string; }
 interface Camera { uid: string; name: string; channel: number; stream: number; modules: Modules; snapshotAt: string | null; hasSnapshot: boolean; wantSnapshot: boolean; snapshot: string | null; people?: Person[]; videoAsked?: boolean; }
@@ -22,9 +23,10 @@ interface Live { cameraUid: string; zoneId: string; zoneName: string; staffName:
 interface JEvent { uid: string; type: string; cameraName: string; zoneName: string; staffName: string | null; startedAt: string | null; endedAt: string | null; minutes: number | null; billFound: boolean | null; verdict: string | null; hasImage: boolean; createdAt: string; outcome?: string | null; }
 interface Clip { uid: string; cameraUid: string; cameraName: string; eventUid: string | null; takenAt: string | null; seconds: number | null; sound: boolean; askedBy: string | null; }
 interface Staff { uid: string; name: string; faces: number; agreed?: boolean; }
+interface Ask { uid: string; cameraName: string | null; startedAt: string | null; minutes: number | null; }
 interface Status {
   devices: Device[]; cameras: Camera[]; live: Live[]; staff: Staff[]; cases: JEvent[];
-  canVideo?: boolean; videos?: Clip[];
+  canVideo?: boolean; videos?: Clip[]; asks?: Ask[];
   follows?: boolean; visits?: JEvent[];
   today: { visits: number; withBill: number; cases: number; guests?: number };
 }
@@ -103,6 +105,7 @@ export class Jicho implements OnInit, OnDestroy {
           if (this.editing?.uid === c.uid) { this.editing.people = c.people; this.editing.snapshot = c.snapshot; }
         }
         for (const e of r.data.cases) if (e.hasImage && !this.caseImages[e.uid]) this.loadCaseImage(e);
+        for (const a of r.data.asks ?? []) if (!this.caseImages[a.uid]) this.loadAskImage(a);
         // A Jicho that just paired ends the code.
         if (this.code && r.data.devices.some(d => d.online)) this.clearCode();
         this.cdr.markForCheck();
@@ -298,11 +301,12 @@ export class Jicho implements OnInit, OnDestroy {
     });
   }
 
-  toggle(name: 'eneo' | 'watu' | 'ulinzi' | 'video' | 'ziara', on: boolean): void {
+  toggle(name: 'eneo' | 'watu' | 'ulinzi' | 'video' | 'ziara' | 'mtu', on: boolean): void {
     if (!on) { delete this.draft[name]; return; }
     if (name === 'eneo') this.draft.eneo = { zones: [], needSeated: true, minMinutes: 3, hours: { from: '07:00', to: '23:00' } };
     if (name === 'video') this.draft.video = { sound: true, cases: true };
     if (name === 'ziara') this.draft.ziara = {};
+    if (name === 'mtu') this.draft.mtu = { minutes: 30 };
     if (name === 'watu') this.draft.watu = { everyMinutes: 5 };
     if (name === 'ulinzi') this.draft.ulinzi = { hours: { from: '23:00', to: '06:30' }, cooldownMinutes: 10 };
   }
@@ -356,6 +360,26 @@ export class Jicho implements OnInit, OnDestroy {
     this.http.post<{ data: JEvent }>(`${this.api}/events/${e.uid}/verdict`, { verdict: v }).subscribe({
       next: (r) => { e.verdict = r.data.verdict; this.cdr.markForCheck(); },
       error: (er) => this.fail(er),
+    });
+  }
+
+  // ------------------------------------------------------------- "Huyu ni nani?"
+  private loadAskImage(a: Ask): void {
+    this.http.get(`${this.api}/asks/${a.uid}/image`, { responseType: 'blob' }).subscribe({
+      next: (b) => { this.caseImages[a.uid] = URL.createObjectURL(b); this.cdr.markForCheck(); },
+      error: () => { /* answered meanwhile */ },
+    });
+  }
+
+  /** staffUid empty = not a staff. */
+  answerAsk(a: Ask, staffUid: string): void {
+    this.http.post<{ data: { asks: Ask[] } }>(`${this.api}/asks/${a.uid}`, { staffUid }).subscribe({
+      next: (r) => {
+        if (this.status) this.status.asks = r.data.asks;
+        if (this.caseImages[a.uid]) { URL.revokeObjectURL(this.caseImages[a.uid]); delete this.caseImages[a.uid]; }
+        this.cdr.markForCheck();
+      },
+      error: (e) => { this.fail(e); this.load(true); },
     });
   }
 
