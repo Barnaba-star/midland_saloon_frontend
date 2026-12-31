@@ -113,3 +113,14 @@ input.num { width: 80px; }
 .who b { min-width: 20px; }
 .clip { width: 100%; max-height: 70vh; border-radius: 12px; background: #111; }
 .pill.idle { background: color-mix(in srgb, var(--sx-navy-900) 8%, transparent); color: var(--sx-muted); }
+
+/* Huduma ticks: Jicho's menu, one row each */
+.huduma { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+.huduma .hud { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; align-items: start; padding: 8px 10px; border: 1px solid var(--line, #d9dde6); border-radius: 8px; cursor: pointer; }
+.huduma .hud.on { border-color: var(--gold, #c9a227); background: rgba(201,162,39,.08); }
+.huduma .hud input { grid-row: 1 / span 2; margin-top: 2px; }
+.huduma .hud .jina { font-weight: 600; }
+.huduma .hud .maelezo { grid-column: 2; font-size: .82rem; opacity: .75; }
+.huduma .hud .needs { grid-column: 2; font-size: .75rem; color: var(--gold, #c9a227); margin-top: 2px; }
+.cfg { display: block; margin: 6px 0; }
+.cfg input { width: 100%; }
