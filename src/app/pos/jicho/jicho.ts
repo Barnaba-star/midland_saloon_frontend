@@ -8,7 +8,11 @@ import { LangDatePipe } from '../../Utils/pipes/lang-date.pipe';
 
 interface Zone { id: string; name: string; kind?: string; staffUid: string | null; poly: number[][]; }
 /** The settings of each huduma are free-form (every huduma has its own), so modules is a plain map. */
-type Modules = Record<string, any>;
+interface Modules {
+  [key: string]: any;
+  watu?: any; ulinzi?: any; video?: any; eneo?: { zones: Zone[]; [k: string]: any }; ziara?: any; mtu?: any;
+  vyumba?: any; getini?: any; vitendo?: any; hesabu?: any; mnyama?: any; sauti?: any;
+}
 /** One huduma on Jicho's menu (sent by Jicho itself); the page shows these as ticks. */
 interface Huduma { key: string; jina: string; maelezo: string; matukio: string[]; needs?: string[]; picha?: boolean; }
 interface Hours { from: string; to: string; }
