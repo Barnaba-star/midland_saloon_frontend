@@ -12,6 +12,12 @@ export const routes: Routes = [
     canActivate: [screenReady, settingsGuard, canSeeArea('menu.settings')],
     loadComponent: () => import('./settings/settings').then(m => m.Settings),
     children: [
+      {
+        // Jicho - the huduma this branch's camera computer reports (owner, 2026-12-31).
+        path: 'jicho',
+        canActivate: [settingsGuard],
+        loadComponent: () => import('./pos/jicho/jicho').then(m => m.Jicho)
+      },
 
       {
         path: 'users',

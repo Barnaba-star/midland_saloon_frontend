@@ -685,7 +685,8 @@
     "REGIONS": "Regions",
     "PAYROLL": "Payroll",
     "SERVICE_CATALOG": "System services",
-    "SCREEN": "Screen access"
+    "SCREEN": "Screen access",
+    "JICHO": "Jicho"
   },
   "SETTINGS_PAGE": {
     "TITLE": "System Settings",
